@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="granberry-light {{variant}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinvenção 2027 · Gran</title>
+<meta name="claude:search" content="Proposta de landing page da live Reinvenção 2027 do Gran, com inscrição gratuita, pistas das novidades, Panorama interativo de 17 carreiras de concursos, professores e perguntas frequentes. Visual do Design System Granberry com tema claro e escuro, animações presas à rolagem e um modo antes e depois que explica cada decisão de design.">
+<meta name="description" content="Live gratuita no YouTube do Gran, segunda, 04/01, às 10h: novidades de 2027, Panorama dos concursos e o maior desconto do ano, só ao vivo.">
+<script>(function(){var r=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;r.classList.add("anim");if(window.CSS&&CSS.supports("animation-timeline: view()"))r.classList.add("motion")})()</script>
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<a class="visually-hidden" href="#inscricao">Pular para a inscrição</a>
+
+<!-- ============ BARRA FIXA ============ -->
+<header class="topbar elevation-level_two" id="topo">
+  <div class="wrap">
+    <a href="#topo" aria-label="Gran, voltar ao topo">{{logo}}</a>
+    <p class="topbar__event typography-theme_engine-heading-title_3"><span class="live-dot" aria-hidden="true"></span>Reinvenção 2027 · 04/01 · 10h · ao vivo no YouTube</p>
+    <span class="topbar__spacer"></span>
+    <div class="topbar__count" data-countdown="compact" aria-label="Tempo até a live">
+      <span><b class="typography-theme_engine-heading-title_2" data-unit="d">--</b><small class="typography-theme_engine-content-body_small">dias</small></span>
+      <span><b class="typography-theme_engine-heading-title_2" data-unit="h">--</b><small class="typography-theme_engine-content-body_small">horas</small></span>
+      <span><b class="typography-theme_engine-heading-title_2" data-unit="m">--</b><small class="typography-theme_engine-content-body_small">min</small></span>
+    </div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Ativar tema escuro">
+      <span data-theme-icon="dark">{{icon:dark-mode}}</span><span data-theme-icon="light" hidden>{{icon:light-mode}}</span>
+    </button>
+    <a class="btn btn--sm typography-theme_engine-action-strong-regular-small" href="#inscricao">Garantir vaga</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero on-navy" aria-labelledby="hero-title"
+  data-note-antes="Título “Resolva sua vida financeira para sempre!” e um texto sobre emprego ruim e insegurança."
+  data-note-agora="“2027 começa ao vivo”, com data, horário e o desconto exclusivo à vista, ao lado do formulário."
+  data-note-porque="A promessa genérica não falava do evento. Agora o título diz o que é, e o desconto, que é o gancho real, ganha destaque.">
+  <span class="hero__arc" aria-hidden="true"></span>
+  <div class="mascot mascot--hero" aria-hidden="true"><small class="typography-theme_engine-content-body_small"><span class="live-dot"></span>Ao vivo</small><b class="typography-theme_engine-heading-highlight_4">04/01</b><small class="typography-theme_engine-heading-title_3">10h</small></div>
+  <div class="wrap">
+    <div class="hero__copy">
+      <span class="chip-live typography-theme_engine-heading-title_3"><span class="live-dot" aria-hidden="true"></span>Ao vivo e grátis no YouTube</span>
+      <h1 id="hero-title" class="typography-theme_engine-display-display_1"><span class="w" style="--i:0">2027</span> <span class="w" style="--i:1">começa</span> <em><span class="w" style="--i:2">ao</span> <span class="w" style="--i:3">vivo</span></em></h1>
+      <p class="hero__lead typography-theme_engine-content-lead">Na live da Reinvenção 2027, o Gran revela as novidades que vão acelerar a sua aprovação e abre o Panorama dos concursos do ano.</p>
+      <ul class="hero__date typography-theme_engine-heading-title_2">
+        <li class="hero__date-item">{{icon:calendar}}Segunda, 04/01</li>
+        <li class="hero__date-item">{{icon:clock}}10h (Brasília)</li>
+        <li class="hero__date-item">{{icon:youtube}}YouTube do Gran</li>
+      </ul>
+      <p class="sticker shape typography-theme_engine-heading-title_2">{{icon:ticket}}Só ao vivo: o maior desconto do ano + bônus</p>
+    </div>
+
+    {{hero_media}}
+    <div class="form-card shape elevation-level_four" data-form-card>
+      <div>
+        <h2 class="typography-theme_engine-hierarchy-headline_4">Garanta seu lugar na live.</h2>
+        <p class="typography-theme_engine-content-body_small">A inscrição é grátis. O link e os lembretes chegam no seu WhatsApp.</p>
+      </div>
+      <form novalidate data-lead-form>
+        <div class="field" style="margin-bottom:var(--foundation-spacing-medium)">
+          <label class="typography-theme_engine-heading-title_3" for="h-nome">Nome</label>
+          <input id="h-nome" name="nome" autocomplete="name" required>
+          <p class="field__error typography-theme_engine-content-body_small">{{icon:warning-circle}}Informe seu nome.</p>
+        </div>
+        <div class="field" style="margin-bottom:var(--foundation-spacing-medium)">
+          <label class="typography-theme_engine-heading-title_3" for="h-email">E-mail</label>
+          <input id="h-email" name="email" type="email" autocomplete="email" required>
+          <p class="field__error typography-theme_engine-content-body_small">{{icon:warning-circle}}Confira o e-mail. Ex.: nome@email.com</p>
+        </div>
+        <div class="field" style="margin-bottom:var(--foundation-spacing-large)">
+          <label class="typography-theme_engine-heading-title_3" for="h-whats">WhatsApp com DDD</label>
+          <input id="h-whats" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(61) 99999-9999" required>
+          <p class="field__error typography-theme_engine-content-body_small">{{icon:warning-circle}}Use DDD e número, com 10 ou 11 dígitos.</p>
+        </div>
+        <button class="btn btn--block typography-theme_engine-action-strong-regular-large" type="submit">Garantir minha vaga{{icon:arrow-right}}</button>
+        <p class="legal typography-theme_engine-content-body_small" style="margin-top:var(--foundation-spacing-medium)">Ao se inscrever, você aceita receber comunicações e ofertas do Gran e pode cancelar quando quiser. Veja a <a href="https://www.grancursosonline.com.br/politica-de-privacidade">Política de Privacidade</a>.</p>
+      </form>
+      <div class="form-success" role="status">
+        {{icon:check-circle}}
+        <p class="typography-theme_engine-hierarchy-headline_4">Vaga garantida.</p>
+        <p class="typography-theme_engine-content-body_small">O link da live chega no seu WhatsApp. Nos vemos em 04/01, às 10h. <br>(Proposta visual: nenhum dado foi enviado.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PISTAS ============ -->
+<section class="section" id="novidades" style="overflow-x:clip" aria-labelledby="pistas-title"
+  data-note-antes="Cinco cartões numerados iguais, um selo “Revelado em 04/01” só no primeiro e um botão “Vou participar”."
+  data-note-agora="Pistas lacradas que se abrem uma a uma quando entram na tela. O bônus continua trancado."
+  data-note-porque="A seção promete segredo. O movimento cria curiosidade de verdade em vez de mais uma lista.">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow typography-theme_engine-heading-title_1">O que muda em 2027</span>
+      <h2 id="pistas-title" class="title typography-theme_engine-hierarchy-headline_1">Psiu! As novidades de 2027 só saem ao vivo</h2>
+      <p class="typography-theme_engine-content-body_large">Separamos cinco pistas. O resto fica para a live.</p>
+    </div>
+    <div class="mascot mascot--pistas" aria-hidden="true"><small class="typography-theme_engine-content-body_small"><span class="live-dot"></span>Ao vivo</small><b class="typography-theme_engine-heading-highlight_4">04/01</b><small class="typography-theme_engine-heading-title_3">10h</small></div>
+    <ol class="pistas" data-pistas>
+      <li class="pista shape"><span class="pista__icon">{{icon:history}}</span><span class="pista__num typography-theme_engine-heading-highlight_4">01</span><p class="pista__text typography-theme_engine-hierarchy-headline_4">Não deixar o que você estudou cair no esquecimento.</p><span class="pista__tag typography-theme_engine-content-body_small">{{icon:calendar}}Detalhes em 04/01</span><span class="pista__seal" aria-hidden="true">{{icon:lock}}<b class="typography-theme_engine-heading-title_1">Pista 01</b></span></li>
+      <li class="pista shape"><span class="pista__icon">{{icon:smartphone}}</span><span class="pista__num typography-theme_engine-heading-highlight_4">02</span><p class="pista__text typography-theme_engine-hierarchy-headline_4">Estudar pelo celular sem perder o fio da meada.</p><span class="pista__tag typography-theme_engine-content-body_small">{{icon:calendar}}Detalhes em 04/01</span><span class="pista__seal" aria-hidden="true">{{icon:lock}}<b class="typography-theme_engine-heading-title_1">Pista 02</b></span></li>
+      <li class="pista shape"><span class="pista__icon">{{icon:sitemap}}</span><span class="pista__num typography-theme_engine-heading-highlight_4">03</span><p class="pista__text typography-theme_engine-hierarchy-headline_4">Enxergar como um conteúdo puxa o outro.</p><span class="pista__tag typography-theme_engine-content-body_small">{{icon:calendar}}Detalhes em 04/01</span><span class="pista__seal" aria-hidden="true">{{icon:lock}}<b class="typography-theme_engine-heading-title_1">Pista 03</b></span></li>
+      <li class="pista shape"><span class="pista__icon">{{icon:search}}</span><span class="pista__num typography-theme_engine-heading-highlight_4">04</span><p class="pista__text typography-theme_engine-hierarchy-headline_4">Achar em segundos aquele ponto da aula que você não encontra de jeito nenhum.</p><span class="pista__tag typography-theme_engine-content-body_small">{{icon:calendar}}Detalhes em 04/01</span><span class="pista__seal" aria-hidden="true">{{icon:lock}}<b class="typography-theme_engine-heading-title_1">Pista 04</b></span></li>
+      <li class="pista shape"><span class="pista__icon">{{icon:highlight}}</span><span class="pista__num typography-theme_engine-heading-highlight_4">05</span><p class="pista__text typography-theme_engine-hierarchy-headline_4">Ler, grifar e resolver questões sem trocar de tela.</p><span class="pista__tag typography-theme_engine-content-body_small">{{icon:calendar}}Detalhes em 04/01</span><span class="pista__seal" aria-hidden="true">{{icon:lock}}<b class="typography-theme_engine-heading-title_1">Pista 05</b></span></li>
+      <li class="pista pista--bonus shape"><span class="pista__icon">{{icon:premium}}</span><span class="pista__num typography-theme_engine-heading-highlight_4">+1</span><p class="pista__text typography-theme_engine-hierarchy-headline_4">Um bônus surpresa que ninguém viu ainda. Só para quem estiver ao vivo.</p><span class="pista__tag typography-theme_engine-content-body_small">{{icon:lock}}Abre em 04/01, às 10h</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ VÍDEO ============ -->
+<section class="section" style="padding-top:0" aria-labelledby="video-title"
+  data-note-antes="Seção inteira para o vídeo embutido, com título centralizado e outro “Vou participar”."
+  data-note-agora="Vídeo ao lado do texto, sem botão extra."
+  data-note-porque="Menos dobras até o Panorama, que é o conteúdo mais forte da página.">
+  <div class="wrap video">
+    <div class="section-head reveal" style="margin-bottom:0">
+      <span class="eyebrow typography-theme_engine-heading-title_1">Um aperitivo</span>
+      <h2 id="video-title" class="title typography-theme_engine-hierarchy-headline_1">Dá o play e veja o que vem aí.</h2>
+      <p class="typography-theme_engine-content-body">E se 2027 fosse o ano de mudar essa conta? O recado de quem vai estar no palco em 04/01.</p>
+    </div>
+    <a class="video__frame shape--alt reveal" href="https://www.youtube.com/watch?v=sIJYY2eyuUI" target="_blank" rel="noopener" aria-label="Assistir ao vídeo da Reinvenção 2027 no YouTube">
+      <img class="video__thumb" src="img/video.webp" width="1280" height="720" loading="lazy" alt="Chamada da Reinvenção 2027: e se 2027 fosse o ano de mudar essa conta? 4 de janeiro, 10h, ao vivo e gratuito.">
+      <span class="video__caption typography-theme_engine-heading-title_3">{{icon:youtube}}Assistir no YouTube</span>
+      <span class="video__play">{{icon:play}}</span>
+    </a>
+  </div>
+</section>
+
+{{mosaic}}
+
+<!-- ============ PANORAMA ============ -->
+<section class="section section--card" id="panorama" aria-labelledby="panorama-title"
+  data-note-antes="17 cartões iguais, um embaixo do outro, cada um com vagas, salário e lista de concursos."
+  data-note-agora="Um seletor: a lista mostra o tamanho de cada carreira numa barra e o painel abre o detalhe. O total sobe até 181.376."
+  data-note-porque="Ninguém compara 17 cartões rolando. O seletor deixa ver a proporção de relance e explorar a carreira que interessa.">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:var(--foundation-spacing-giga)">
+      <span class="eyebrow typography-theme_engine-heading-title_1">Panorama 2027</span>
+      <h2 id="panorama-title" class="title typography-theme_engine-hierarchy-headline_1">As oportunidades que vêm aí.</h2>
+    </div>
+    <p class="panorama__total reveal">
+      <strong class="typography-theme_engine-heading-highlight_1" data-count-to="181376">181.376</strong>
+      <span class="typography-theme_engine-content-lead">vagas previstas em 17 carreiras. Escolha uma para ver os números.</span>
+    </p>
+    <div class="panorama">
+      <div class="careers" role="tablist" aria-label="Carreiras" aria-orientation="vertical" data-careers></div>
+      <div class="detail shape" role="tabpanel" tabindex="0" data-detail aria-live="polite"></div>
+    </div>
+    <div class="mapa shape reveal on-navy">
+      <span class="mapa__icon">{{icon:pin}}</span>
+      <div>
+        <h3 class="typography-theme_engine-hierarchy-headline_4">Quer ver tudo? O Mapa dos Concursos 2027 é seu.</h3>
+        <p class="typography-theme_engine-content-body" style="margin-top:var(--foundation-spacing-extraSmall)">Todos os concursos previstos no Brasil em um mapa só, liberado com a inscrição gratuita.</p>
+      </div>
+      <a class="btn btn--light typography-theme_engine-action-strong-regular-medium" href="#inscricao">Liberar o mapa{{icon:arrow-right}}</a>
+    </div>
+    <p class="fonte typography-theme_engine-content-body_small">Fonte: Panorama 2027 do Gran, versão de 01/12/2026, em atualização até a live. As previsões podem mudar conforme os órgãos.</p>
+  </div>
+</section>
+
+<!-- ============ PROFESSORES ============ -->
+<section class="section" aria-labelledby="profs-title"
+  data-note-antes="Grade de 18 fotos em que o nome só aparece ao passar o mouse."
+  data-note-agora="Sócios em destaque e cada professor com foto, nome e matéria sempre visíveis."
+  data-note-porque="Conteúdo escondido no hover some no celular. Assim, quem visita vê de cara quem estará na live.">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow typography-theme_engine-heading-title_1">Quem caminha com você</span>
+      <h2 id="profs-title" class="title typography-theme_engine-hierarchy-headline_1">Os professores que você já conhece, ao vivo.</h2>
+      <p class="typography-theme_engine-content-body_large">Com os sócios do Gran, eles mostram como usar a plataforma para estudar melhor e conquistar a aprovação mais rápido.</p>
+    </div>
+    <div class="socios">
+      <div class="socio shape reveal"><span class="avatar av-4 typography-theme_engine-hierarchy-headline_4" aria-hidden="true">GG</span><div><strong class="title typography-theme_engine-hierarchy-headline_4">Gabriel Granjeiro</strong><p class="typography-theme_engine-content-body_small">Sócio do Gran</p></div></div>
+      <div class="socio shape reveal"><span class="avatar av-4 typography-theme_engine-hierarchy-headline_4" aria-hidden="true">RC</span><div><strong class="title typography-theme_engine-hierarchy-headline_4">Rodrigo Calado</strong><p class="typography-theme_engine-content-body_small">Sócio do Gran</p></div></div>
+    </div>
+    <ul class="profs" data-profs></ul>
+    <p class="profs-foot typography-theme_engine-content-body">{{icon:users}}Mais de 500 professores em todas as carreiras.</p>
+  </div>
+</section>
+
+<!-- ============ POR QUE O GRAN ============ -->
+<section class="section section--card" aria-labelledby="pq-title"
+  data-note-antes="Duas seções separadas: “Quem já se reinventou”, com um mosaico de quadrados, e “Por que o Gran”, com números e pilares."
+  data-note-agora="Uma faixa só de prova: quatro números e três pilares."
+  data-note-porque="As duas diziam a mesma coisa, que o Gran aprova. Juntas, a página fica uma dobra mais curta e mais firme.">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow typography-theme_engine-heading-title_1">Por que o Gran</span>
+      <h2 id="pq-title" class="title typography-theme_engine-hierarchy-headline_1">A escolha de quem leva a aprovação a sério.</h2>
+      <p class="typography-theme_engine-content-body_large">Gente aprovada em todas as carreiras públicas, da prefeitura à magistratura.</p>
+    </div>
+    <dl class="numbers reveal">
+      <div class="number"><dt class="visually-hidden">Alunos ativos</dt><dd><strong class="typography-theme_engine-heading-highlight_1"><b>+</b>900 mil</strong><p class="typography-theme_engine-content-body">alunos e alunas ativos</p></dd></div>
+      <div class="number"><dt class="visually-hidden">Vidas impactadas</dt><dd><strong class="typography-theme_engine-heading-highlight_1">3 milhões</strong><p class="typography-theme_engine-content-body">de vidas impactadas em 14 anos</p></dd></div>
+      <div class="number"><dt class="visually-hidden">Professores</dt><dd><strong class="typography-theme_engine-heading-highlight_1"><b>+</b>500</strong><p class="typography-theme_engine-content-body">professores em todas as carreiras</p></dd></div>
+      <div class="number"><dt class="visually-hidden">Presença</dt><dd><strong class="typography-theme_engine-heading-highlight_1">97,4%</strong><p class="typography-theme_engine-content-body">dos municípios brasileiros têm estudantes do Gran</p></dd></div>
+    </dl>
+    <div class="pillars">
+      <div class="pillar reveal"><span class="pillar__icon">{{icon:library}}</span><h3 class="typography-theme_engine-hierarchy-headline_4">Tudo em um só lugar.</h3><p class="typography-theme_engine-content-body">Videoaulas, PDFs, questões comentadas, simulados e app, na mesma plataforma.</p></div>
+      <div class="pillar reveal"><span class="pillar__icon">{{icon:video-camera}}</span><h3 class="typography-theme_engine-hierarchy-headline_4">Mentoria e eventos ao vivo.</h3><p class="typography-theme_engine-content-body">Orientação para organizar a rotina, com apoio em cada etapa da preparação.</p></div>
+      <div class="pillar reveal"><span class="pillar__icon">{{icon:community}}</span><h3 class="typography-theme_engine-hierarchy-headline_4">Comunidade que caminha junto.</h3><p class="typography-theme_engine-content-body">Milhares de pessoas estudando pelo mesmo objetivo que você.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" aria-labelledby="faq-title"
+  data-note-antes="Lista de perguntas em coluna única, com outro “Vou participar” logo no título."
+  data-note-agora="Título fixo ao lado e respostas em acordeão, que funciona no teclado."
+  data-note-porque="Quem chega ao FAQ quer tirar uma dúvida, não ver outro botão.">
+  <div class="wrap faq">
+    <div class="faq__head reveal">
+      <span class="eyebrow typography-theme_engine-heading-title_1">Perguntas frequentes</span>
+      <h2 id="faq-title" class="title typography-theme_engine-hierarchy-headline_1">Tudo sobre a Reinvenção 2027.</h2>
+      <p class="typography-theme_engine-content-body">Data, horário, inscrição e o que vai rolar na live.</p>
+    </div>
+    <div class="faq__list" data-faq></div>
+  </div>
+</section>
+
+<!-- ============ FECHAMENTO ============ -->
+<section class="section closing on-navy" id="inscricao" aria-labelledby="closing-title"
+  data-note-antes="“Vou participar” repetido umas 8 vezes, e “Faltam poucos dias!” sem contagem de verdade."
+  data-note-agora="Três pontos de inscrição (topo, mapa e aqui) mais a barra fixa, e uma contagem real até 04/01, às 10h."
+  data-note-porque="Botão repetido vira ruído. A contagem dá a urgência que a frase só prometia.">
+  <div class="wrap">
+    <div class="closing__copy">
+      <h2 id="closing-title" class="typography-theme_engine-hierarchy-headline_1 reveal">Seu futuro começa ao vivo, no dia 04/01.</h2>
+      <p class="typography-theme_engine-content-body_large reveal">A inscrição é gratuita e leva menos de um minuto. Na live, você recebe:</p>
+      <ul class="gains typography-theme_engine-content-body_large reveal">
+        <li>{{icon:check-circle}}As novidades de 2027 em primeira mão</li>
+        <li>{{icon:check-circle}}O Panorama dos concursos de 2027</li>
+        <li>{{icon:check-circle}}Histórias de quem já chegou lá</li>
+        <li>{{icon:check-circle}}O maior desconto do ano + bônus secreto, só ao vivo</li>
+      </ul>
+      <div class="countdown reveal" data-countdown="full" role="timer" aria-label="Tempo até a live">
+        <span class="countdown__cell"><strong class="typography-theme_engine-heading-highlight_4" data-unit="d">--</strong><span class="typography-theme_engine-content-body_small">dias</span></span>
+        <span class="countdown__cell"><strong class="typography-theme_engine-heading-highlight_4" data-unit="h">--</strong><span class="typography-theme_engine-content-body_small">horas</span></span>
+        <span class="countdown__cell"><strong class="typography-theme_engine-heading-highlight_4" data-unit="m">--</strong><span class="typography-theme_engine-content-body_small">min</span></span>
+        <span class="countdown__cell"><strong class="typography-theme_engine-heading-highlight_4" data-unit="s">--</strong><span class="typography-theme_engine-content-body_small">seg</span></span>
+      </div>
+      <p class="typography-theme_engine-heading-title_2" data-live-label hidden>Estamos ao vivo agora no YouTube do Gran.</p>
+    </div>
+    <div class="form-card shape--alt elevation-level_four" data-form-card>
+      <div class="mascot mascot--closing" aria-hidden="true"><small class="typography-theme_engine-content-body_small"><span class="live-dot"></span>Ao vivo</small><b class="typography-theme_engine-heading-highlight_4">04/01</b><small class="typography-theme_engine-heading-title_3">10h</small></div>
+      <div>
+        <h3 class="typography-theme_engine-hierarchy-headline_4">Faltam poucos dias.</h3>
+        <p class="typography-theme_engine-content-body_small">Inscreva-se grátis e receba o link da live no WhatsApp.</p>
+      </div>
+      <form novalidate data-lead-form>
+        <div class="field" style="margin-bottom:var(--foundation-spacing-medium)">
+          <label class="typography-theme_engine-heading-title_3" for="c-nome">Nome</label>
+          <input id="c-nome" name="nome" autocomplete="name" required>
+          <p class="field__error typography-theme_engine-content-body_small">{{icon:warning-circle}}Informe seu nome.</p>
+        </div>
+        <div class="field" style="margin-bottom:var(--foundation-spacing-medium)">
+          <label class="typography-theme_engine-heading-title_3" for="c-email">E-mail</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required>
+          <p class="field__error typography-theme_engine-content-body_small">{{icon:warning-circle}}Confira o e-mail. Ex.: nome@email.com</p>
+        </div>
+        <div class="field" style="margin-bottom:var(--foundation-spacing-large)">
+          <label class="typography-theme_engine-heading-title_3" for="c-whats">WhatsApp com DDD</label>
+          <input id="c-whats" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(61) 99999-9999" required>
+          <p class="field__error typography-theme_engine-content-body_small">{{icon:warning-circle}}Use DDD e número, com 10 ou 11 dígitos.</p>
+        </div>
+        <button class="btn btn--block typography-theme_engine-action-strong-regular-large" type="submit">Garantir minha vaga{{icon:arrow-right}}</button>
+        <p class="legal typography-theme_engine-content-body_small" style="margin-top:var(--foundation-spacing-medium)">Ao se inscrever, você aceita receber comunicações e ofertas do Gran e pode cancelar quando quiser. Veja a <a href="https://www.grancursosonline.com.br/politica-de-privacidade">Política de Privacidade</a>.</p>
+      </form>
+      <div class="form-success" role="status">
+        {{icon:check-circle}}
+        <p class="typography-theme_engine-hierarchy-headline_4">Vaga garantida.</p>
+        <p class="typography-theme_engine-content-body_small">O link da live chega no seu WhatsApp. Nos vemos em 04/01, às 10h. <br>(Proposta visual: nenhum dado foi enviado.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rodape" style="position:relative"
+  data-note-antes="Cores, fontes e ícones definidos à parte, só no tema claro."
+  data-note-agora="Tudo vem dos tokens do Granberry Core, com as fontes Margem e Montserrat e os ícones oficiais. Use o botão de tema no topo."
+  data-note-porque="A página vira vitrine do Design System: troca para o tema escuro sozinha e fica pronta para virar componente.">
+  <div class="wrap">
+    {{logo}}
+    <p class="typography-theme_engine-content-body_small">© 2026 Gran. Todos os direitos reservados.</p>
+    <nav class="typography-theme_engine-content-body_small" aria-label="Links legais">
+      <a href="https://www.grancursosonline.com.br/politica-de-privacidade">Política de Privacidade</a>
+      <a href="https://www.grancursosonline.com.br/termos-de-uso">Termos de uso</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="notes-toggle typography-theme_engine-heading-title_3" type="button" aria-pressed="false" data-notes-toggle>{{icon:swap}}<span data-notes-label class="nt-label">Ver o que mudou</span></button>
+<nav class="version-switch typography-theme_engine-heading-title_3" aria-label="Versões da proposta"><a href="index.html"{{cur-a}}>A<span class="vs-long"> · Layout Gran</span></a><a href="versao-b.html"{{cur-b}}>B<span class="vs-long"> · Editorial</span></a></nav>
+<p class="notes-banner typography-theme_engine-content-body_small" aria-live="polite">Modo antes × depois: 9 notas pela página. Esc para sair.</p>
+
+<template data-icon="chevron-down">{{icon:chevron-down}}</template>
+<template data-icon="play">{{icon:play}}</template>
+<template data-icon="pause">{{icon:pause}}</template>
+
+<script>
+{{js}}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<form class="register" id="cadastro" novalidate method="post">
+  <label>Nome completo<input name="nome" autocomplete="name" placeholder="Seu nome" required maxlength="140"><small>Informe seu nome.</small></label>
+  <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required maxlength="254"><small>Digite um e-mail válido.</small></label>
+  <label>WhatsApp com DDD<input name="whatsapp" type="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required><small>Digite o DDD e o número com 10 ou 11 dígitos.</small></label>
+  <button class="btn" type="submit" disabled>[[inscrever]] {{icon:arrow-right}}</button>
+  <p class="legal">[[legal]]</p>
+  <p role="status" tabindex="-1"></p>
+</form>

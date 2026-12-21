@@ -1,0 +1,15 @@
+/* Paleta da LP. Cada valor é um canal RGB para usar com alfa: rgb(var(--nome) / .5).
+   Cores que o olho não distinguia foram unificadas no mesmo token (diferença máxima ΔE OKLab 0,03).
+   --red-5 é o vermelho Gran (#DD303E, o mesmo do Granberry), exposto como --red em style.css. */
+:root{
+ --white:255 255 255;
+ --black:0 0 0;
+ --night-1:2 4 9;--night-2:11 3 7;--night-3:22 1 2;--night-4:5 9 14;--night-5:20 7 9;--night-6:9 14 25;--night-7:31 9 18;--night-8:7 19 40;--night-9:21 32 50;--night-10:24 39 65;
+ --wine-1:56 9 13;--wine-2:68 19 38;--wine-3:94 8 15;
+ --slate-1:72 35 45;--slate-2:37 53 78;--slate-3:54 70 95;--slate-4:70 83 104;--slate-5:82 100 124;
+ --mist-1:146 174 206;--mist-2:163 172 189;--mist-3:166 183 211;--mist-4:183 192 208;--mist-5:206 210 220;--mist-6:202 221 255;--mist-7:218 225 236;--mist-8:188 234 255;--mist-9:241 245 255;
+ --red-1:153 0 19;--red-2:167 21 33;--red-3:190 21 37;--red-4:224 0 18;--red-5:221 48 62;--red-6:239 34 55;--red-7:255 32 53;--red-8:244 66 80;--red-9:255 75 104;--red-10:255 105 118;
+ --rose-1:255 121 133;--rose-2:255 146 151;--rose-3:255 165 171;--rose-4:255 193 197;
+ --blue-1:1 22 57;--blue-2:7 31 73;--blue-3:12 37 91;--blue-4:21 55 107;--blue-5:24 73 136;--blue-6:0 73 187;--blue-7:0 82 174;--blue-8:35 111 187;--blue-9:22 109 212;--blue-10:0 110 255;--blue-11:100 125 163;--blue-12:85 139 229;--blue-13:48 138 255;--blue-14:71 159 255;--blue-15:147 190 255;--blue-16:153 202 255;--blue-17:182 199 255;--blue-18:146 220 255;
+ --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;--r-2xl:24px;--r-3xl:28px;--r-pill:999px;
+}

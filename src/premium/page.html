@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="granberry-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[titulo]]</title>
+<meta name="description" content="[[descricao]]">
+<meta name="theme-color" content="#040508">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/capa-840.webp 840w, assets/capa-1280.webp 1280w" imagesizes="(max-width:1023px) 100vw, 55vw" fetchpriority="high">
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('lazy');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
+<style>{{styles}}</style>
+<script>if(document.fonts)for(const font of document.fonts)font.load().catch(()=>{})</script>
+<script src="cristal.js" defer></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#inscricao">Ir para a inscrição</a>
+<header class="topbar"><div class="wrap bar">
+<a href="#inicio" aria-label="Gran Reinvenção.2027, início">{{logo}}<span class="brand">[[marca]]</span></a>
+<nav id="menu" aria-label="Navegação principal">
+<a href="#evento">O evento</a><a href="#panorama">[[concursosLabel]]</a><a href="#professores">Professores</a><a href="#duvidas">Dúvidas</a>
+</nav>
+<a class="nav-cta" href="#inscricao">[[inscrever]] {{icon:arrow-right}}</a>
+<button type="button" class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">{{icon:menu}}{{icon:close}}</button>
+</div></header>
+<main>
+<section class="h3d" aria-labelledby="titulo">
+<div class="h3d__copy">
+  <div class="wrap">
+    <div class="headline">
+      <div class="live"><i></i> [[selo]]</div>
+      <h1 id="titulo">[[leadTitle]]</h1>
+      <p class="hero-line"><span class="desktop">[[novidade]]</span><span class="phone">[[novidadeMobile]]</span></p>
+      <div class="offer">{{icon:ticket}} <span>[[oferta]]</span></div>
+      <div class="date"><span>{{icon:calendar}} [[dia]]</span><span>{{icon:youtube}} [[canal]]</span></div>
+      <div class="actions"><a class="btn" href="#inscricao">[[participar]] {{icon:arrow-right}}</a><a class="play" href="#teaser"><span>{{icon:play}}</span>Ver teaser</a></div>
+    </div>
+  </div>
+</div>
+<div class="h3d__track"><div class="h3d__stage">
+  <div class="h3d__art" data-cycles>
+    <div class="cristal"><picture><source type="image/webp" srcset="assets/capa-840.webp 840w, assets/capa-1280.webp 1280w" sizes="(max-width:1023px) 100vw, 55vw"><img width="1280" height="1024" src="assets/capa.jpg" fetchpriority="high" alt="Um homem caminha em direção ao G do Gran. Os seis cards mostram Plano de Saúde, Estabilidade Financeira, Casa Própria, Educação dos Filhos, Segurança e Viagens em Família."></picture></div>
+  </div>
+  <div class="h3d__cue wrap">
+    <div class="clockline"><span class="clocklabel">O evento começa em</span>
+    <div class="counter" data-countdown><span><b data-unit="d">00</b> dias</span><span><b data-unit="h">00</b> h</span><span><b data-unit="m">00</b> min</span><span><b data-unit="s">00</b> seg</span></div></div>
+    <div class="scroll">{{icon:arrow-down}} Role para explorar</div>
+  </div>
+</div></div>
+</section>
+<div class="seam seam-1" aria-hidden="true"></div>
+<section class="signup" id="convite" aria-label="Inscrição">
+<div class="wrap split">
+  <div class="pitch">
+    <p class="contexto">[[contexto]]</p>
+    <h2>[[pitch]]</h2>
+    <div class="agenda">
+      <time datetime="2027-01-04T10:00:00-03:00">{{icon:calendar}} <span>[[horario]]</span></time>
+      <div>{{icon:youtube}} <span>[[transmissao]]</span></div>
+    </div>
+    <p class="lembrete">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true"><path d="M4 28 5.7 22A12.1 12.1 0 1 1 10 26.3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path fill="currentColor" d="M11 9.8q.5-.5 1-.5h.9q.5 0 .8.8l1.2 2.7c.3.6-.3 1.2-1.1 2.1q-.3.3 0 .8 1.4 2.5 4.5 3.7.4.2.7-.2l1.2-1.5q.3-.4.9-.2l2.8 1.4c.5.2.5.5.4 1.1-.3 2-2.1 3-3.8 2.8-4.4-.6-7.9-3.6-10-7.1-1.3-2.1-1.1-4.5.5-5.9Z"/></svg>
+      <span>[[lembrete]]</span>
+    </p>
+  </div>
+  <div class="formbox" id="inscricao" style="scroll-margin-top:clamp(22px,6svh,90px)"><div class="formtop"><h3>[[cadastro]]</h3>{{icon:ticket}}</div>{{form}}</div>
+</div>
+</section>
+<div class="seam seam-2" aria-hidden="true"></div>
+<section id="evento" class="reveal-show" aria-label="Novidades da Reinvenção">
+<div class="wrap">
+  <div class="secret">
+    <div class="vault"><img width="1200" height="1200" decoding="async" data-src="img/kv/cadeado.webp" alt="Cadeado de cristal fechado diante de cinco cartões de vidro." loading="lazy"><svg class="edges" viewBox="0 0 800 800" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="glass-ray"><stop stop-color="#ff2036"/><stop offset=".47" stop-color="white"/><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="#029cff"/></linearGradient>
+    <radialGradient id="point"><stop stop-color="white"/><stop offset=".18" stop-color="white" stop-opacity=".9"/><stop offset=".5" stop-color="var(--spark)" stop-opacity=".52"/><stop offset="1" stop-color="var(--spark)" stop-opacity="0"/></radialGradient>
+    <path id="rim0" pathLength="100" d="M206 485L187 490Q171 493 164 477L68 227Q61 205 84 200L175 177"/>
+    <path id="rim1" pathLength="100" d="M223 391L170 156Q165 132 189 129L309 112"/>
+    <path id="rim2" pathLength="100" d="M298 216L310 99Q312 78 334 78L478 80Q499 80 499 103L496 152"/>
+    <path id="rim3" pathLength="100" d="M499 115L611 129Q636 133 629 158L566 397Q564 405 560 410"/>
+    <path id="rim4" pathLength="100" d="M625 178L715 201Q739 207 730 230L622 492Q615 512 594 505L543 491"/>
+  </defs>
+  <g class="door warm"><use class="rim" href="#rim0"/><use class="runner" href="#rim0"/></g>
+  <g class="door warm"><use class="rim" href="#rim1"/><use class="runner" href="#rim1"/></g>
+  <g class="door center"><use class="rim" href="#rim2"/><use class="runner" href="#rim2"/></g>
+  <g class="door cool"><use class="rim" href="#rim3"/><use class="runner" href="#rim3"/></g>
+  <g class="door cool"><use class="rim" href="#rim4"/><use class="runner" href="#rim4"/></g>
+  <path class="runner arch" pathLength="100" d="M287 281L296 234C310 166 364 124 427 127C493 130 545 183 532 257L524 302"/>
+  <path class="runner bevel" pathLength="100" d="M523 315Q572 325 563 370L533 539Q530 556 504 572Q482 587 464 584L258 561Q236 559 214 531Q202 517 205 500L236 336Q240 307 276 291L462 306"/>
+  <g class="spark">
+    <circle cx="370" cy="406" r="86" fill="url(#point)"/>
+    <ellipse cx="370" cy="406" rx="166" ry="3" fill="url(#point)"/>
+  </g>
+  <ellipse class="reflection" cx="360" cy="720" rx="75" ry="116" fill="url(#point)"/>
+</svg>
+</div>
+    <div class="news">
+      <div class="chapter">[[novidadesLabel]]</div><h2>[[heading:novidades]]</h2>
+      <p class="intro">[[novidadesTexto]]</p>
+      <div class="vault-tabs" role="tablist" aria-label="Pistas e bônus"></div>
+      <div class="clue" role="tabpanel" id="pista" tabindex="0" aria-live="polite">
+        <div><strong></strong><span>{{icon:lock}} [[abertura]]</span></div>
+        <p></p><small>[[pistaExtra]]</small>
+      </div>
+    </div>
+  </div>
+  <div class="preview" id="teaser">
+    <button type="button" class="film" aria-haspopup="dialog" aria-controls="teaser-player" aria-label="Assistir ao teaser da Reinvenção.2027">
+      <img decoding="async" data-src="img/kv/teaser.webp" alt="" loading="lazy" width="2714" height="1235">
+      <span aria-hidden="true" class="poster">{{logo}}<b>[[marca]]</b><i>{{icon:play}}</i></span></button>
+    <div class="broadcast">
+      <div class="onair"><i></i> Ao vivo e gratuito</div>
+      <h3>[[heading:video]]</h3>
+      <time datetime="2027-01-04T10:00:00-03:00">{{icon:calendar}} 4 de janeiro, às 10h</time></div>
+  </div>
+</div>
+</section>
+<div class="seam seam-3" aria-hidden="true"></div>
+<section id="aprovados" class="stories"><div class="wrap split">
+  <div><div class="chapter">[[aprovadosLabel]]</div><h2>[[heading:aprovados]]</h2>
+    <p class="intro">[[aprovadosTexto]]</p><p class="caption">[[mosaicCaption]]</p>
+    <div class="witness"><span class="portrait"></span><div><strong></strong><p></p></div>
+    <button aria-label="Pessoa anterior" data-person="-1">{{icon:arrow-left}}</button><button aria-label="Próxima pessoa" data-person="1">{{icon:arrow-right}}</button></div>
+  </div>
+  <div><div class="mosaic" role="group" aria-label="Mosaico de aprovados. Use as setas para navegar."><template id="pessoas">{{mosaic}}</template></div><p class="hint">{{icon:tap}} <span class="desktop">[[mouse]]</span><span class="phone">[[toque]]</span></p></div>
+</div></section>
+<div class="seam seam-4" aria-hidden="true"></div>
+<section class="paper" id="panorama">
+<div class="wrap">
+  <div class="chapter">[[concursosLabel]]</div><div class="panotitle"><h2>[[heading:concursos]]</h2>
+  <p class="intro">[[concursosTexto]]</p></div>
+  <div class="explorer">
+    <div class="exploreleft">
+      <div class="careers" role="tablist" aria-label="Carreiras" data-careers></div>
+      <label class="search">{{icon:search}}<input type="search" placeholder="Buscar carreira ou órgão" aria-label="Buscar carreira ou órgão"></label>
+      <p class="empty" role="status" hidden>Nenhuma carreira encontrada. Tente outro nome ou sigla.</p>
+    </div>
+    <div class="detail" role="tabpanel" id="resultados" data-detail aria-live="polite" tabindex="0"></div>
+  </div>
+  <p class="source">[[fonte]]</p>
+  <div class="atlas">
+    <div class="chart"><img width="1600" height="1600" src="img/kv/mapa.webp" loading="lazy" alt="Ilustração do mapa do Brasil com as divisas estaduais e marcador em Brasília."></div>
+    <div class="mapcopy"><h3>[[mapTitle]]</h3>
+      <p>[[mapaTexto]]</p>
+      <a class="btn" href="#inscricao">[[mapaBotao]] {{icon:arrow-right}}</a>
+    </div>
+  </div>
+</div>
+</section>
+<div class="seam seam-5" aria-hidden="true"></div>
+<section id="professores">
+
+<div class="wrap"><div class="proftitle"><div><div class="chapter">[[professoresLabel]]</div><h2>[[heading:professores]]</h2>
+  <p class="intro">[[professoresTexto]]</p></div>
+  <div class="controls"><button data-step="-1" aria-label="Professores anteriores">{{icon:arrow-left}}</button><button data-step="1" aria-label="Próximos professores">{{icon:arrow-right}}</button></div></div>
+  <ul class="teachers" data-profs tabindex="0" aria-label="Professores da live"></ul>
+  <div class="meter"><i></i></div>
+  <div class="profbar"><p>[[totalProf]] <span class="desktop">[[verProf]]</span><span class="phone">[[tocarProf]]</span></p></div>
+</div></section>
+<div class="seam seam-6" aria-hidden="true"></div>
+<section class="why" id="gran"><div class="wrap">
+  <div class="reason">
+    <div class="study equipe"><img loading="lazy" decoding="async" src="img/kv/equipe.webp" alt="Equipe do Gran diante dos portais iluminados da Reinvenção." width="1672" height="941"></div>
+    <div class="perks"><div class="chapter">[[granLabel]]</div><h2>[[heading:gran]]</h2>
+      <div class="pillars">[[pillars]]</div>
+    </div>
+  </div>
+  <div class="numbers">[[numbers]]</div>
+</div></section>
+<div class="seam seam-7" aria-hidden="true"></div>
+<section class="paper" id="duvidas"><div class="wrap split faq">
+  <div><div class="chapter">[[faqLabel]]</div><h2>[[heading:faq]]</h2><p class="intro">[[faqTexto]]</p></div>
+  <div>{{faq}}</div>
+</div></section>
+<div class="seam seam-8" aria-hidden="true"></div>
+<section class="last final" id="convocacao"><div class="wrap">
+  <div class="closing">
+    <div class="brand">[[marca]]</div>
+    <h2>[[tituloFinal]]</h2>
+    <p class="intro">[[textoFinal]]</p>
+  </div>
+  <div class="destino" aria-hidden="true"></div>
+  <ul class="highlights">[[steps]]</ul>
+  <div class="chamada">
+    <time datetime="2027-01-04T10:00:00-03:00">{{icon:calendar}}<span>[[horaFinal]]</span></time>
+    <div><h3>[[fimCadastro]]</h3><p>[[avisoFinal]]</p></div>
+    <a href="#inscricao" class="btn">[[inscrever]] {{icon:arrow-right}}</a>
+  </div>
+</div></section>
+</main>
+<dialog id="teaser-player" aria-labelledby="teaser-label">
+  <div class="cinema">
+    <div class="cinema-head">
+      <div id="teaser-label">{{logo}}<strong>[[marca]]</strong></div>
+      <button class="cinema-close" type="button" aria-label="Fechar vídeo" autofocus>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="cinema-screen"></div>
+    <div class="cinema-foot">
+      <span>Teaser do evento</span>
+      <a href="https://www.youtube.com/watch?v=sIJYY2eyuUI" target="_blank" rel="noopener">Ver no YouTube {{icon:arrow-right}}</a>
+    </div>
+  </div>
+</dialog>
+<template id="teaser-embed"><iframe width="560" height="315" src="https://www.youtube.com/embed/sIJYY2eyuUI?si=_BNf7t3kkFtDuU1G&amp;autoplay=1&amp;playsinline=1" title="Teaser da Reinvenção 2027 no YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+<footer><div class="wrap"><a href="#inicio" aria-label="Gran, início">{{logo}}</a><span>[[rodape]]</span><a href="https://www.grancursosonline.com.br/politica-de-privacidade">Política de Privacidade</a><a href="https://www.grancursosonline.com.br/termos-de-uso">Termos de uso</a><a class="back" href="#inicio" aria-label="Voltar ao topo">{{icon:arrow-up}}</a></div></footer>
+<template id="key">{{icon:lock}}</template><template id="bonus">{{icon:premium}}</template><script>{{scripts}}</script>
+</body></html>

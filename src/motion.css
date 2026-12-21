@@ -1,0 +1,83 @@
+/* =====================================================================
+   Camada de movimento: animação presa à rolagem (animation-timeline).
+   Só liga com html.motion (JS confere suporte e prefers-reduced-motion).
+   Keyframes com "passa do ponto e volta" (mola), sempre linear no tempo
+   da rolagem: quem rola é quem anima, e voltar a rolagem desfaz.
+   ===================================================================== */
+
+/* ---------- entrada da página (tempo, não rolagem) ---------- */
+@keyframes in-word{from{opacity:0;transform:translateY(60%) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes in-pop{0%{opacity:0;transform:perspective(calc(var(--foundation-sizing-peta) * 5.6)) translateY(28%) rotateY(72deg) rotate(38deg) scale(.5)}42%{opacity:1;transform:translateY(-4%) rotate(-16deg) scale(1.09)}68%{transform:rotate(9deg) scale(.96)}100%{transform:rotate(-2deg)}}
+@keyframes in-card{from{opacity:0;transform:perspective(calc(var(--foundation-sizing-peta) * 10.3)) rotateY(-18deg) translateX(8%) scale(.94)}to{opacity:1;transform:none}}
+.anim .hero h1 .w{display:inline-block;animation:in-word .9s cubic-bezier(.2,.8,.3,1.4) both;animation-delay:calc(var(--i) * 90ms + 120ms)}
+.anim .hero .chip-live{animation:in-word .7s cubic-bezier(.2,.8,.3,1.4) both}
+.anim .hero__lead,.anim .hero__date{animation:in-word .8s cubic-bezier(.22,.8,.18,1) .45s both}
+.anim .hero .sticker{animation:in-pop 1.1s cubic-bezier(.22,.8,.18,1) .7s both}
+.anim .hero .form-card{animation:in-card 1s cubic-bezier(.22,.8,.18,1) .3s both}
+
+/* ---------- keyframes de rolagem ---------- */
+@keyframes s-headline{0%{opacity:.6;transform:perspective(calc(var(--foundation-sizing-peta) * 7.4)) rotateX(-62deg) scale(.72)}76%{opacity:1;transform:perspective(calc(var(--foundation-sizing-peta) * 7.4)) rotateX(5deg) scale(1.025)}100%{transform:none}}
+@keyframes s-rise{0%{opacity:0;transform:translateY(40%) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes s-row{0%{opacity:.3;transform:translateY(60%) scale(.93)}100%{opacity:1;transform:none}}
+@keyframes s-deal{0%{opacity:0;transform:perspective(calc(var(--foundation-sizing-peta) * 8.6)) translate(var(--deal,0%),38%) rotateY(51deg) scale(.78)}76%{opacity:1;transform:perspective(calc(var(--foundation-sizing-peta) * 8.6)) translateY(-6%) rotateY(-13deg) scale(1.04)}100%{transform:none}}
+@keyframes s-seal{0%,25%{transform:scaleX(1);visibility:visible}99%{transform:scaleX(0);visibility:visible}100%{transform:scaleX(0);visibility:hidden}}
+@keyframes s-unfold{0%{transform:perspective(calc(var(--foundation-sizing-peta) * 12.1)) rotateX(52deg) rotate(-12deg) scale(.52)}36%,74%{transform:none}100%{transform:perspective(calc(var(--foundation-sizing-peta) * 12.1)) rotateX(-28deg) rotate(7deg) scale(.74)}}
+@keyframes s-hinge{0%{opacity:.4;transform:perspective(calc(var(--foundation-sizing-peta) * 8.3)) translateX(var(--swing,0%)) rotateY(var(--hinge,0deg)) rotateX(18deg) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes s-link{0%{opacity:0;transform:translateX(var(--slide,-40%)) rotate(-8deg) scale(.7)}78%{opacity:1;transform:translateY(-6%) rotate(2deg) scale(1.03)}100%{transform:none}}
+@keyframes s-reply{0%{opacity:0;transform:translateX(-30%) scale(.54)}74%{opacity:1;transform:scale(1.035)}100%{transform:none}}
+@keyframes s-pop{0%{opacity:0;transform:translateY(40%) scale(.5) rotate(-12deg)}55%{opacity:1;transform:translateY(-12%) scale(1.15) rotate(6deg)}78%{transform:translateY(3%) rotate(-3deg)}100%{transform:none}}
+@keyframes s-exit{0%{transform:none;opacity:1}100%{transform:perspective(calc(var(--foundation-sizing-peta) * 7.4)) rotateX(38deg) scale(.86) translateY(-12%);opacity:.2}}
+@keyframes s-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@supports (animation-timeline:view()){
+  /* barra de progresso de leitura no topo */
+  .motion .topbar::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--border-width-small) * -1);height:var(--border-width-medium);background:var(--foundation-bg-brand-second-secondary);transform-origin:left;animation:s-progress linear both;animation-timeline:scroll(root)}
+
+  /* a revelação por IntersectionObserver sai de cena: quem manda é a rolagem */
+  .motion .reveal{opacity:1;transform:none;transition:none}
+
+  /* hero: ao sair da tela, inclina para trás como página virando */
+  .motion .hero__copy,.motion .hero .form-card{animation-timeline:view();animation-range:exit;animation-name:s-exit;animation-timing-function:linear;animation-fill-mode:both;animation-duration:auto;animation-delay:0s}
+  .motion .hero .form-card{transform-origin:50% 100%}
+
+  /* títulos se levantam dobrando no eixo X */
+  .motion .section-head h2,.motion .faq__head h2,.motion .closing h2{transform-origin:0 100%;animation:s-headline linear both;animation-timeline:view();animation-range:entry cover 32%}
+  .motion .section-head p,.motion .section-head .eyebrow,.motion .faq__head p,.motion .faq__head .eyebrow,.motion .closing__copy > p{animation:s-rise linear both;animation-timeline:view();animation-range:entry cover 22%}
+
+  /* pistas: distribuídas como cartas, e o lacre se rasga conforme rola */
+  .motion .pista{animation:s-deal linear both;animation-timeline:view();animation-range:entry -10% cover 38%}
+  .motion .pista:nth-child(3n+1){--deal:-45%}
+  .motion .pista:nth-child(3n){--deal:45%}
+  .motion .pista__seal{animation:s-seal linear both;animation-timeline:view();animation-range:entry 10% cover 42%}
+
+  /* vídeo abre como uma tela e se inclina ao sair */
+  .motion .video__frame{animation:s-unfold linear both;animation-timeline:view()}
+
+  /* panorama */
+  .motion .panorama__total{animation:s-rise linear both;animation-timeline:view();animation-range:entry cover 25%}
+  .motion .career{animation:s-row linear both;animation-timeline:view();animation-range:entry cover 18%}
+  .motion .detail{--hinge:-24deg;--swing:12%;animation:s-hinge linear both;animation-timeline:view();animation-range:entry entry 80%}
+  .motion .mapa{animation:s-link linear both;animation-timeline:view();animation-range:entry cover 30%}
+
+  /* professores */
+  .motion .socio:first-child{--deal:-40%}
+  .motion .socio:last-child{--deal:40%}
+  .motion .socio{animation:s-deal linear both;animation-timeline:view();animation-range:entry cover 30%}
+  .motion .prof{animation:s-row linear both;animation-timeline:view();animation-range:entry cover 20%}
+
+  /* números e pilares */
+  .motion .number{animation:s-pop linear both;animation-timeline:view();animation-range:entry cover 28%}
+  .motion .pillar{--hinge:28deg;animation:s-hinge linear both;animation-timeline:view();animation-range:entry entry 90%}
+
+  /* FAQ entra como bolhas de conversa */
+  .motion .qa{transform-origin:0 100%;animation:s-reply linear both;animation-timeline:view();animation-range:entry cover 18%}
+
+  /* fechamento */
+  .motion .gains li{animation:s-link linear both;animation-timeline:view();animation-range:entry cover 20%;--slide:-20%}
+  .motion .countdown__cell{animation:s-pop linear both;animation-timeline:view();animation-range:entry cover 30%}
+  .motion .closing .form-card{--hinge:-30deg;--swing:20%;animation:s-hinge linear both;animation-timeline:view();animation-range:entry entry 85%}
+}
+
+/* respostas do FAQ abrem com mola (tempo) */
+@keyframes open-answer{from{opacity:0;transform:translateY(-8%) scale(.96)}to{opacity:1;transform:none}}
+.anim .qa[open] .qa__a{animation:open-answer .45s cubic-bezier(.2,.8,.3,1.4) both;transform-origin:0 0}

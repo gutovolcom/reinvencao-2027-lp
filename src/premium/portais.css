@@ -1,0 +1,192 @@
+/* Reinvenção 2027 — direção de arte e composição responsiva */
+.brand{font-size:clamp(13px,1.05vw,17px);text-transform:uppercase;letter-spacing:.16em;white-space:nowrap}
+.brand b,.textlink .icon,.offer .icon,.last li svg{color:var(--red)}
+.headline h1{font-size:min(4.28vw,7.8svh,66px);text-transform:uppercase;line-height:1.08;letter-spacing:-.024em}
+.headline h1 span{letter-spacing:inherit;line-height:inherit;text-shadow:0 0 32px rgb(var(--red-5) / .15)}
+.headline>p.hero-line{line-height:1.46;max-width:24em;color:rgb(var(--mist-7))}
+.headline .offer{color:rgb(var(--white));letter-spacing:0}
+.headline .date{color:rgb(var(--mist-7))}
+.headline .date svg,.formtop svg{color:var(--red)}
+.intro,.mapcopy p,.profbar p,.caption,.clue p,.pillars p,.last p,.last li,.faq details p,.teachers p,.register p{text-wrap:pretty}
+.mapcopy h3,.preview h3,.formtop h3,.teachers h3{text-wrap:balance}
+.news h2 em,.perks h2 em,.proftitle h2 em,.panotitle h2 em,.preview h3 em{white-space:nowrap}
+.proftitle h2{max-width:13em}
+.proftitle .intro{max-width:38em}
+.perks h2{max-width:11em}
+.pitch h2{line-height:1.14}
+.last h2 em{display:block}
+.last .wrap>p{max-width:min(42%,490px)}
+.last .wrap>h3+p{max-width:25em}
+.last h2{max-width:10.3em}
+.paper details[open] summary{color:rgb(var(--red-3))}@media (hover:hover){.paper summary:hover{color:rgb(var(--red-3))}}
+.datahead{background-position:center 38%;background-image:linear-gradient(90deg,rgb(var(--night-4) / .97),rgb(var(--night-4) / .57) 70%,rgb(var(--night-4) / .06)),url(img/kv/vermelho.webp)}
+/* Um traço de luz percorre a borda sem cobrir texto ou ícone */
+@property --volta{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes orbita{to{--volta:360deg}}
+.btn,.nav-cta{position:relative;isolation:isolate;overflow:hidden}
+.btn{
+ background:linear-gradient(165deg,rgb(var(--white) / .07),transparent 50%,rgb(var(--red-1) / .21)),var(--red);
+ box-shadow:inset 0 1px 1px rgb(var(--rose-3)),inset 0 -1px 1px rgb(var(--red-9) / .47),0 8px 33px rgb(var(--red-4) / .18);
+}
+.nav-cta{background:rgb(var(--night-5));border-color:rgb(var(--red-5) / .7);box-shadow:inset 0 0 16px rgb(var(--red-5) / .13)}
+.nav-cta .icon{color:rgb(var(--red-10))}
+.textlink,.news .textlink{position:relative;border:0}
+.textlink:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:var(--red);transition:transform .32s,box-shadow .32s;transform-origin:left;transform:scaleX(.3)}
+.textlink:focus-visible:after{transform:scaleX(1);box-shadow:0 0 8px rgb(var(--red-7))}@media (hover:hover){.textlink:hover:after{transform:scaleX(1);box-shadow:0 0 8px rgb(var(--red-7))}}
+.play:focus-visible span{background:var(--red);box-shadow:0 0 20px rgb(var(--red-5) / .46)}@media (hover:hover){.play:hover span{background:var(--red);box-shadow:0 0 20px rgb(var(--red-5) / .46)}}
+:focus-visible{outline-offset:4px}
+.btn:focus-visible,.nav-cta:focus-visible{outline:2px solid white}
+
+/* Brasil com norte para cima e espaço livre nas quatro bordas */
+.atlas{
+ background:linear-gradient(90deg,rgb(var(--night-1)) 5%,rgb(var(--night-1) / .98) 34%,rgb(var(--night-1) / .52) 66%,rgb(var(--night-1) / .19)),url(img/kv/trilhas.webp) center 16%/cover no-repeat,rgb(var(--night-1));
+ min-height:clamp(385px,32vw,520px)
+}
+.chart{inset:2% 1% 2% 50%}
+.mapcopy{padding-block:clamp(40px,4.3vw,74px)}
+.mapcopy h3{line-height:1.1;letter-spacing:-.034em}
+.mapcopy p{color:rgb(var(--mist-7));text-wrap:balance}
+.mapcopy em{text-shadow:0 0 22px rgb(var(--red-5) / .1)}
+/* O palco é contínuo. A luz fica atrás dos retratos. */
+#professores{isolation:isolate;background:rgb(var(--night-1));overflow:hidden}
+#professores:before{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1}
+#professores:before{
+ background:url(img/kv/portais.webp) right top/cover no-repeat;
+ mask-image:linear-gradient(black 40%,rgb(var(--black) / .67) 56%,transparent 70%)
+}
+.proftitle{position:relative;isolation:isolate}
+.proftitle:before{content:"";position:absolute;inset:-10% 26% -10% -10%;z-index:-1;background:linear-gradient(90deg,rgb(var(--night-1) / .87) 55%,transparent 100%);mask-image:linear-gradient(transparent,rgb(var(--black)) 24%,rgb(var(--black)) 78%,transparent)}
+.proftitle{margin-bottom:clamp(22px,2.2vw,40px)}
+.controls button{background:rgb(var(--night-1) / .71);backdrop-filter:blur(8px);border-color:rgb(var(--white) / .4)}
+.teachers{gap:14px}
+.teachers li{text-align:center;min-width:0}
+.teachers p{overflow-wrap:break-word}
+.teachers h3{position:relative;margin:-10px 0 6px;line-height:1.14}
+.teachers p{line-height:1.42;padding-inline:5px;text-wrap:balance}
+.meter{margin-top:36px}
+.meter i{box-shadow:0 0 8px var(--red)}
+.profbar{margin-top:22px;padding-right:5px}
+.stories h2 em{display:block}
+.pitch .intro,.news .intro,.faq summary,.last .wrap>p{text-wrap:balance}
+.last h2 em{white-space:normal}
+@media(min-width:1800px){
+ .bar.wrap,.h3d .wrap{width:76%;max-width:none}
+ .headline h1{font-size:min(3.52vw,7.55svh,110px)}
+ .headline .live{font-size:clamp(14px,.77vw,21px)}
+ .headline>p.hero-line{font-size:min(1.18vw,2.6svh,32px)}
+ .headline .offer{font-size:clamp(18px,1.08vw,29px)}
+ .headline .date{font-size:clamp(16px,.95vw,26px)}
+ .headline .btn{font-size:clamp(20px,1.2vw,32px)}
+ .headline .play{font-size:clamp(17px,1vw,26px)}
+ #professores:before{background-size:100% 100%}
+}
+@media(min-width:741px) and (max-width:1023px){
+ .proftitle:before{inset:-5% 13% -15% -15%;background:linear-gradient(90deg,rgb(var(--night-1) / .93) 71%,transparent)}
+ .proftitle .intro{max-width:30em}
+ .last{background-image:linear-gradient(90deg,rgb(var(--night-1)) 35%,rgb(var(--night-1) / .9) 51%,transparent 90%),url(cycles/desktop/108.webp)}
+ .last h2{font-size:clamp(32px,4.6vw,40px)}
+ footer .wrap{font-size:11px;gap:14px}
+ footer .gran-logo svg{width:78px}
+}
+@media(min-width:560px) and (max-width:740px){
+ #professores .teachers li{flex-basis:calc((100% - 28px)/3)}
+}
+@media(max-width:380px){
+ .teachers li h3{font-size:clamp(16px,4.6vw,18px)}
+ .teachers li p{font-size:12px;padding:0}
+ .pitch .date{font-size:13px}
+ .news h2,.stories h2,.proftitle h2,.perks h2{font-size:8.45vw}
+}
+.pillars svg{color:rgb(var(--red-5));filter:drop-shadow(0 0 6px rgb(var(--red-5) / .31))}
+.why{background:linear-gradient(rgb(var(--night-1)),rgb(var(--night-4)))}
+.numbers{background:linear-gradient(90deg,rgb(var(--night-1) / .4),rgb(var(--night-4) / .88) 25%,rgb(var(--night-4) / .88) 78%,rgb(var(--night-4) / .4)),url(img/kv/vermelho.webp) center 63%/cover}
+.numbers div{color:rgb(var(--mist-7))}
+@media(min-width:1024px){
+ .teachers{gap:20px}
+ .last{background-image:linear-gradient(90deg,rgb(var(--night-1)) 0%,rgb(var(--night-1)) 36%,rgb(var(--night-1) / .67) 55%,transparent 98%),url(cycles/desktop/108.webp)}
+}
+@media(min-width:1024px) and (max-height:750px){
+ .headline h1{margin-top:16px;font-size:min(4.25vw,7.55svh)}
+ .headline .date{margin:16px 0 22px}
+ .headline>p.hero-line{margin-top:14px}
+}
+@media(max-width:1180px){
+ .bar>a:first-child{gap:12px}
+ .brand{padding-left:12px;letter-spacing:.095em}
+ .mapcopy h3{font-size:clamp(28px,3.2vw,38px)}
+}
+@media(max-width:1023px){
+ .headline h1{font-size:min(9.6vw,62px)}
+ .h3d__copy{padding:36px 0 22px}
+ .headline .live{letter-spacing:.02em}
+ .headline .date{margin:18px 0 23px}
+ .last .wrap>p{max-width:50%}
+ .teachers{gap:20px}
+ .teachers h3{font-size:20px}
+ .proftitle>div{max-width:74%}
+ #professores:before{background-position:83% top}
+ .numbers div:nth-child(3){border-left:1px solid var(--line)}
+ .numbers b{font-size:clamp(29px,4.1vw,39px)}
+ .mapcopy{padding-left:9%}
+}
+@media(max-width:740px){
+ .headline h1{font-size:min(9.62vw,51px);margin:16px 0 0}
+ .h3d__copy{padding:26px 0 17px}
+ .headline .date{margin:14px 0 19px}
+ .h3d__copy{padding-bottom:12px}
+ .h3d__cue{height:72px;bottom:8px}
+ .headline>p.hero-line{max-width:23em}
+ .bar .nav-cta{min-height:40px}
+ .headline .offer{font-size:clamp(12px,3.46vw,15px)}
+ .headline .offer svg{width:16px}
+ .last{background:linear-gradient(180deg,rgb(var(--night-1)) 22%,rgb(var(--night-1) / .81) 75%,rgb(var(--night-1) / .38)),url(img/kv/trilhas.webp) 84% bottom/auto 56% no-repeat,rgb(var(--night-1))}
+ .last .wrap>p,.last .wrap>h3+p{max-width:100%}
+ .last h2{max-width:100%}
+ .last h2 em{display:inline}
+ .atlas{background:linear-gradient(transparent 10%,rgb(var(--night-1) / .4) 35%,rgb(var(--night-1)) 55%),url(img/kv/trilhas.webp) 76% top/auto 68% no-repeat,rgb(var(--night-1))}
+ .chart{inset:auto;height:clamp(225px,69vw,360px)}
+ .mapcopy{padding:8px 6% 29px}
+ .mapcopy h3{font-size:clamp(24px,6.7vw,32px);letter-spacing:-.027em}
+ .proftitle>div{max-width:none}
+ .proftitle .intro{font-size:15px}
+ #professores:before{background-position:82% 69%;background-size:auto 77%;mask-image:linear-gradient(transparent 17%,rgb(var(--black) / .27) 32%,black 46%,rgb(var(--black) / .6) 54%,transparent 65%)}
+ .proftitle:before{inset:-15% calc(0px - var(--edge)) 18%;background:rgb(var(--night-1) / .7)}
+ .teachers{gap:14px}
+ .teachers li{flex-basis:calc((100% - 14px)/2)}
+ .teachers h3{font-size:clamp(17px,4.7vw,21px)}
+ .teachers p{font-size:13px}
+ .controls{margin-top:19px;gap:10px}
+ .controls button{width:44px;height:44px}
+ .meter{margin-top:26px}
+ .profbar{gap:16px}
+ .profbar p{text-wrap:balance}
+ .teachers p{padding:0;font-size:clamp(12px,3.2vw,14px)}
+ .last li{line-height:1.45}
+ .numbers div:nth-child(3){border-left:none}
+ .numbers{background-size:cover;background-position:35% 50%}
+ .numbers div{display:grid;grid-template-columns:46% 1fr;gap:14px;text-wrap:pretty}
+ .numbers{background-image:linear-gradient(90deg,rgb(var(--night-1) / .73),rgb(var(--night-4) / .8) 70%,rgb(var(--night-4) / .5)),url(img/kv/vermelho.webp)}
+ .last .wrap>h3+p{color:rgb(var(--mist-9));max-width:23em}
+ .numbers b{font-size:clamp(23px,6.35vw,31px)}
+ .pitch .date{flex-wrap:wrap}
+ .pitch .date span+span{border:0;padding-left:0}
+}
+@media(max-width:375px){
+ .headline .offer{gap:5px}
+ .headline .offer svg{display:none}
+ .headline .date{gap:5px}
+ .numbers div{flex-wrap:nowrap;gap:8px;font-size:12px}
+ .numbers{padding-inline:15px}
+ .numbers b{font-size:clamp(21px,6.2vw,25px)}
+}
+@media(max-width:375px){
+ .numbers div{gap:10px}
+ .headline>p.hero-line{max-width:21em}
+}
+@media(min-width:1024px) and (max-height:610px){
+ .h3d__cue{bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .photo.lit img{transform:none}@media (hover:hover){.btn:hover:enabled,a.btn:hover,.btn:hover .icon{transform:none}}
+}
+

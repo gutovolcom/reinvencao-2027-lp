@@ -1,0 +1,23 @@
+.h3d .h3d__art{
+  inset:0; height:auto; mask-image:none; background:transparent;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.h3d .cristal{
+  position:relative; flex:none; aspect-ratio:1402/1122;
+  width:min(55vw,calc((100svh - var(--barra) - 48px)*1.24955));
+  transform:translate(var(--cx,22vw),var(--cy,-28px)) scale(var(--zoom,1));
+  mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 98%,transparent),linear-gradient(transparent,#000 4%,#000 87%,transparent);
+  mask-composite:intersect;
+}
+.h3d .cristal img,.h3d .cristal>video,.h3d .cristal>canvas{
+  display:block;position:absolute;inset:0;width:100%;height:100%;transform:none;mask:none;object-fit:contain;
+}
+.h3d .cristal video{opacity:0}
+.h3d .is-ready .cristal video{opacity:1}
+.h3d .cristal [hidden]{display:none}
+@media(max-width:1023px){
+  .h3d .h3d__art{height:var(--scene)}
+  .h3d .cristal{width:min(100vw,calc(var(--scene)*1.24955));transform:none}
+}
+@media(prefers-reduced-motion:reduce){.h3d .cristal{transform:translate(22vw,-28px)}}
+@media(max-width:1023px) and (prefers-reduced-motion:reduce){.h3d .cristal{transform:none}}

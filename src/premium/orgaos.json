@@ -1,0 +1,524 @@
+{
+  "PRF": {
+    "src": "org-prf",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PRF"
+  },
+  "PCDF": {
+    "src": "org-pcdf",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PCDF"
+  },
+  "PC RJ": {
+    "src": "org-pc-rj",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PC RJ"
+  },
+  "PC MG": {
+    "src": "org-pc-mg",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PC MG"
+  },
+  "PMMG": {
+    "src": "org-pmmg",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PMMG"
+  },
+  "PMDF": {
+    "src": "org-pmdf",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PMDF"
+  },
+  "PM SP": {
+    "src": "org-pm-sp",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PM SP"
+  },
+  "PM BA": {
+    "src": "org-pm-ba",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PM BA"
+  },
+  "PP PB": {
+    "src": "org-pp-pb",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PP PB"
+  },
+  "Ministério da Saúde": {
+    "src": "simbolo-wsaude2",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Ministério da Saúde"
+  },
+  "Ebserh": {
+    "src": "simbolo-uebs",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Ebserh"
+  },
+  "SES DF Especialista": {
+    "src": "marca-saude-df",
+    "label": "SES DF Especialista",
+    "reverse": false,
+    "wordmark": true
+  },
+  "SES PE": {
+    "src": "marca-saude-pe",
+    "label": "SES PE",
+    "reverse": false,
+    "wordmark": true
+  },
+  "PND": {
+    "src": "simbolo-wpnd0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "PND"
+  },
+  "SEDF": {
+    "src": "marca-educacao-df",
+    "label": "SEDF",
+    "reverse": false,
+    "wordmark": true
+  },
+  "Seduc MA": {
+    "src": "simbolo-ma0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Seduc MA"
+  },
+  "Seduc AM": {
+    "src": "marca-educacao-am",
+    "label": "Seduc AM",
+    "reverse": true,
+    "wordmark": true
+  },
+  "Semed Manaus": {
+    "src": "marca-semed-manaus",
+    "label": "Semed Manaus",
+    "reverse": true,
+    "wordmark": true
+  },
+  "TRT MT": {
+    "src": "simbolo-jtrt231",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TRT MT"
+  },
+  "TRT BA": {
+    "src": "simbolo-vba2",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TRT BA"
+  },
+  "TRT MG": {
+    "src": "simbolo-trt30",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TRT MG"
+  },
+  "TRT PR": {
+    "src": "simbolo-htrt91",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TRT PR"
+  },
+  "TRT PI": {
+    "src": "simbolo-htrt224",
+    "wordmark": false,
+    "reverse": false,
+    "label": "TRT PI"
+  },
+  "TJ AL": {
+    "src": "simbolo-vtj3",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TJ AL"
+  },
+  "TJ GO": {
+    "src": "simbolo-jtjgo0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TJ GO"
+  },
+  "TJ TO": {
+    "src": "simbolo-tjto1",
+    "wordmark": false,
+    "reverse": false,
+    "label": "TJ TO"
+  },
+  "TJ PR": {
+    "src": "simbolo-tjpr1",
+    "wordmark": true,
+    "reverse": true,
+    "label": "TJ PR"
+  },
+  "AGU Unificado": {
+    "src": "simbolo-wagu1",
+    "wordmark": true,
+    "reverse": false,
+    "label": "AGU Unificado"
+  },
+  "TJDFT": {
+    "src": "simbolo-tjdft0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TJDFT"
+  },
+  "MP SP": {
+    "src": "simbolo-wmpsp1",
+    "wordmark": true,
+    "reverse": false,
+    "label": "MP SP"
+  },
+  "PGE MA": {
+    "src": "marca-pge-ma",
+    "label": "PGE MA",
+    "reverse": true,
+    "wordmark": true
+  },
+  "DPU": {
+    "src": "simbolo-dpu0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "DPU"
+  },
+  "Bacen": {
+    "src": "simbolo-vnord0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Bacen"
+  },
+  "Banco do Brasil": {
+    "src": "org-banco-do-brasil",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Banco do Brasil"
+  },
+  "Banco do Nordeste": {
+    "src": "simbolo-ybnb0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Banco do Nordeste"
+  },
+  "Caixa": {
+    "src": "simbolo-qcaixa0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Caixa"
+  },
+  "AL PB": {
+    "src": "simbolo-valpb2",
+    "wordmark": true,
+    "reverse": false,
+    "label": "AL PB"
+  },
+  "Alema": {
+    "src": "simbolo-alema1",
+    "wordmark": false,
+    "reverse": false,
+    "label": "Alema"
+  },
+  "ALE MT": {
+    "src": "simbolo-jalemt1",
+    "wordmark": true,
+    "reverse": false,
+    "label": "ALE MT"
+  },
+  "Alepe": {
+    "src": "simbolo-alepe0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Alepe"
+  },
+  "Câmara de Florianópolis SC": {
+    "src": "simbolo-floripa0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Câmara de Florianópolis SC"
+  },
+  "Câmara de Boa Vista RR": {
+    "src": "marca-camara-boa-vista",
+    "label": "Câmara de Boa Vista RR",
+    "reverse": false,
+    "wordmark": false
+  },
+  "CVM": {
+    "src": "org-cvm",
+    "wordmark": true,
+    "reverse": false,
+    "label": "CVM"
+  },
+  "Sefaz BA": {
+    "src": "simbolo-ba0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Sefaz BA"
+  },
+  "TRT 3": {
+    "src": "simbolo-trt30",
+    "wordmark": true,
+    "reverse": false,
+    "label": "TRT 3"
+  },
+  "CNEN": {
+    "src": "simbolo-wcnen2",
+    "wordmark": true,
+    "reverse": false,
+    "label": "CNEN"
+  },
+  "Receita Federal": {
+    "src": "simbolo-rf0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Receita Federal"
+  },
+  "Sefaz RS": {
+    "src": "simbolo-rs1",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Sefaz RS"
+  },
+  "TCU": {
+    "src": "simbolo-vtcu2",
+    "wordmark": false,
+    "reverse": false,
+    "label": "TCU"
+  },
+  "TCE RJ": {
+    "src": "marca-tce-rj",
+    "label": "TCE RJ",
+    "reverse": false,
+    "wordmark": true
+  },
+  "TCE AM": {
+    "src": "simbolo-tceam1",
+    "wordmark": false,
+    "reverse": false,
+    "label": "TCE AM"
+  },
+  "TCE BA": {
+    "src": "marca-tce-ba",
+    "label": "TCE BA",
+    "reverse": false,
+    "wordmark": true
+  },
+  "Seger ES": {
+    "src": "marca-seger-es",
+    "label": "Seger ES",
+    "reverse": false,
+    "wordmark": true
+  },
+  "INSS": {
+    "src": "org-inss",
+    "wordmark": true,
+    "reverse": false,
+    "label": "INSS"
+  },
+  "Abin": {
+    "src": "simbolo-qabin0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Abin"
+  },
+  "Petrobras": {
+    "src": "simbolo-qpetro0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Petrobras"
+  },
+  "ANTT": {
+    "src": "simbolo-qantt0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "ANTT"
+  },
+  "Cofen": {
+    "src": "org-cofen",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Cofen"
+  },
+  "Metrô DF": {
+    "src": "org-metro-df",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Metrô DF"
+  },
+  "Enare": {
+    "src": "simbolo-enare0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Enare"
+  },
+  "Residências SES DF": {
+    "src": "marca-saude-df",
+    "label": "Residências SES DF",
+    "reverse": false,
+    "wordmark": true
+  },
+  "SES GO": {
+    "src": "marca-saude-go",
+    "label": "SES GO",
+    "reverse": false,
+    "wordmark": true
+  },
+  "USP": {
+    "src": "simbolo-qusp2",
+    "wordmark": true,
+    "reverse": false,
+    "label": "USP"
+  },
+  "Fiocruz": {
+    "src": "simbolo-fiocruz0",
+    "wordmark": false,
+    "reverse": false,
+    "label": "Fiocruz"
+  },
+  "HIAE": {
+    "src": "org-hiae",
+    "wordmark": true,
+    "reverse": false,
+    "label": "HIAE"
+  },
+  "Fundatec": {
+    "src": "simbolo-yfund1",
+    "wordmark": true,
+    "reverse": true,
+    "label": "Fundatec"
+  },
+  "A.C. Camargo": {
+    "src": "simbolo-wcam0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "A.C. Camargo"
+  },
+  "Hospital do Amor de Barretos": {
+    "src": "simbolo-amor0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "Hospital do Amor de Barretos"
+  },
+  "ESA": {
+    "src": "simbolo-esa0",
+    "wordmark": false,
+    "reverse": false,
+    "label": "ESA"
+  },
+  "EsPCEx": {
+    "src": "simbolo-espcex0",
+    "wordmark": false,
+    "reverse": false,
+    "label": "EsPCEx"
+  },
+  "EsFCEx": {
+    "src": "simbolo-wesf1",
+    "wordmark": false,
+    "reverse": false,
+    "label": "EsFCEx"
+  },
+  "CFS 1 e 2": {
+    "src": "simbolo-zeear",
+    "wordmark": false,
+    "reverse": false,
+    "label": "CFS 1 e 2"
+  },
+  "AFA": {
+    "src": "simbolo-hafa0",
+    "wordmark": false,
+    "reverse": false,
+    "label": "AFA"
+  },
+  "EPCAR": {
+    "src": "org-epcar",
+    "wordmark": false,
+    "reverse": false,
+    "label": "EPCAR"
+  },
+  "ITA": {
+    "src": "simbolo-uita",
+    "wordmark": false,
+    "reverse": false,
+    "label": "ITA"
+  },
+  "Fuzileiro Naval Soldado": {
+    "src": "simbolo-vcfn2",
+    "wordmark": false,
+    "reverse": false,
+    "label": "Fuzileiro Naval Soldado"
+  },
+  "PC TO": {
+    "src": "simbolo-wpcto0",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PC TO"
+  },
+  "PC MS": {
+    "src": "org-pc-ms",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PC MS"
+  },
+  "PC AM": {
+    "src": "simbolo-pcam0",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PC AM"
+  },
+  "PC SE": {
+    "src": "simbolo-xpcsea",
+    "wordmark": false,
+    "reverse": false,
+    "label": "PC SE"
+  },
+  "AGU Servidores": {
+    "src": "simbolo-wagu1",
+    "wordmark": true,
+    "reverse": false,
+    "label": "AGU Servidores"
+  },
+  "MP MS": {
+    "src": "simbolo-hmpms2",
+    "wordmark": false,
+    "reverse": false,
+    "label": "MP MS"
+  },
+  "MP PA": {
+    "src": "simbolo-mppa0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "MP PA"
+  },
+  "MP SC": {
+    "src": "simbolo-mpsc1",
+    "wordmark": true,
+    "reverse": true,
+    "label": "MP SC"
+  },
+  "PGE BA": {
+    "src": "marca-pge-ba",
+    "label": "PGE BA",
+    "reverse": false,
+    "wordmark": true
+  },
+  "PGE RJ": {
+    "src": "simbolo-pgerj0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "PGE RJ"
+  },
+  "DPE BA": {
+    "src": "simbolo-dpeba0",
+    "wordmark": true,
+    "reverse": false,
+    "label": "DPE BA"
+  }
+}

@@ -1,0 +1,440 @@
+/*tokens*/
+:root, .granberry-light {
+  /* superfícies */
+  --foundation-bg-disabled: #eeeeee;
+  --foundation-bg-highContrast: #ffffff;
+  --foundation-bg-mid: #676d8e;
+  --foundation-bg-neutral-highContrast: #11131d;
+  --foundation-bg-neutral-primary: #fafafa;
+  --foundation-bg-neutral-secondary: #676d8e;
+  --foundation-bg-primary: #ffffff;
+  --foundation-bg-weak: #fafafa;
+
+  /* marca (não indicam clique) */
+  --foundation-bg-brand-ai-primary: #e1ff89;
+  --foundation-bg-brand-ai-secondary: #caff39;
+  --foundation-bg-brand-first-primary: #e4f7ff;
+  --foundation-bg-brand-first-secondary: #0d134c;
+  --foundation-bg-brand-second-primary: #ffccc7;
+  --foundation-bg-brand-second-secondary: #dd303e;
+  --foundation-bg-brand-third-primary: #ffc8ff;
+  --foundation-bg-brand-third-secondary: #f255ce;
+
+  /* feedback */
+  --foundation-bg-feedback-danger-primary: #b6524b;
+  --foundation-bg-feedback-danger-secondary: #fee6e5;
+  --foundation-bg-feedback-info-primary: #419297;
+  --foundation-bg-feedback-info-secondary: #d9f9f6;
+  --foundation-bg-feedback-success-primary: #419b75;
+  --foundation-bg-feedback-success-secondary: #e0f3e9;
+  --foundation-bg-feedback-warning-primary: #b1862f;
+  --foundation-bg-feedback-warning-secondary: #fefacc;
+
+  /* texto de conteúdo */
+  --foundation-txt-body: #555555;
+  --foundation-txt-danger: #860004;
+  --foundation-txt-disabled: #888888;
+  --foundation-txt-highlight: #333333;
+  --foundation-txt-info: #005c62;
+  --foundation-txt-label: #333333;
+  --foundation-txt-muted: #bbbbbb;
+  --foundation-txt-success: #006539;
+  --foundation-txt-title: #333333;
+  --foundation-txt-warning: #7d4a00;
+
+  /* texto sobre fundo colorido */
+  --foundation-txt-on-brand-ai-primary: #3b6100;
+  --foundation-txt-on-brand-ai-secondary: #000000;
+  --foundation-txt-on-brand-first-primary: #485998;
+  --foundation-txt-on-brand-first-secondary: #ffffff;
+  --foundation-txt-on-brand-second-primary: #b2001a;
+  --foundation-txt-on-brand-second-secondary: #ffffff;
+  --foundation-txt-on-brand-third-primary: #a60089;
+  --foundation-txt-on-brand-third-secondary: #000000;
+  --foundation-txt-on-feedback-danger-primary: #ffffff;
+  --foundation-txt-on-feedback-danger-secondary: #644d4b;
+  --foundation-txt-on-feedback-info-primary: #002228;
+  --foundation-txt-on-feedback-info-secondary: #3b5d5a;
+  --foundation-txt-on-feedback-success-primary: #002702;
+  --foundation-txt-on-feedback-success-secondary: #45594f;
+  --foundation-txt-on-feedback-warning-primary: #390800;
+  --foundation-txt-on-feedback-warning-secondary: #5f5a27;
+  --foundation-txt-on-mid: #ffffff;
+  --foundation-txt-on-neutral-highContrast: #ffffff;
+  --foundation-txt-on-neutral-primary: #000000;
+  --foundation-txt-on-neutral-secondary: #ffffff;
+
+  /* bordas */
+  --foundation-border-brand-ai-primary: #ddff84;
+  --foundation-border-brand-ai-secondary: #8dbd00;
+  --foundation-border-brand-first-primary: #a8bfff;
+  --foundation-border-brand-first-secondary: #070741;
+  --foundation-border-brand-second-primary: #ff9c9a;
+  --foundation-border-brand-second-secondary: #b2001a;
+  --foundation-border-brand-third-primary: #ffb1ff;
+  --foundation-border-brand-third-secondary: #bf1aa0;
+  --foundation-border-disabled: #dddddd;
+  --foundation-border-feedback-danger-primary: #c06b65;
+  --foundation-border-feedback-danger-secondary: #fee9e8;
+  --foundation-border-feedback-info-primary: #5ca1a5;
+  --foundation-border-feedback-info-secondary: #def9f7;
+  --foundation-border-feedback-success-primary: #5ca989;
+  --foundation-border-feedback-success-secondary: #e4f4eb;
+  --foundation-border-feedback-warning-primary: #bc974c;
+  --foundation-border-feedback-warning-secondary: #fefad3;
+  --foundation-border-highContrast: #fafafa;
+  --foundation-border-mid: #777777;
+  --foundation-border-neutral-highContrast: #000001;
+  --foundation-border-neutral-primary: #ebedf3;
+  --foundation-border-neutral-secondary: #57595f;
+  --foundation-border-primary: #ebedf3;
+  --foundation-border-weak: #dddddd;
+
+  /* ação: a única família que indica clique */
+  --acao-bg: #0072d6;
+  --acao-bg-active: #d957b3;
+  --acao-bg-focus: #2a8add;
+  --acao-bg-hover: #2285dc;
+  --acao-borda: #177fda;
+  --acao-borda-active: #d46ebf;
+  --acao-borda-focus: #4196e2;
+  --acao-borda-hover: #3992e0;
+  --acao-txt: #ffffff;
+  --acao-txt-active: #47001c;
+  --acao-txt-focus: #000068;
+  --acao-txt-hover: #000068;
+  --acao2-bg: #e0f3ff;
+  --acao2-bg-active: #d6ecfd;
+  --acao2-bg-focus: #d9eefd;
+  --acao2-bg-hover: #daeffe;
+  --acao2-borda: #dcf0fe;
+  --acao2-borda-active: #d2eafc;
+  --acao2-borda-focus: #d4ecfd;
+  --acao2-borda-hover: #d6ecfd;
+  --acao2-txt: #000000;
+  --acao2-txt-active: #485862;
+  --acao2-txt-focus: #485862;
+  --acao2-txt-hover: #485862;
+
+  /* espaçamento */
+  --foundation-spacing-extraLarge: 1.5rem;
+  --foundation-spacing-extraSmall: 0.5rem;
+  --foundation-spacing-giga: 2.75rem;
+  --foundation-spacing-large: 1.25rem;
+  --foundation-spacing-medium: 1rem;
+  --foundation-spacing-mega: 1.75rem;
+  --foundation-spacing-micro: 0.25rem;
+  --foundation-spacing-peta: 7.25rem;
+  --foundation-spacing-small: 0.75rem;
+  --foundation-spacing-tera: 4.5rem;
+  --foundation-spacing-zero: 0;
+
+  /* tamanho */
+  --foundation-sizing-extraLarge: 1.5rem;
+  --foundation-sizing-extraSmall: 0.5rem;
+  --foundation-sizing-giga: 2.75rem;
+  --foundation-sizing-large: 1.25rem;
+  --foundation-sizing-medium: 1rem;
+  --foundation-sizing-mega: 1.75rem;
+  --foundation-sizing-micro: 0.25rem;
+  --foundation-sizing-nano: 0.125rem;
+  --foundation-sizing-peta: 7.25rem;
+  --foundation-sizing-pico: 0.0625rem;
+  --foundation-sizing-small: 0.75rem;
+  --foundation-sizing-tera: 4.5rem;
+  --foundation-sizing-zero: 0;
+
+  /* raio e largura de borda */
+  --border-radii-circular: 62.5rem;
+  --border-radii-extraLarge: 1.75rem;
+  --border-radii-extraSmall: 0.5rem;
+  --border-radii-large: 1.5rem;
+  --border-radii-medium: 1rem;
+  --border-radii-mega: 2.75rem;
+  --border-radii-micro: 0.25rem;
+  --border-radii-small: 0.75rem;
+  --border-radii-straight: 0;
+  --border-width-extraLarge: 0.5rem;
+  --border-width-large: 0.25rem;
+  --border-width-medium: 0.125rem;
+  --border-width-none: 0;
+  --border-width-small: 0.0625rem;
+}
+
+.granberry-dark {
+  /* superfícies */
+  --foundation-bg-disabled: #222222;
+  --foundation-bg-highContrast: #000000;
+  --foundation-bg-neutral-highContrast: #e9eaed;
+  --foundation-bg-neutral-primary: #020813;
+  --foundation-bg-primary: #000000;
+  --foundation-bg-weak: #020813;
+
+  /* marca (não indicam clique) */
+  --foundation-bg-brand-ai-primary: #001000;
+  --foundation-bg-brand-first-primary: #010013;
+  --foundation-bg-brand-second-primary: #2c0000;
+  --foundation-bg-brand-third-primary: #28001e;
+
+  /* feedback */
+  --foundation-bg-feedback-danger-primary: #892622;
+  --foundation-bg-feedback-danger-secondary: #d1bbbb;
+  --foundation-bg-feedback-info-primary: #14666d;
+  --foundation-bg-feedback-info-secondary: #adcecc;
+  --foundation-bg-feedback-success-primary: #146f4c;
+  --foundation-bg-feedback-success-secondary: #b3c7bf;
+  --foundation-bg-feedback-warning-primary: #845a05;
+  --foundation-bg-feedback-warning-secondary: #d1cea2;
+
+  /* texto de conteúdo */
+  --foundation-txt-body: #bbbbbb;
+  --foundation-txt-danger: #c35b4f;
+  --foundation-txt-highlight: #dddddd;
+  --foundation-txt-info: #50979c;
+  --foundation-txt-label: #dddddd;
+  --foundation-txt-muted: #555555;
+  --foundation-txt-success: #51a178;
+  --foundation-txt-title: #dddddd;
+  --foundation-txt-warning: #b88a46;
+
+  /* texto sobre fundo colorido */
+  --foundation-txt-on-brand-ai-primary: #e4ff9d;
+  --foundation-txt-on-brand-first-primary: #e7f7ff;
+  --foundation-txt-on-brand-second-primary: #ffd4ce;
+  --foundation-txt-on-brand-third-primary: #ffd1ff;
+  --foundation-txt-on-feedback-danger-primary: #ffded1;
+  --foundation-txt-on-feedback-danger-secondary: #020000;
+  --foundation-txt-on-feedback-info-primary: #ceffff;
+  --foundation-txt-on-feedback-info-secondary: #000101;
+  --foundation-txt-on-feedback-success-primary: #cdffe6;
+  --foundation-txt-on-feedback-success-secondary: #000100;
+  --foundation-txt-on-feedback-warning-primary: #ffe3ae;
+  --foundation-txt-on-feedback-warning-secondary: #010000;
+  --foundation-txt-on-neutral-highContrast: #000000;
+  --foundation-txt-on-neutral-primary: #ffffff;
+
+  /* bordas */
+  --foundation-border-brand-ai-primary: #264400;
+  --foundation-border-brand-ai-secondary: #d7fc8e;
+  --foundation-border-brand-first-primary: #020024;
+  --foundation-border-brand-first-secondary: #354376;
+  --foundation-border-brand-second-primary: #550000;
+  --foundation-border-brand-second-secondary: #f06162;
+  --foundation-border-brand-third-primary: #560044;
+  --foundation-border-brand-third-secondary: #fd79dc;
+  --foundation-border-disabled: #333333;
+  --foundation-border-feedback-danger-primary: #752220;
+  --foundation-border-feedback-danger-secondary: #b3a1a2;
+  --foundation-border-feedback-info-primary: #115960;
+  --foundation-border-feedback-info-secondary: #94b1b1;
+  --foundation-border-feedback-success-primary: #116043;
+  --foundation-border-feedback-success-secondary: #99aba6;
+  --foundation-border-feedback-warning-primary: #714e07;
+  --foundation-border-feedback-warning-secondary: #b3b18d;
+  --foundation-border-highContrast: #11131d;
+  --foundation-border-mid: #999999;
+  --foundation-border-neutral-highContrast: #f7f8fd;
+  --foundation-border-neutral-primary: #020203;
+  --foundation-border-neutral-secondary: #74767c;
+  --foundation-border-primary: #020203;
+  --foundation-border-weak: #333333;
+
+  /* ação: a única família que indica clique */
+  --acao-bg-active: #b63591;
+  --acao-bg-focus: #1070c4;
+  --acao-bg-hover: #0e71c8;
+  --acao-borda: #0971cc;
+  --acao-borda-active: #a43e8f;
+  --acao-borda-focus: #1970bb;
+  --acao-borda-hover: #1770be;
+  --acao-txt-active: #ffffff;
+  --acao-txt-focus: #c3fdff;
+  --acao-txt-hover: #ffffff;
+  --acao2-bg-active: #b3cadb;
+  --acao2-bg-focus: #bfd5e4;
+  --acao2-bg-hover: #c5dbe9;
+  --acao2-borda: #cee3f0;
+  --acao2-borda-active: #a1bacc;
+  --acao2-borda-focus: #adc5d6;
+  --acao2-borda-hover: #b3cadb;
+  --acao2-txt-active: #000002;
+  --acao2-txt-focus: #000002;
+  --acao2-txt-hover: #000002;
+}
+:root{
+  --semantic-typography-fontFamilies-code: Fira Code;
+  --semantic-typography-fontFamilies-content: Montserrat;
+  --semantic-typography-fontFamilies-display: Margem;
+  --semantic-typography-fontFamilies-main: Margem;
+  --semantic-typography-fontSizes-exa: 3.75rem;
+  --semantic-typography-fontSizes-extraLarge: 1.5rem;
+  --semantic-typography-fontSizes-extraSmall: .75rem;
+  --semantic-typography-fontSizes-giga: 2.25rem;
+  --semantic-typography-fontSizes-large: 1.25rem;
+  --semantic-typography-fontSizes-medium: 1rem;
+  --semantic-typography-fontSizes-mega: 1.75rem;
+  --semantic-typography-fontSizes-micro: .625rem;
+  --semantic-typography-fontSizes-nano: .5rem;
+  --semantic-typography-fontSizes-peta: 3rem;
+  --semantic-typography-fontSizes-small: .875rem;
+  --semantic-typography-fontSizes-tera: 2.5rem;
+  --semantic-typography-fontSizes-zetta: 4.5rem;
+  --semantic-typography-fontWeights-code-bold-italic: 700;
+  --semantic-typography-fontWeights-code-bold-normal: 700;
+  --semantic-typography-fontWeights-code-light-italic: 300;
+  --semantic-typography-fontWeights-code-light-normal: 300;
+  --semantic-typography-fontWeights-code-regular-italic: 400;
+  --semantic-typography-fontWeights-code-regular-normal: 400;
+  --semantic-typography-fontWeights-code-semibold-italic: 500;
+  --semantic-typography-fontWeights-code-semibold-normal: 500;
+  --semantic-typography-fontWeights-code-stronger-italic: 900;
+  --semantic-typography-fontWeights-code-stronger-normal: 900;
+  --semantic-typography-fontWeights-content-bold-italic: 700;
+  --semantic-typography-fontWeights-content-bold-normal: 700;
+  --semantic-typography-fontWeights-content-light-italic: 400;
+  --semantic-typography-fontWeights-content-light-normal: 300;
+  --semantic-typography-fontWeights-content-regular-italic: 400;
+  --semantic-typography-fontWeights-content-regular-normal: 400;
+  --semantic-typography-fontWeights-content-semibold-italic: 600;
+  --semantic-typography-fontWeights-content-semibold-normal: 600;
+  --semantic-typography-fontWeights-content-stronger-italic: 900;
+  --semantic-typography-fontWeights-content-stronger-normal: 900;
+  --semantic-typography-fontWeights-display-bold-italic: 700;
+  --semantic-typography-fontWeights-display-bold-normal: 700;
+  --semantic-typography-fontWeights-display-light-italic: 300;
+  --semantic-typography-fontWeights-display-light-normal: 300;
+  --semantic-typography-fontWeights-display-regular-italic: 400;
+  --semantic-typography-fontWeights-display-regular-normal: 400;
+  --semantic-typography-fontWeights-display-semibold-italic: 500;
+  --semantic-typography-fontWeights-display-semibold-normal: 500;
+  --semantic-typography-fontWeights-display-stronger-italic: 900;
+  --semantic-typography-fontWeights-display-stronger-normal: 900;
+  --semantic-typography-fontWeights-main-bold-italic: 700;
+  --semantic-typography-fontWeights-main-bold-normal: 700;
+  --semantic-typography-fontWeights-main-light-italic: 300;
+  --semantic-typography-fontWeights-main-light-normal: 300;
+  --semantic-typography-fontWeights-main-regular-italic: 400;
+  --semantic-typography-fontWeights-main-regular-normal: 400;
+  --semantic-typography-fontWeights-main-semibold-italic: 500;
+  --semantic-typography-fontWeights-main-semibold-normal: 500;
+  --semantic-typography-fontWeights-main-stronger-italic: 900;
+  --semantic-typography-fontWeights-main-stronger-normal: 900;
+  --semantic-typography-letterSpacings-regular: 0em;
+  --semantic-typography-letterSpacings-tight: -.72em;
+  --semantic-typography-letterSpacings-wild: .8em;
+  --semantic-typography-lineHeights-close-exa: 4.5rem;
+  --semantic-typography-lineHeights-close-extraLarge: 2rem;
+  --semantic-typography-lineHeights-close-extraSmall: 1rem;
+  --semantic-typography-lineHeights-close-giga: 2.75rem;
+  --semantic-typography-lineHeights-close-large: 1.5rem;
+  --semantic-typography-lineHeights-close-medium: 1.25rem;
+  --semantic-typography-lineHeights-close-mega: 2.25rem;
+  --semantic-typography-lineHeights-close-micro: .75rem;
+  --semantic-typography-lineHeights-close-nano: .75rem;
+  --semantic-typography-lineHeights-close-peta: 3.75rem;
+  --semantic-typography-lineHeights-close-small: 1.25rem;
+  --semantic-typography-lineHeights-close-tera: 3rem;
+  --semantic-typography-lineHeights-close-zetta: 5.5rem;
+  --semantic-typography-lineHeights-regular-exa: 5.25rem;
+  --semantic-typography-lineHeights-regular-extraLarge: 2.25rem;
+  --semantic-typography-lineHeights-regular-extraSmall: 1.25rem;
+  --semantic-typography-lineHeights-regular-giga: 3.25rem;
+  --semantic-typography-lineHeights-regular-large: 1.75rem;
+  --semantic-typography-lineHeights-regular-medium: 1.5rem;
+  --semantic-typography-lineHeights-regular-mega: 2.5rem;
+  --semantic-typography-lineHeights-regular-micro: 1rem;
+  --semantic-typography-lineHeights-regular-nano: .75rem;
+  --semantic-typography-lineHeights-regular-peta: 4.25rem;
+  --semantic-typography-lineHeights-regular-small: 1.25rem;
+  --semantic-typography-lineHeights-regular-tera: 3.5rem;
+  --semantic-typography-lineHeights-regular-zetta: 6.5rem;
+  --semantic-typography-lineHeights-tight-exa: 3.75rem;
+  --semantic-typography-lineHeights-tight-extraLarge: 1.5rem;
+  --semantic-typography-lineHeights-tight-extraSmall: .75rem;
+  --semantic-typography-lineHeights-tight-giga: 2.25rem;
+  --semantic-typography-lineHeights-tight-large: 1.25rem;
+  --semantic-typography-lineHeights-tight-medium: 1rem;
+  --semantic-typography-lineHeights-tight-mega: 1.75rem;
+  --semantic-typography-lineHeights-tight-micro: .75rem;
+  --semantic-typography-lineHeights-tight-nano: .5rem;
+  --semantic-typography-lineHeights-tight-peta: 3rem;
+  --semantic-typography-lineHeights-tight-small: 1rem;
+  --semantic-typography-lineHeights-tight-tera: 2.5rem;
+  --semantic-typography-lineHeights-tight-zetta: 4.5rem;
+  --semantic-typography-lineHeights-wild-exa: 6.75rem;
+  --semantic-typography-lineHeights-wild-extraLarge: 2.75rem;
+  --semantic-typography-lineHeights-wild-extraSmall: 1.5rem;
+  --semantic-typography-lineHeights-wild-giga: 4.25rem;
+  --semantic-typography-lineHeights-wild-large: 2.25rem;
+  --semantic-typography-lineHeights-wild-medium: 2rem;
+  --semantic-typography-lineHeights-wild-mega: 3.25rem;
+  --semantic-typography-lineHeights-wild-micro: 1.25rem;
+  --semantic-typography-lineHeights-wild-nano: 1rem;
+  --semantic-typography-lineHeights-wild-peta: 5.5rem;
+  --semantic-typography-lineHeights-wild-small: 1.75rem;
+  --semantic-typography-lineHeights-wild-tera: 4.5rem;
+  --semantic-typography-lineHeights-wild-zetta: 8.25rem;
+  --semantic-typography-textCase-capitalize: capitalize;
+  --semantic-typography-textCase-lowercase: lowercase;
+  --semantic-typography-textCase-normal: normal;
+  --semantic-typography-textCase-uppercase: uppercase;
+  --semantic-typography-textDecoration-default: default;
+  --semantic-typography-textDecoration-lineThrough: strike-through;
+  --semantic-typography-textDecoration-underline: underline;
+}
+.elevation-level_two{box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.06)}
+.elevation-level_three{box-shadow:0 2px 6px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.10)}
+.elevation-level_four{box-shadow:0 6px 16px rgba(0,0,0,.12),0 18px 44px rgba(0,0,0,.14)}
+/*/tokens*/
+.typography-theme_engine-action-regular-close-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-close-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-close-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-close-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-close-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-close-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-regular-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-regular-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-regular-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-regular-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-regular-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-regular-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-tight-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-tight-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-tight-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-tight-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-regular-tight-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-tight-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-close-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-close-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-close-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-close-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-close-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-close-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-regular-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-regular-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-regular-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-regular-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-regular-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-regular-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-tight-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-tight-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-tight-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-tight-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-action-strong-tight-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-tight-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-code-large{font-family:var(--semantic-typography-fontFamilies-code);font-weight:var(--semantic-typography-fontWeights-code-regular-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-tight-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-code-medium{font-family:var(--semantic-typography-fontFamilies-code);font-weight:var(--semantic-typography-fontWeights-code-regular-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-tight-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-code-small{font-family:var(--semantic-typography-fontFamilies-code);font-weight:var(--semantic-typography-fontWeights-code-regular-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-tight-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-content-body_large{font-family:var(--semantic-typography-fontFamilies-content);font-weight:var(--semantic-typography-fontWeights-content-regular-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-regular-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-content-body_small{font-family:var(--semantic-typography-fontFamilies-content);font-weight:var(--semantic-typography-fontWeights-content-regular-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-regular-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-content-body{font-family:var(--semantic-typography-fontFamilies-content);font-weight:var(--semantic-typography-fontWeights-content-regular-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-regular-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-content-informative{font-family:var(--semantic-typography-fontFamilies-content);font-weight:var(--semantic-typography-fontWeights-content-regular-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-regular-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-content-lead{font-family:var(--semantic-typography-fontFamilies-content);font-weight:var(--semantic-typography-fontWeights-content-regular-normal);font-size:var(--semantic-typography-fontSizes-extraLarge);line-height:var(--semantic-typography-lineHeights-regular-extraLarge);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-content-meta{font-family:var(--semantic-typography-fontFamilies-content);font-weight:var(--semantic-typography-fontWeights-content-regular-normal);font-size:var(--semantic-typography-fontSizes-extraSmall);line-height:var(--semantic-typography-lineHeights-close-extraSmall);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-content-quote{font-family:var(--semantic-typography-fontFamilies-content);font-weight:var(--semantic-typography-fontWeights-content-semibold-italic);font-style:italic;font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-regular-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-display-display_1{font-family:var(--semantic-typography-fontFamilies-display);font-weight:var(--semantic-typography-fontWeights-display-stronger-normal);font-size:var(--semantic-typography-fontSizes-exa);line-height:var(--semantic-typography-lineHeights-close-exa);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-display-display_2{font-family:var(--semantic-typography-fontFamilies-display);font-weight:var(--semantic-typography-fontWeights-display-bold-normal);font-size:var(--semantic-typography-fontSizes-exa);line-height:var(--semantic-typography-lineHeights-close-exa);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-display-display_3{font-family:var(--semantic-typography-fontFamilies-display);font-weight:var(--semantic-typography-fontWeights-display-light-normal);font-size:var(--semantic-typography-fontSizes-exa);line-height:var(--semantic-typography-lineHeights-close-exa);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-highlight_1{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-stronger-normal);font-size:var(--semantic-typography-fontSizes-peta);line-height:var(--semantic-typography-lineHeights-close-peta);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-highlight_2{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-bold-normal);font-size:var(--semantic-typography-fontSizes-peta);line-height:var(--semantic-typography-lineHeights-close-peta);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-highlight_3{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-light-normal);font-size:var(--semantic-typography-fontSizes-peta);line-height:var(--semantic-typography-lineHeights-close-peta);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-highlight_4{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-bold-normal);font-size:var(--semantic-typography-fontSizes-tera);line-height:var(--semantic-typography-lineHeights-close-tera);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-highlight_5{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-extraSmall);line-height:var(--semantic-typography-lineHeights-regular-extraSmall);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-title_1{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-close-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-uppercase);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-title_2{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-close-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-title_3{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-bold-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-close-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-title_4{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-regular-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-heading-title_5{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-bold-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-regular-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-hierarchy-headline_1{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-bold-normal);font-size:var(--semantic-typography-fontSizes-giga);line-height:var(--semantic-typography-lineHeights-close-giga);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-hierarchy-headline_2{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-italic);font-style:italic;font-size:var(--semantic-typography-fontSizes-mega);line-height:var(--semantic-typography-lineHeights-close-mega);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-hierarchy-headline_4{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-close-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-hierarchy-headline_5{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-bold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-close-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-hierarchy-headline_6{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-close-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-default)}
+.typography-theme_engine-link-regular-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-tight-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-underline)}
+.typography-theme_engine-link-regular-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-tight-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-underline)}
+.typography-theme_engine-link-regular-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-regular-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-tight-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-underline)}
+.typography-theme_engine-link-strong-large{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-large);line-height:var(--semantic-typography-lineHeights-tight-large);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-underline)}
+.typography-theme_engine-link-strong-medium{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-medium);line-height:var(--semantic-typography-lineHeights-tight-medium);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-underline)}
+.typography-theme_engine-link-strong-small{font-family:var(--semantic-typography-fontFamilies-main);font-weight:var(--semantic-typography-fontWeights-main-semibold-normal);font-size:var(--semantic-typography-fontSizes-small);line-height:var(--semantic-typography-lineHeights-tight-small);letter-spacing:var(--semantic-typography-letterSpacings-regular);text-transform:var(--semantic-typography-textCase-normal);text-decoration:var(--semantic-typography-textDecoration-underline)}
