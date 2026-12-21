@@ -399,6 +399,16 @@ const visible=new IntersectionObserver(entries=>{
 },{rootMargin:'80px 0px'});
 all('main>section').forEach(el=>visible.observe(el));
 
+// A luz que corre em volta dos botões e cards anima uma propriedade CSS registrada, o que
+// recalcula estilo e repinta a cada quadro. Durante a rolagem isso disputava o quadro com o
+// scroll e causava travadinhas. A luz pausa enquanto a página rola e volta logo depois.
+let rolando=0;
+addEventListener('scroll',()=>{
+  if(!rolando)document.documentElement.classList.add('rolando');
+  clearTimeout(rolando);
+  rolando=setTimeout(()=>{rolando=0;document.documentElement.classList.remove('rolando')},180);
+},{passive:true});
+
 
 
 const motionOK=motion;

@@ -161,3 +161,7 @@ body>footer{background:var(--noise),rgb(var(--night-1))}
  :root{--borda:linear-gradient(rgb(var(--base)),rgb(var(--base) / 0) 100px,rgb(var(--base) / 0) calc(100% - 100px),rgb(var(--base)))}
  .seam{--sw:80vw;--sh:160px}
 }
+
+/* Luz em volta de botões e cards: pausa durante a rolagem (ver main.js). */
+.rolando :is(.btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas)::before,
+.rolando :is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)::after{animation-play-state:paused!important}
