@@ -13,8 +13,9 @@
 .headline h1{white-space:nowrap}
 .headline h1 span{width:100%}
 .vault{aspect-ratio:1;content-visibility:auto}
-.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button,.clue,.formbox,.atlas,.scroll .icon)::before,
-.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button)::after,
+.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button,.clue,.formbox,.atlas)>luz-anel::before,
+.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button)>luz-brilho::before,
+.lazy main>section:not(.running) .scroll .icon::before,
 .lazy main>section:not(.running) .scroll .icon{animation-play-state:paused!important}
 .intro,.caption,.source,.clue p,.clue small,.pillars p,.register small,.faq details p,.profbar p{ text-wrap:pretty }
 @media(max-width:700px){
@@ -161,7 +162,7 @@ body>footer{background:var(--noise),rgb(var(--night-1))}
  :root{--borda:linear-gradient(rgb(var(--base)),rgb(var(--base) / 0) 100px,rgb(var(--base) / 0) calc(100% - 100px),rgb(var(--base)))}
  .seam{--sw:80vw;--sh:160px}
 }
-
-/* Luz em volta de botões e cards: pausa durante a rolagem (ver main.js). */
-.rolando :is(.btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas)::before,
-.rolando :is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)::after{animation-play-state:paused!important}
+/* Durante a rolagem a luz em volta de botões e cards congela e volta a girar logo
+   depois (main.js). O giro já roda na GPU; a pausa deixa a rolagem ainda mais leve
+   em celulares. */
+.rolando :is(luz-anel,luz-brilho)::before{animation-play-state:paused}

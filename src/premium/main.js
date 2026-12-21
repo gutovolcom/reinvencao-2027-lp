@@ -399,9 +399,27 @@ const visible=new IntersectionObserver(entries=>{
 },{rootMargin:'80px 0px'});
 all('main>section').forEach(el=>visible.observe(el));
 
-// A luz que corre em volta dos botões e cards anima uma propriedade CSS registrada, o que
-// recalcula estilo e repinta a cada quadro. Durante a rolagem isso disputava o quadro com o
-// scroll e causava travadinhas. A luz pausa enquanto a página rola e volta logo depois.
+// Luz que corre em volta dos botões e cards: cada um recebe luz-anel (o fio) e,
+// quando tem halo, luz-brilho. O estilo está em energia.css. O observador repõe
+// as luzes em botões criados ou reescritos depois (carreiras, dicas do cofre).
+const LUZ=':is(.btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas)';
+const BRILHO=':is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)';
+const acender=el=>{
+  if(!el.querySelector(':scope>luz-anel'))el.prepend(document.createElement('luz-anel'));
+  if(el.matches(BRILHO)&&!el.querySelector(':scope>luz-brilho'))el.append(document.createElement('luz-brilho'));
+};
+const acenderEm=no=>{
+  if(no.nodeType!==1)return;
+  if(no.matches(LUZ))acender(no);
+  no.querySelectorAll(LUZ).forEach(acender);
+};
+acenderEm(document.body);
+new MutationObserver(lista=>{
+  for(const m of lista){
+    if(m.target.nodeType===1&&m.target.matches(LUZ))acender(m.target);
+    m.addedNodes.forEach(acenderEm);
+  }
+}).observe(document.body,{childList:true,subtree:true});
 let rolando=0;
 addEventListener('scroll',()=>{
   if(!rolando)document.documentElement.classList.add('rolando');

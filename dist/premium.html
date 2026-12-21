@@ -1009,61 +1009,77 @@ footer{border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){@media (hover:hover){.film:hover img,.film:hover i{transform:none}}}
 
 /* Um gradiente angular gira ao redor da caixa. O mesmo arco se alonga
-   nas curvas e se comprime no centro de cada lado, como na referência. */
+   nas curvas e se comprime no centro de cada lado, como na referência.
+   Desempenho: luz-anel (o fio) e luz-brilho (o halo) são inseridos pelo main.js.
+   Cada um pinta o gradiente uma vez num quadrado (::before) que gira com
+   transform. O giro roda no compositor da GPU, sem recalcular estilo nem
+   repintar a cada quadro, e a máscara do contorno fica parada. O quadrado tem a
+   diagonal exata da caixa (conteúdo + padding), para cobrir os cantos em qualquer ângulo. */
 .btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas{
  position:relative;isolation:isolate;
  --speed:4.25s;--trail:rgb(var(--red-7));--hot-edge:rgb(var(--rose-2));--blade:1.5px;
 }
 .btn,.nav-cta{overflow:visible}
-:is(.btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas)::before,
-:is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)::after{
- content:"";position:absolute;pointer-events:none;z-index:2;border-radius:inherit;inset:var(--rim-inset,-1px);
- padding:var(--blade);
- background:conic-gradient(from var(--volta),transparent 0deg 264deg,
+:is(.btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas)>luz-anel,
+:is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)>luz-brilho{
+ position:absolute;pointer-events:none;z-index:2;border-radius:inherit;inset:var(--rim-inset,-1px);
+ padding:var(--blade);--pad:var(--blade);overflow:hidden;container-type:size;
+ --luz:conic-gradient(from 0deg,transparent 0deg 264deg,
    rgb(var(--red-5) / .15) 285deg,var(--trail) 314deg,var(--hot-edge) 337deg,
    rgb(var(--mist-9)) 348deg,white 353deg,transparent 360deg);
  mask:linear-gradient(rgb(var(--black)) 0 0) content-box,linear-gradient(rgb(var(--black)) 0 0);mask-composite:exclude;
  opacity:0;transition:opacity .45s;
 }
-:is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)::after{
- inset:-5px;padding:11px;border-radius:inherit;
- background:conic-gradient(from var(--volta),transparent 0deg 299deg,rgb(var(--red-7) / .33) 326deg,rgb(var(--red-9) / .73) 348deg,rgb(var(--rose-2) / .67) 353deg,transparent 360deg);
- filter:blur(8px);z-index:-1;
+:is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)>luz-brilho{
+ inset:-5px;padding:11px;--pad:0px;border-radius:inherit;
+ --luz:conic-gradient(from 0deg,transparent 0deg 299deg,rgb(var(--red-7) / .33) 326deg,rgb(var(--red-9) / .73) 348deg,rgb(var(--rose-2) / .67) 353deg,transparent 360deg);
+ z-index:-1;
 }
+luz-anel::before,luz-brilho::before{
+ content:"";position:absolute;left:50%;top:50%;width:hypot(100cqw + 2 * var(--pad),100cqh + 2 * var(--pad));aspect-ratio:1;translate:-50% -50%;
+ background:var(--luz);
+ animation:var(--giro,none) var(--speed) linear infinite;animation-delay:var(--offset,-.6s);
+}
+/* O halo é desfocado uma vez no quadrado que gira. Como o desfoque não muda com o ângulo,
+   a GPU não precisa refazê-lo a cada quadro. */
+luz-brilho::before{filter:blur(8px)}
+/* O halo usa só a diagonal da área interna: as bordas do quadrado desfocado esmaecem
+   perto do contorno como no original, em que o gradiente era recortado antes do desfoque. */
+@keyframes giro{to{rotate:1turn}}
 .btn{--hot-edge:rgb(var(--rose-4));--trail:rgb(var(--rose-2));--blade:2px}
 .nav-cta{background:rgb(var(--night-5) / .9);border-color:rgb(var(--red-5) / .41);box-shadow:0 0 23px rgb(var(--red-5) / .14),inset 0 0 18px rgb(var(--red-5) / .09)}
 .btn:focus-visible,.nav-cta:focus-visible{box-shadow:0 0 10px rgb(var(--red-7) / .25),0 6px 32px rgb(var(--red-7) / .32)}@media (hover:hover){.btn:hover,.nav-cta:hover{box-shadow:0 0 10px rgb(var(--red-7) / .25),0 6px 32px rgb(var(--red-7) / .32)}}
 .atlas,.formbox,.clue{--speed:7s;--rim-inset:0}
 .btn,.nav-cta,.career,.vault-tabs button,.poster i{--rim-inset:-1px}
 .poster i{--speed:3s}
-:is(.btn,.nav-cta,.poster i,.vault-tabs button[aria-selected=true],.career[aria-selected=true],.clue,.formbox,.atlas)::before,
-:is(.btn,.nav-cta,.poster i,.vault-tabs button[aria-selected=true],.career[aria-selected=true])::after{
- opacity:1;animation:orbita var(--speed) linear infinite;animation-delay:var(--offset,-.6s)
-}@media (hover:hover){:is(.career:hover,.vault-tabs button:hover)::before,:is(.career:hover,.vault-tabs button:hover)::after{
- opacity:1;animation:orbita var(--speed) linear infinite;animation-delay:var(--offset,-.6s)
+:is(.btn,.nav-cta,.poster i,.vault-tabs button[aria-selected=true],.career[aria-selected=true],.clue,.formbox,.atlas)>luz-anel,
+:is(.btn,.nav-cta,.poster i,.vault-tabs button[aria-selected=true],.career[aria-selected=true])>luz-brilho{
+ opacity:1;--giro:giro
+}@media (hover:hover){:is(.career:hover,.vault-tabs button:hover)>luz-anel,:is(.career:hover,.vault-tabs button:hover)>luz-brilho{
+ opacity:1;--giro:giro
 }}
 .nav-cta,.atlas{--offset:-3.1s}
-.bar .nav-cta::after{inset:0}
-.bar .nav-cta:not(:hover):not(:focus-visible)::after{opacity:.52}
+.bar .nav-cta>luz-brilho{inset:0}
+.bar .nav-cta:not(:hover):not(:focus-visible)>luz-brilho{opacity:.52}
 .clue,.formbox{--offset:-1.85s}
-:is(.btn,.nav-cta,.poster i,.vault-tabs button,.career)::after{opacity:.24}
-:is(.career,.vault-tabs button):not([aria-selected=true]):not(:hover)::after{opacity:0;animation:none}
+:is(.btn,.nav-cta,.poster i,.vault-tabs button,.career)>luz-brilho{opacity:.24}
+:is(.career,.vault-tabs button):not([aria-selected=true]):not(:hover)>luz-brilho{opacity:0;--giro:none}
 /* Borda dentro da área recortada. Os painéis não recebem a segunda camada de luz. */
-main :is(.clue,.formbox,.atlas)::before{
+main :is(.clue,.formbox,.atlas)>luz-anel{
  --blade:2px;--trail:rgb(var(--red-6));
- background:conic-gradient(from var(--volta),transparent 285deg,rgb(var(--red-5) / .27) 310deg,var(--trail) 334deg,rgb(var(--rose-2)) 346deg,white 354deg,transparent 360deg);
+ --luz:conic-gradient(from 0deg,transparent 285deg,rgb(var(--red-5) / .27) 310deg,var(--trail) 334deg,rgb(var(--rose-2)) 346deg,white 354deg,transparent 360deg);
 }
 @supports not (mask-composite:exclude){
- :is(.btn,.nav-cta,.poster i,.vault-tabs button,.career,.clue,.formbox,.atlas)::before,
- :is(.btn,.nav-cta,.poster i,.vault-tabs button,.career)::after{display:none}
+ :is(.btn,.nav-cta,.poster i,.vault-tabs button,.career,.clue,.formbox,.atlas)>luz-anel,
+ :is(.btn,.nav-cta,.poster i,.vault-tabs button,.career)>luz-brilho{display:none}
 }
-:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):focus-visible::after{opacity:.52}@media (hover:hover){:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):hover::after{opacity:.52}}
-:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):focus-visible::before{--blade:2px}@media (hover:hover){:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):hover::before{--blade:2px}}
-:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):disabled::before,
-:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):disabled::after{display:none}
+:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):focus-visible>luz-brilho{opacity:.52}@media (hover:hover){:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):hover>luz-brilho{opacity:.52}}
+:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):focus-visible>luz-anel{--blade:2px}@media (hover:hover){:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):hover>luz-anel{--blade:2px}}
+:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):disabled>luz-anel,
+:is(.btn,.nav-cta,.career,.vault-tabs button,.poster i):disabled>luz-brilho{display:none}
 @media(prefers-reduced-motion:reduce){
- :is(.btn,.nav-cta,.career,.vault-tabs button,.poster i,.clue,.formbox,.atlas):before,
- :is(.btn,.nav-cta,.career,.vault-tabs button,.poster i,.clue,.formbox,.atlas):after{display:none}
+ :is(.btn,.nav-cta,.career,.vault-tabs button,.poster i,.clue,.formbox,.atlas)>luz-anel,
+ :is(.btn,.nav-cta,.career,.vault-tabs button,.poster i,.clue,.formbox,.atlas)>luz-brilho{display:none}
 }
 /* O piso e os portais ficam atrás da inscrição, com o centro do formulário opaco. */
 .signup{
@@ -1372,8 +1388,9 @@ html:has(#teaser-player[open]){overflow:hidden}
 .headline h1{white-space:nowrap}
 .headline h1 span{width:100%}
 .vault{aspect-ratio:1;content-visibility:auto}
-.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button,.clue,.formbox,.atlas,.scroll .icon)::before,
-.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button)::after,
+.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button,.clue,.formbox,.atlas)>luz-anel::before,
+.lazy main>section:not(.running) :is(.btn,.poster i,.career,.vault-tabs button)>luz-brilho::before,
+.lazy main>section:not(.running) .scroll .icon::before,
 .lazy main>section:not(.running) .scroll .icon{animation-play-state:paused!important}
 .intro,.caption,.source,.clue p,.clue small,.pillars p,.register small,.faq details p,.profbar p{ text-wrap:pretty }
 @media(max-width:700px){
@@ -1520,10 +1537,10 @@ body>footer{background:var(--noise),rgb(var(--night-1))}
  :root{--borda:linear-gradient(rgb(var(--base)),rgb(var(--base) / 0) 100px,rgb(var(--base) / 0) calc(100% - 100px),rgb(var(--base)))}
  .seam{--sw:80vw;--sh:160px}
 }
-
-/* Luz em volta de botões e cards: pausa durante a rolagem (ver main.js). */
-.rolando :is(.btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas)::before,
-.rolando :is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)::after{animation-play-state:paused!important}
+/* Durante a rolagem a luz em volta de botões e cards congela e volta a girar logo
+   depois (main.js). O giro já roda na GPU; a pausa deixa a rolagem ainda mais leve
+   em celulares. */
+.rolando :is(luz-anel,luz-brilho)::before{animation-play-state:paused}
 .h3d .h3d__art{
   inset:0; height:auto; mask-image:none; background:transparent;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
@@ -2769,9 +2786,27 @@ const visible=new IntersectionObserver(entries=>{
 },{rootMargin:'80px 0px'});
 all('main>section').forEach(el=>visible.observe(el));
 
-// A luz que corre em volta dos botões e cards anima uma propriedade CSS registrada, o que
-// recalcula estilo e repinta a cada quadro. Durante a rolagem isso disputava o quadro com o
-// scroll e causava travadinhas. A luz pausa enquanto a página rola e volta logo depois.
+// Luz que corre em volta dos botões e cards: cada um recebe luz-anel (o fio) e,
+// quando tem halo, luz-brilho. O estilo está em energia.css. O observador repõe
+// as luzes em botões criados ou reescritos depois (carreiras, dicas do cofre).
+const LUZ=':is(.btn,.nav-cta,.vault-tabs button,.career,.clue,.formbox,.poster i,.atlas)';
+const BRILHO=':is(.btn,.nav-cta,.vault-tabs button,.career,.poster i)';
+const acender=el=>{
+  if(!el.querySelector(':scope>luz-anel'))el.prepend(document.createElement('luz-anel'));
+  if(el.matches(BRILHO)&&!el.querySelector(':scope>luz-brilho'))el.append(document.createElement('luz-brilho'));
+};
+const acenderEm=no=>{
+  if(no.nodeType!==1)return;
+  if(no.matches(LUZ))acender(no);
+  no.querySelectorAll(LUZ).forEach(acender);
+};
+acenderEm(document.body);
+new MutationObserver(lista=>{
+  for(const m of lista){
+    if(m.target.nodeType===1&&m.target.matches(LUZ))acender(m.target);
+    m.addedNodes.forEach(acenderEm);
+  }
+}).observe(document.body,{childList:true,subtree:true});
 let rolando=0;
 addEventListener('scroll',()=>{
   if(!rolando)document.documentElement.classList.add('rolando');
