@@ -378,6 +378,37 @@ all('[data-step]').forEach(btn=>btn.onclick=()=>{
 });
 teachers.onscroll=meter;new ResizeObserver(meter).observe(teachers);
 }
+// Versão 2: mural com todos os professores. O destacado abre, ganha cor e legenda.
+const mural=$('[data-mural]');
+if(mural){
+  mural.innerHTML=PROFS.map(([name,subject],i)=>{
+    const id=norm(name).replaceAll(' ','-');
+    const [crown,x,y,chin]=portraits[id]||[0,120,65,120];
+    const scale=120/(chin-crown),dx=(120-x*scale)/240*100,dy=(79-y*scale)/300*100;
+    return `<li${i?'':' class="ativo"'}><button type="button" aria-pressed="${!i}">
+      <span class="retrato" aria-hidden="true"><span class="framing" style="transform:translate(${dx}%,${dy}%) scale(${scale})"><img decoding="async" src="img/prof/${id}.webp" width="360" height="450" loading="lazy" alt=""></span></span>
+      <span class="vertical" aria-hidden="true">${name}</span>
+      <span class="legenda"><strong>${name}</strong><small>${subject}</small></span></button></li>`;
+  }).join('');
+  const destacar=li=>{
+    if(!li||li.classList.contains('ativo'))return;
+    const antes=mural.querySelector('.ativo');
+    antes?.classList.remove('ativo');antes?.querySelector('button').setAttribute('aria-pressed','false');
+    li.classList.add('ativo');li.querySelector('button').setAttribute('aria-pressed','true');
+  };
+  mural.addEventListener('click',e=>destacar(e.target.closest('li')));
+  mural.addEventListener('focusin',e=>destacar(e.target.closest('li')));
+  // No mouse, espera um instante antes de abrir: a faixa que encolhe sob o cursor
+  // não dispara outra troca no meio do movimento.
+  if(matchMedia('(hover:hover)').matches){
+    let espera=0;
+    mural.addEventListener('pointerover',e=>{
+      const li=e.target.closest('li');clearTimeout(espera);
+      espera=setTimeout(()=>destacar(li),90);
+    });
+    mural.addEventListener('pointerleave',()=>clearTimeout(espera));
+  }
+}
 const sections=all('#menu a').map(a=>$(a.hash));
 const menuLinks=all('#menu a');
 let menuObserver;

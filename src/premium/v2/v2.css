@@ -1,0 +1,73 @@
+/* ===== Versão 2: formulário na hero ===== */
+/* O formulário entra na coluna do texto. A cena 3D continua no mesmo lugar, à direita,
+   e o texto com o formulário sai de cena ao rolar, como antes. */
+.headline--form{width:min(540px,48%)}
+.headline--form h1{font-size:min(3.9vw,6.2vh,58px)}
+.headline--form .offer{margin-top:14px}
+.headline--form .date{margin:12px 0 0}
+.h3d__copy:not([data-away]) .heroform,.h3d__copy:has(:focus-visible) .heroform{pointer-events:auto}
+.heroform{margin-top:22px;padding:22px 24px 18px;text-align:left}
+.heroform .formtop{margin-bottom:6px}
+.heroform .formtop h2{font-size:clamp(20px,1.55vw,24px);line-height:1.2;letter-spacing:-.01em}
+.heroform .formtop svg{width:26px;height:26px}
+.heroform-aviso{display:flex;align-items:center;gap:8px;font-size:13px;color:rgb(var(--mist-2))}
+.heroform-aviso .icon{width:18px;flex-shrink:0;color:rgb(var(--green,37 211 102))}
+.heroform-aviso strong,.heroform-aviso b{color:rgb(var(--white))}
+.heroform .register{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.heroform .register>:not(label:nth-of-type(2),label:nth-of-type(3)){grid-column:1/-1}
+.heroform .register label{margin-top:12px;font-size:13px}
+.heroform .register input{padding:12px 14px;margin-top:6px}
+.heroform .register .btn{margin-top:16px;padding-block:14px}
+.heroform .legal{margin-top:12px;font-size:13px;line-height:1.4}
+@media(max-height:820px) and (min-width:1024px){
+ .heroform-aviso{display:none}
+ .headline--form h1{font-size:min(3.6vw,5.8vh,54px)}
+}
+@media(max-width:1023px){
+ .headline--form{width:100%}
+ .headline--form h1{font-size:min(10.65vw,64px)}
+ .heroform{margin:22px auto 0;max-width:520px;padding:22px 20px 18px}
+ .heroform .register{grid-template-columns:1fr}
+ .heroform-aviso{align-items:flex-start}
+}
+
+/* ===== Versão 2: mural de professores ===== */
+/* Todos os professores lado a lado em faixas, em preto e branco. O destacado abre,
+   ganha cor, luz e legenda. Mesmo enquadramento de rosto da versão 1. */
+.mural{display:flex;gap:6px;height:clamp(380px,48vh,460px);margin:44px 0 0;padding:0;list-style:none}
+.mural li{--light:var(--red-6);position:relative;flex:1 1 0;min-width:0;transition:flex-grow .5s cubic-bezier(.2,0,0,1),flex-basis .5s cubic-bezier(.2,0,0,1)}
+.mural li:nth-child(even){--light:var(--blue-10)}
+.mural li.ativo{flex:0 0 clamp(240px,22vw,300px)}
+.mural button{
+ position:absolute;inset:0;display:block;width:100%;padding:0;overflow:hidden;isolation:isolate;cursor:pointer;
+ color:inherit;text-align:left;border-radius:var(--r-lg);border:1px solid rgb(var(--light) / .3);
+ background:radial-gradient(ellipse 90% 55% at 50% 62%,rgb(var(--light) / .12),transparent 70%),linear-gradient(rgb(var(--night-6)),rgb(var(--night-2)));
+ transition:border-color .4s ease-out,box-shadow .4s ease-out;
+}
+.mural button:focus-visible{outline:2px solid rgb(var(--white));outline-offset:3px}
+.mural .retrato{position:absolute;top:0;left:50%;height:100%;aspect-ratio:4/5;translate:-50% 0;z-index:-1;
+ mask-image:linear-gradient(rgb(var(--black)) 62%,transparent 96%)}
+.mural .retrato .framing{mask-image:none}
+.mural img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+ filter:grayscale(1) brightness(.72) contrast(1.08);transition:filter .45s ease-out}
+.mural .vertical{
+ position:absolute;left:50%;bottom:16px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;
+ font:700 13px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--white) / .88);
+ text-shadow:0 1px 8px rgb(var(--black) / .8);transition:opacity .25s ease-out;
+}
+.mural .legenda{position:absolute;inset:auto 0 0;padding:52px 18px 18px;opacity:0;
+ background:linear-gradient(transparent,rgb(var(--night-1) / .92) 58%);transition:opacity .3s ease-out}
+.mural .legenda strong{display:block;font:700 18px/1.2 Montserrat,sans-serif;white-space:nowrap}
+.mural .legenda small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:rgb(var(--mist-2))}
+.mural li.ativo button{border-color:rgb(var(--light) / .85);box-shadow:0 0 0 1px rgb(var(--light) / .35),0 24px 60px -24px rgb(var(--light) / .7)}
+.mural li.ativo img{filter:none}
+.mural li.ativo .vertical{opacity:0}
+.mural li.ativo .legenda{opacity:1;transition-delay:.18s}
+@media (hover:hover){.mural li:not(.ativo) button:hover img{filter:grayscale(.4) brightness(.9)}}
+@media(max-width:1023px){
+ .mural{height:400px;margin-top:32px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  scrollbar-width:none;mask-image:linear-gradient(90deg,rgb(var(--black)) 85%,transparent)}
+ .mural::-webkit-scrollbar{display:none}
+ .mural li{flex:0 0 58px;scroll-snap-align:start}
+ .mural li.ativo{flex-basis:236px}
+}
