@@ -378,33 +378,68 @@ all('[data-step]').forEach(btn=>btn.onclick=()=>{
 });
 teachers.onscroll=meter;new ResizeObserver(meter).observe(teachers);
 }
-// Versão 2: mural com todos os professores. O destacado abre, ganha cor e legenda.
+// Versão 2: palco com todos os professores. O destacado abre, ganha cor, legenda e a luz
+// que gira na borda. Setas do teclado, botões, toque e mouse trocam o destaque.
 const mural=$('[data-mural]');
 if(mural){
+  const total=PROFS.length,dois=n=>String(n).padStart(2,'0');
   mural.innerHTML=PROFS.map(([name,subject],i)=>{
     const id=norm(name).replaceAll(' ','-');
     const [crown,x,y,chin]=portraits[id]||[0,120,65,120];
     const scale=120/(chin-crown),dx=(120-x*scale)/240*100,dy=(79-y*scale)/300*100;
-    return `<li${i?'':' class="ativo"'}><button type="button" aria-pressed="${!i}">
+    return `<li style="--t:${(i/(total-1)).toFixed(3)}"><button type="button" aria-pressed="false" tabindex="-1">
+      <span class="facho" aria-hidden="true"></span>
       <span class="retrato" aria-hidden="true"><span class="framing" style="transform:translate(${dx}%,${dy}%) scale(${scale})"><img decoding="async" src="img/prof/${id}.webp" width="360" height="450" loading="lazy" alt=""></span></span>
+      <span class="indice" aria-hidden="true">${dois(i+1)}</span>
       <span class="vertical" aria-hidden="true">${name}</span>
       <span class="legenda"><strong>${name}</strong><small>${subject}</small></span></button></li>`;
   }).join('');
-  const destacar=li=>{
-    if(!li||li.classList.contains('ativo'))return;
-    const antes=mural.querySelector('.ativo');
-    antes?.classList.remove('ativo');antes?.querySelector('button').setAttribute('aria-pressed','false');
-    li.classList.add('ativo');li.querySelector('button').setAttribute('aria-pressed','true');
+  const itens=[...mural.children],luz=document.createElement('luz-anel'),luzDestaque=document.createElement('luz-anel');
+  const destaque=$('.destaque');
+  const atual=$('[data-mural-atual]');$('[data-mural-total]').textContent=dois(total);
+  let ativo=-1;
+  const destacar=(i,focar)=>{
+    i=(i+total)%total;
+    if(i!==ativo){
+      itens.forEach((li,j)=>{
+        const sim=j===i,btn=li.firstElementChild;
+        li.classList.toggle('ativo',sim);li.classList.toggle('perto',Math.abs(j-i)===1);
+        btn.setAttribute('aria-pressed',sim);btn.tabIndex=sim?0:-1;
+      });
+      const btn=itens[i].firstElementChild;
+      btn.append(luz);atual.textContent=dois(i+1);ativo=i;
+      // Celular: o cartão de destaque mostra o mesmo retrato e a fileira traz o rosto
+      // escolhido para o centro, sem mexer na página.
+      if(destaque&&getComputedStyle(destaque).display!=='none'){
+        destaque.style.setProperty('--t',itens[i].style.getPropertyValue('--t'));
+        destaque.innerHTML=btn.innerHTML;destaque.querySelector('luz-anel')?.remove();destaque.append(luzDestaque);
+        const li=itens[i];
+        mural.scrollTo({left:li.offsetLeft-(mural.clientWidth-li.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      }
+    }
+    if(focar)itens[i].firstElementChild.focus({preventScroll:true});
   };
-  mural.addEventListener('click',e=>destacar(e.target.closest('li')));
-  mural.addEventListener('focusin',e=>destacar(e.target.closest('li')));
+  destacar(0);
+  // Ao cruzar o limite entre computador e celular, refaz o destaque no novo layout.
+  matchMedia('(max-width:1023px)').addEventListener('change',()=>{const i=ativo;ativo=-1;destacar(i)});
+  const indice=el=>itens.indexOf(el?.closest('li'));
+  mural.addEventListener('click',e=>{const i=indice(e.target);if(i>=0)destacar(i)});
+  mural.addEventListener('keydown',e=>{
+    const passo={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(passo)destacar(ativo+passo,true);
+    else if(e.key==='Home')destacar(0,true);
+    else if(e.key==='End')destacar(total-1,true);
+    else return;
+    e.preventDefault();
+  });
+  document.querySelectorAll('[data-mural-passo]').forEach(b=>b.addEventListener('click',()=>destacar(ativo+ +b.dataset.muralPasso)));
   // No mouse, espera um instante antes de abrir: a faixa que encolhe sob o cursor
   // não dispara outra troca no meio do movimento.
   if(matchMedia('(hover:hover)').matches){
     let espera=0;
     mural.addEventListener('pointerover',e=>{
-      const li=e.target.closest('li');clearTimeout(espera);
-      espera=setTimeout(()=>destacar(li),90);
+      const i=indice(e.target);clearTimeout(espera);
+      if(i>=0)espera=setTimeout(()=>destacar(i),90);
     });
     mural.addEventListener('pointerleave',()=>clearTimeout(espera));
   }

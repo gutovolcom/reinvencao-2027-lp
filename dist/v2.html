@@ -1633,45 +1633,135 @@ html.com-barra:has(.inscricao-modal[open]){scrollbar-gutter:stable}
  .heroform-aviso{align-items:flex-start}
 }
 
-/* ===== Versão 2: mural de professores ===== */
-/* Todos os professores lado a lado em faixas, em preto e branco. O destacado abre,
-   ganha cor, luz e legenda. Mesmo enquadramento de rosto da versão 1. */
-.mural{display:flex;gap:6px;height:clamp(380px,48vh,460px);margin:44px 0 0;padding:0;list-style:none}
-.mural li{--light:var(--red-6);position:relative;flex:1 1 0;min-width:0;transition:flex-grow .5s cubic-bezier(.2,0,0,1),flex-basis .5s cubic-bezier(.2,0,0,1)}
-.mural li:nth-child(even){--light:var(--blue-10)}
-.mural li.ativo{flex:0 0 clamp(240px,22vw,300px)}
+/* ===== Versão 2: palco de professores ===== */
+/* Os 18 professores ficam à vista como portais de vidro, do vermelho (esquerda) ao azul
+   (direita), como os portais em volta do G na hero. O destacado abre, ganha cor, a luz
+   que gira na borda (a mesma dos botões) e um facho na sua cor. Os vizinhos abrem um
+   pouco, em onda. As fotos têm largura fixa: abrir uma faixa só muda o recorte. */
+.mural-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.mural-topo .intro{max-width:620px}
+.mural-nav{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.mural-conta{margin-right:10px;font:600 14px/1 Montserrat,sans-serif;color:rgb(var(--mist-2));font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.mural-conta b{color:rgb(var(--white));font-weight:700}
+.mural-seta{
+ display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:var(--r-pill);cursor:pointer;color:rgb(var(--white));
+ border:1px solid rgb(var(--mist-9) / .2);background:rgb(var(--night-6) / .7);
+ box-shadow:inset 0 1px rgb(var(--white) / .08);transition:background-color .15s ease-out,border-color .15s ease-out;
+}
+.mural-seta .icon{width:20px}
+.mural-seta--antes .icon{rotate:180deg}
+.mural-seta:focus-visible{outline:2px solid rgb(var(--white));outline-offset:2px}
+@media (hover:hover){.mural-seta:hover{background:rgb(var(--night-8));border-color:rgb(var(--mist-9) / .42)}}
+@media(prefers-reduced-motion:no-preference){.mural-seta:not(:disabled):active{scale:.96;transition:scale .15s ease-out}}
+
+.palco{position:relative;margin-top:44px;padding-bottom:34px;isolation:isolate}
+/* Piso de luz, como o reflexo da hero: vermelho à esquerda, azul à direita. */
+.palco::before,.palco::after{content:"";position:absolute;left:2%;right:2%;pointer-events:none;z-index:-1}
+.palco::before{bottom:0;height:70px;filter:blur(18px);opacity:.75;
+ background:radial-gradient(ellipse 45% 60% at 22% 30%,rgb(var(--red-6) / .55),transparent 70%),radial-gradient(ellipse 45% 60% at 78% 30%,rgb(var(--blue-10) / .55),transparent 70%)}
+.palco::after{bottom:30px;height:1px;
+ background:linear-gradient(90deg,transparent,rgb(var(--red-6) / .8) 20%,rgb(var(--white) / .7) 50%,rgb(var(--blue-10) / .8) 80%,transparent)}
+
+.mural{display:flex;gap:6px;height:clamp(400px,50vh,480px);margin:0;padding:0;list-style:none}
+.mural li{
+ --cor:color-mix(in oklab,rgb(var(--red-6)),rgb(var(--blue-10)) calc(var(--t) * 100%));
+ position:relative;flex:1 1 0;min-width:0;
+ transition:flex-grow .55s cubic-bezier(.2,0,0,1),flex-basis .55s cubic-bezier(.2,0,0,1);
+}
+.mural li.perto{flex-grow:1.7}
+.mural li.ativo{flex:0 0 clamp(270px,24vw,320px)}
 .mural button{
  position:absolute;inset:0;display:block;width:100%;padding:0;overflow:hidden;isolation:isolate;cursor:pointer;
- color:inherit;text-align:left;border-radius:var(--r-lg);border:1px solid rgb(var(--light) / .3);
- background:radial-gradient(ellipse 90% 55% at 50% 62%,rgb(var(--light) / .12),transparent 70%),linear-gradient(rgb(var(--night-6)),rgb(var(--night-2)));
- transition:border-color .4s ease-out,box-shadow .4s ease-out;
+ color:inherit;text-align:left;border-radius:var(--r-lg);
+ border:1px solid color-mix(in oklab,var(--cor) 34%,transparent);
+ background:linear-gradient(rgb(var(--night-6) / .9),rgb(var(--night-1) / .95));
+ box-shadow:inset 0 1px rgb(var(--white) / .1);
+ transition:border-color .45s ease-out,box-shadow .45s ease-out;
 }
+/* Reflexo de vidro por cima de tudo. */
+.mural button::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(118deg,rgb(var(--white) / .09),transparent 34%)}
 .mural button:focus-visible{outline:2px solid rgb(var(--white));outline-offset:3px}
-.mural .retrato{position:absolute;top:0;left:50%;height:100%;aspect-ratio:4/5;translate:-50% 0;z-index:-1;
- mask-image:linear-gradient(rgb(var(--black)) 62%,transparent 96%)}
-.mural .retrato .framing{mask-image:none}
-.mural img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
- filter:grayscale(1) brightness(.72) contrast(1.08);transition:filter .45s ease-out}
+/* Facho de luz atrás do professor, na cor da faixa. */
+/* Partes do retrato. Valem nas faixas e no cartão de destaque do celular. */
+:is(.mural,.destaque) .facho{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .5s ease-out;
+ background:radial-gradient(ellipse 75% 55% at 50% 68%,color-mix(in oklab,var(--cor) 55%,transparent),transparent 72%),
+  linear-gradient(transparent 55%,color-mix(in oklab,var(--cor) 22%,transparent))}
+:is(.mural,.destaque) .retrato{position:absolute;top:0;left:50%;height:100%;aspect-ratio:4/5;translate:-50% 0;z-index:-1;
+ mask-image:linear-gradient(rgb(var(--black)) 60%,transparent 94%)}
+:is(.mural,.destaque) .retrato .framing{mask-image:none}
+:is(.mural,.destaque) img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+ filter:grayscale(1) brightness(.6) contrast(1.1);transition:filter .45s ease-out}
+.mural li.perto img{filter:grayscale(.85) brightness(.78) contrast(1.05)}
 .mural .vertical{
- position:absolute;left:50%;bottom:16px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;
- font:700 13px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--white) / .88);
- text-shadow:0 1px 8px rgb(var(--black) / .8);transition:opacity .25s ease-out;
+ position:absolute;left:50%;bottom:18px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;
+ font:700 13px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--white) / .82);
+ text-shadow:0 1px 10px rgb(var(--black) / .9);transition:opacity .25s ease-out;
 }
-.mural .legenda{position:absolute;inset:auto 0 0;padding:52px 18px 18px;opacity:0;
- background:linear-gradient(transparent,rgb(var(--night-1) / .92) 58%);transition:opacity .3s ease-out}
-.mural .legenda strong{display:block;font:700 18px/1.2 Montserrat,sans-serif;white-space:nowrap}
-.mural .legenda small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:rgb(var(--mist-2))}
-.mural li.ativo button{border-color:rgb(var(--light) / .85);box-shadow:0 0 0 1px rgb(var(--light) / .35),0 24px 60px -24px rgb(var(--light) / .7)}
-.mural li.ativo img{filter:none}
+:is(.mural,.destaque) .indice{position:absolute;top:16px;left:20px;font:800 52px/1 Montserrat,sans-serif;letter-spacing:-.03em;
+ font-variant-numeric:tabular-nums;color:transparent;-webkit-background-clip:text;background-clip:text;
+ background-image:linear-gradient(170deg,color-mix(in oklab,var(--cor) 55%,white),transparent 92%);opacity:0;transition:opacity .3s ease-out}
+:is(.mural,.destaque) .legenda{position:absolute;inset:auto 0 0;z-index:1;padding:64px 22px 22px;opacity:0;
+ background:linear-gradient(transparent,rgb(var(--night-1) / .94) 60%);transition:opacity .3s ease-out}
+:is(.mural,.destaque) .legenda strong{display:block;font:800 21px/1.15 Montserrat,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+:is(.mural,.destaque) .legenda small{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:600;line-height:1.35;color:rgb(var(--mist-2))}
+:is(.mural,.destaque) .legenda small::before{content:"";width:18px;height:2px;border-radius:2px;flex-shrink:0;background:var(--cor)}
+:is(.mural li.ativo button,.destaque){border-color:color-mix(in oklab,var(--cor) 80%,transparent);
+ box-shadow:inset 0 1px rgb(var(--white) / .16),0 30px 70px -28px var(--cor),0 0 40px -12px color-mix(in oklab,var(--cor) 60%,transparent)}
+:is(.mural li.ativo,.destaque) img{filter:none}
+:is(.mural li.ativo,.destaque) :is(.facho,.indice){opacity:1}
 .mural li.ativo .vertical{opacity:0}
-.mural li.ativo .legenda{opacity:1;transition-delay:.18s}
-@media (hover:hover){.mural li:not(.ativo) button:hover img{filter:grayscale(.4) brightness(.9)}}
+:is(.mural li.ativo,.destaque) .legenda{opacity:1;transition-delay:.2s}
+.destaque .legenda{transition-delay:0s}
+@media (hover:hover){.mural li:not(.ativo) button:hover img{filter:grayscale(.4) brightness(.92)}}
+@media(prefers-reduced-motion:no-preference){
+ .mural .legenda{translate:0 6px;transition:opacity .3s ease-out,translate .4s cubic-bezier(.2,0,0,1)}
+ .mural li.ativo .legenda{translate:none;transition-delay:.2s}
+ /* O conteúdo do destaque é trocado a cada professor: os elementos novos entram sozinhos. */
+ .destaque .retrato{animation:destaque-foto .45s cubic-bezier(.2,0,0,1)}
+ .destaque .legenda{animation:destaque-texto .35s ease-out .08s both}
+}
+@media(prefers-reduced-motion:reduce){.mural li{transition:none}.destaque :is(.retrato,.legenda){animation:destaque-fade .2s ease-out}}
+@keyframes destaque-foto{from{opacity:0;scale:.98}}
+@keyframes destaque-texto{from{opacity:0;translate:0 6px}}
+@keyframes destaque-fade{from{opacity:0}}
+
+/* A luz que gira na borda acompanha o professor em destaque (main.js move o elemento). */
+:is(.mural button,.destaque)>luz-anel{
+ position:absolute;inset:-1px;z-index:3;pointer-events:none;border-radius:inherit;overflow:hidden;container-type:size;
+ --blade:2px;--pad:var(--blade);--speed:6s;--giro:giro;padding:var(--blade);
+ --luz:conic-gradient(from 0deg,transparent 0deg 278deg,color-mix(in oklab,var(--cor) 30%,transparent) 306deg,var(--cor) 334deg,color-mix(in oklab,var(--cor) 45%,white) 347deg,white 354deg,transparent 360deg);
+ mask:linear-gradient(rgb(var(--black)) 0 0) content-box,linear-gradient(rgb(var(--black)) 0 0);mask-composite:exclude;
+}
+.lazy main>section:not(.running) :is(.mural,.destaque) luz-anel::before{animation-play-state:paused}
+@supports not (mask-composite:exclude){:is(.mural,.destaque) luz-anel{display:none}}
+@media(prefers-reduced-motion:reduce){:is(.mural,.destaque) luz-anel{display:none}}
+
+.destaque{display:none}
+.destaque .vertical{display:none}
+/* Celular: cartão grande do professor em destaque e, embaixo, uma fileira de rostos. */
 @media(max-width:1023px){
- .mural{height:400px;margin-top:32px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
-  scrollbar-width:none;mask-image:linear-gradient(90deg,rgb(var(--black)) 85%,transparent)}
+ .mural-topo{flex-direction:column;align-items:stretch;gap:20px}
+ .mural-nav{justify-content:flex-end}
+ .palco{margin-top:24px;padding-bottom:0}
+ .palco::before{bottom:auto;top:min(400px,108vw);height:60px}
+ .palco::after{display:none}
+ .destaque{
+  --cor:color-mix(in oklab,rgb(var(--red-6)),rgb(var(--blue-10)) calc(var(--t,0) * 100%));
+  display:block;position:relative;height:min(440px,118vw);overflow:hidden;isolation:isolate;border-radius:var(--r-lg);
+  border:1px solid;background:linear-gradient(rgb(var(--night-6) / .9),rgb(var(--night-1) / .95));
+ }
+ .destaque::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(118deg,rgb(var(--white) / .09),transparent 34%)}
+ .mural{position:relative;height:auto;gap:8px;margin-top:14px;padding:4px 2px 8px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;scrollbar-width:none;mask-image:linear-gradient(90deg,rgb(var(--black)) 86%,transparent)}
  .mural::-webkit-scrollbar{display:none}
- .mural li{flex:0 0 58px;scroll-snap-align:start}
- .mural li.ativo{flex-basis:236px}
+ .mural li,.mural li.perto,.mural li.ativo{flex:0 0 60px;height:76px;scroll-snap-align:center}
+ .mural button{border-radius:var(--r-md)}
+ .mural button::after,.mural .vertical,.mural .indice,.mural .facho{display:none}
+ .mural .retrato{scale:1.75;transform-origin:50% 12%}
+ .mural .legenda{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);opacity:1}
+ .mural li.ativo button{box-shadow:0 0 0 1px var(--cor),0 8px 24px -8px var(--cor)}
 }
 </style>
 <script>if(document.fonts)for(const font of document.fonts)font.load().catch(()=>{})</script>
@@ -1827,9 +1917,20 @@ html.com-barra:has(.inscricao-modal[open]){scrollbar-gutter:stable}
 <div class="seam seam-5" aria-hidden="true"></div>
 <section id="professores" class="mural-sec">
 
-<div class="wrap"><div class="proftitle"><div><div class="chapter">Quem caminha com você</div><h2>Os professores que você já conhece, <em>ao vivo</em></h2>
-  <p class="intro">Junto com os sócios, Gabriel Granjeiro e Rodrigo Calado, eles mostram na prática como usar a plataforma para estudar melhor e ser aprovado mais rápido.</p></div></div>
-  <ul class="mural" data-mural aria-label="Professores da live"></ul>
+<div class="wrap">
+  <div class="mural-topo">
+    <div><div class="chapter">Quem caminha com você</div><h2>Os professores que você já conhece, <em>ao vivo</em></h2>
+    <p class="intro">Junto com os sócios, Gabriel Granjeiro e Rodrigo Calado, eles mostram na prática como usar a plataforma para estudar melhor e ser aprovado mais rápido.</p></div>
+    <div class="mural-nav">
+      <p class="mural-conta" aria-hidden="true"><b data-mural-atual>01</b> / <span data-mural-total>18</span></p>
+      <button type="button" class="mural-seta mural-seta--antes" data-mural-passo="-1" aria-label="Professor anterior"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.7899 12.5317C20.0701 12.2514 20.0701 11.7507 19.7899 11.4681L14.5363 6.21015C14.2561 5.92979 13.7559 5.92979 13.4735 6.21015C13.1912 6.49274 13.1912 6.99339 13.4735 7.27598L17.4443 11.25H4.75148C4.34461 11.25 4 11.5927 4 11.9999C4 12.4071 4.34461 12.752 4.75148 12.752H17.4443L13.4735 16.7238C13.1912 17.0064 13.1912 17.5071 13.4735 17.7897C13.787 18.07 14.2561 18.07 14.5363 17.7897L19.7899 12.5317Z" fill="currentColor"/></svg></button>
+      <button type="button" class="mural-seta" data-mural-passo="1" aria-label="Próximo professor"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.7899 12.5317C20.0701 12.2514 20.0701 11.7507 19.7899 11.4681L14.5363 6.21015C14.2561 5.92979 13.7559 5.92979 13.4735 6.21015C13.1912 6.49274 13.1912 6.99339 13.4735 7.27598L17.4443 11.25H4.75148C4.34461 11.25 4 11.5927 4 11.9999C4 12.4071 4.34461 12.752 4.75148 12.752H17.4443L13.4735 16.7238C13.1912 17.0064 13.1912 17.5071 13.4735 17.7897C13.787 18.07 14.2561 18.07 14.5363 17.7897L19.7899 12.5317Z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="palco">
+    <div class="destaque" aria-hidden="true"></div>
+    <ul class="mural" data-mural role="group" aria-label="Professores da live. Use as setas para navegar."></ul>
+  </div>
   <div class="profbar"><p>Mais de 500 professores em todas as carreiras. <span class="desktop">Passe o mouse para conhecer quem vai estar na live.</span><span class="phone">Toque para conhecer quem vai estar na live.</span></p></div>
 </div></section>
 <div class="seam seam-6" aria-hidden="true"></div>
@@ -2859,33 +2960,68 @@ all('[data-step]').forEach(btn=>btn.onclick=()=>{
 });
 teachers.onscroll=meter;new ResizeObserver(meter).observe(teachers);
 }
-// Versão 2: mural com todos os professores. O destacado abre, ganha cor e legenda.
+// Versão 2: palco com todos os professores. O destacado abre, ganha cor, legenda e a luz
+// que gira na borda. Setas do teclado, botões, toque e mouse trocam o destaque.
 const mural=$('[data-mural]');
 if(mural){
+  const total=PROFS.length,dois=n=>String(n).padStart(2,'0');
   mural.innerHTML=PROFS.map(([name,subject],i)=>{
     const id=norm(name).replaceAll(' ','-');
     const [crown,x,y,chin]=portraits[id]||[0,120,65,120];
     const scale=120/(chin-crown),dx=(120-x*scale)/240*100,dy=(79-y*scale)/300*100;
-    return `<li${i?'':' class="ativo"'}><button type="button" aria-pressed="${!i}">
+    return `<li style="--t:${(i/(total-1)).toFixed(3)}"><button type="button" aria-pressed="false" tabindex="-1">
+      <span class="facho" aria-hidden="true"></span>
       <span class="retrato" aria-hidden="true"><span class="framing" style="transform:translate(${dx}%,${dy}%) scale(${scale})"><img decoding="async" src="img/prof/${id}.webp" width="360" height="450" loading="lazy" alt=""></span></span>
+      <span class="indice" aria-hidden="true">${dois(i+1)}</span>
       <span class="vertical" aria-hidden="true">${name}</span>
       <span class="legenda"><strong>${name}</strong><small>${subject}</small></span></button></li>`;
   }).join('');
-  const destacar=li=>{
-    if(!li||li.classList.contains('ativo'))return;
-    const antes=mural.querySelector('.ativo');
-    antes?.classList.remove('ativo');antes?.querySelector('button').setAttribute('aria-pressed','false');
-    li.classList.add('ativo');li.querySelector('button').setAttribute('aria-pressed','true');
+  const itens=[...mural.children],luz=document.createElement('luz-anel'),luzDestaque=document.createElement('luz-anel');
+  const destaque=$('.destaque');
+  const atual=$('[data-mural-atual]');$('[data-mural-total]').textContent=dois(total);
+  let ativo=-1;
+  const destacar=(i,focar)=>{
+    i=(i+total)%total;
+    if(i!==ativo){
+      itens.forEach((li,j)=>{
+        const sim=j===i,btn=li.firstElementChild;
+        li.classList.toggle('ativo',sim);li.classList.toggle('perto',Math.abs(j-i)===1);
+        btn.setAttribute('aria-pressed',sim);btn.tabIndex=sim?0:-1;
+      });
+      const btn=itens[i].firstElementChild;
+      btn.append(luz);atual.textContent=dois(i+1);ativo=i;
+      // Celular: o cartão de destaque mostra o mesmo retrato e a fileira traz o rosto
+      // escolhido para o centro, sem mexer na página.
+      if(destaque&&getComputedStyle(destaque).display!=='none'){
+        destaque.style.setProperty('--t',itens[i].style.getPropertyValue('--t'));
+        destaque.innerHTML=btn.innerHTML;destaque.querySelector('luz-anel')?.remove();destaque.append(luzDestaque);
+        const li=itens[i];
+        mural.scrollTo({left:li.offsetLeft-(mural.clientWidth-li.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      }
+    }
+    if(focar)itens[i].firstElementChild.focus({preventScroll:true});
   };
-  mural.addEventListener('click',e=>destacar(e.target.closest('li')));
-  mural.addEventListener('focusin',e=>destacar(e.target.closest('li')));
+  destacar(0);
+  // Ao cruzar o limite entre computador e celular, refaz o destaque no novo layout.
+  matchMedia('(max-width:1023px)').addEventListener('change',()=>{const i=ativo;ativo=-1;destacar(i)});
+  const indice=el=>itens.indexOf(el?.closest('li'));
+  mural.addEventListener('click',e=>{const i=indice(e.target);if(i>=0)destacar(i)});
+  mural.addEventListener('keydown',e=>{
+    const passo={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(passo)destacar(ativo+passo,true);
+    else if(e.key==='Home')destacar(0,true);
+    else if(e.key==='End')destacar(total-1,true);
+    else return;
+    e.preventDefault();
+  });
+  document.querySelectorAll('[data-mural-passo]').forEach(b=>b.addEventListener('click',()=>destacar(ativo+ +b.dataset.muralPasso)));
   // No mouse, espera um instante antes de abrir: a faixa que encolhe sob o cursor
   // não dispara outra troca no meio do movimento.
   if(matchMedia('(hover:hover)').matches){
     let espera=0;
     mural.addEventListener('pointerover',e=>{
-      const li=e.target.closest('li');clearTimeout(espera);
-      espera=setTimeout(()=>destacar(li),90);
+      const i=indice(e.target);clearTimeout(espera);
+      if(i>=0)espera=setTimeout(()=>destacar(i),90);
     });
     mural.addEventListener('pointerleave',()=>clearTimeout(espera));
   }

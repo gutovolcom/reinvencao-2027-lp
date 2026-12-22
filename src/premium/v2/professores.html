@@ -1,7 +1,18 @@
 <section id="professores" class="mural-sec">
 
-<div class="wrap"><div class="proftitle"><div><div class="chapter">[[professoresLabel]]</div><h2>[[heading:professores]]</h2>
-  <p class="intro">[[professoresTexto]]</p></div></div>
-  <ul class="mural" data-mural aria-label="Professores da live"></ul>
+<div class="wrap">
+  <div class="mural-topo">
+    <div><div class="chapter">[[professoresLabel]]</div><h2>[[heading:professores]]</h2>
+    <p class="intro">[[professoresTexto]]</p></div>
+    <div class="mural-nav">
+      <p class="mural-conta" aria-hidden="true"><b data-mural-atual>01</b> / <span data-mural-total>18</span></p>
+      <button type="button" class="mural-seta mural-seta--antes" data-mural-passo="-1" aria-label="Professor anterior">{{icon:arrow-right}}</button>
+      <button type="button" class="mural-seta" data-mural-passo="1" aria-label="Próximo professor">{{icon:arrow-right}}</button>
+    </div>
+  </div>
+  <div class="palco">
+    <div class="destaque" aria-hidden="true"></div>
+    <ul class="mural" data-mural role="group" aria-label="Professores da live. Use as setas para navegar."></ul>
+  </div>
   <div class="profbar"><p>[[totalProf]] <span class="desktop">[[verProf]]</span><span class="phone">[[tocarProf]]</span></p></div>
 </div></section>
