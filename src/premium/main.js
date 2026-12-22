@@ -125,7 +125,7 @@ const conviteObserver=new IntersectionObserver(entries=>{
     conviteObserver.disconnect();
   }
 },{rootMargin:'200px 0px'});
-conviteObserver.observe($('#convite'));
+if($('#convite'))conviteObserver.observe($('#convite'));
 const near=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
     if(!isIntersecting)continue;
@@ -354,6 +354,7 @@ const portraits = {
   'william-dornela': [3,119,74,147]
 };
 const teachers=$('.teachers');
+if(teachers){
 teachers.innerHTML=PROFS.map(([name,subject])=>{
   const id=norm(name).replaceAll(' ','-');
   const [crown,x,y,chin]=portraits[id]||[0,120,65,120];
@@ -376,6 +377,7 @@ all('[data-step]').forEach(btn=>btn.onclick=()=>{
   teachers.scrollBy({left:Number(btn.dataset.step)*step*Math.max(1,Math.floor(teachers.clientWidth/step)),behavior:reduceMotion()?'instant':'smooth'});
 });
 teachers.onscroll=meter;new ResizeObserver(meter).observe(teachers);
+}
 const sections=all('#menu a').map(a=>$(a.hash));
 const menuLinks=all('#menu a');
 let menuObserver;
@@ -420,6 +422,44 @@ new MutationObserver(lista=>{
     m.addedNodes.forEach(acenderEm);
   }
 }).observe(document.body,{childList:true,subtree:true});
+// Inscrição em modal. Os links para #inscricao abrem o formulário num <dialog> em vez
+// de rolar a página (a hero 3D fica entre o topo e o formulário). Se o formulário já
+// está à vista, o link só leva o foco para ele. O link "Ir para a inscrição" segue normal.
+const modal=$('.inscricao-modal'),caixa=$('#inscricao');
+if(modal&&caixa&&modal.showModal){
+  const destino=modal.querySelector('.modal-form');
+  const lugar=document.createElement('div');
+  lugar.setAttribute('aria-hidden','true');
+  const toque=matchMedia('(pointer:coarse)');
+  let gatilho=null;
+  const aVista=()=>{
+    const r=caixa.getBoundingClientRect(),copia=caixa.closest('.h3d__copy');
+    const visivel=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
+    return visivel>r.height*.6&&!(copia&&(copia.hasAttribute('data-away')||+getComputedStyle(copia).opacity<.9));
+  };
+  const abrir=link=>{
+    gatilho=link;
+    lugar.style.height=caixa.offsetHeight+'px';
+    caixa.replaceWith(lugar);destino.append(caixa);
+    document.documentElement.classList.toggle('com-barra',innerWidth>document.documentElement.clientWidth);
+    modal.showModal();
+    // No celular o teclado não abre sozinho: o foco vai para o título do formulário.
+    (toque.matches?$('#inscricao-titulo'):caixa.querySelector('input'))?.focus();
+  };
+  modal.addEventListener('close',()=>{
+    lugar.replaceWith(caixa);
+    gatilho?.focus({preventScroll:true});gatilho=null;
+  });
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+  modal.querySelector('.modal-fechar').addEventListener('click',()=>modal.close());
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('a[href="#inscricao"]');
+    if(!link||link.classList.contains('skip')||modal.open||e.defaultPrevented)return;
+    e.preventDefault();
+    if(aVista())caixa.querySelector('input').focus();
+    else abrir(link);
+  });
+}
 let rolando=0;
 addEventListener('scroll',()=>{
   if(!rolando)document.documentElement.classList.add('rolando');

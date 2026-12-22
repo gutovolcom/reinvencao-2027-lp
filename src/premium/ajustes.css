@@ -166,3 +166,38 @@ body>footer{background:var(--noise),rgb(var(--night-1))}
    depois (main.js). O giro já roda na GPU; a pausa deixa a rolagem ainda mais leve
    em celulares. */
 .rolando :is(luz-anel,luz-brilho)::before{animation-play-state:paused}
+
+/* Inscrição em modal: os CTAs abrem o próprio formulário da página num <dialog>,
+   sem rolar até ele. O formulário é movido para cá e volta ao fechar (main.js). */
+.inscricao-modal{
+ position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;
+ padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));
+ border:0;background:none;color:inherit;overflow:auto;overscroll-behavior:contain;
+}
+.inscricao-modal[open]{display:flex;flex-direction:column}
+.inscricao-modal::backdrop{background:rgb(var(--black) / .74);backdrop-filter:blur(6px)}
+.modal-caixa{width:min(480px,100%);margin:auto;text-align:left}
+.modal-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-topo p{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:rgb(var(--mist-2))}
+.modal-topo p .icon{width:18px;flex-shrink:0;color:rgb(var(--red-5))}
+.modal-fechar{
+ display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:var(--r-pill);
+ border:1px solid rgb(var(--mist-9) / .22);background:rgb(var(--night-5) / .8);color:rgb(var(--white));cursor:pointer;
+ transition:background-color .15s ease-out,border-color .15s ease-out;
+}
+.modal-fechar .icon{width:20px}
+.modal-fechar:focus-visible{outline:2px solid rgb(var(--white));outline-offset:2px}
+@media (hover:hover){.modal-fechar:hover{background:rgb(var(--night-8));border-color:rgb(var(--mist-9) / .4)}}
+.modal-form #inscricao{margin:0;width:100%}
+html:has(.inscricao-modal[open]){overflow:hidden}
+/* Só onde a barra de rolagem ocupa espaço (Windows): reserva o lugar dela para nada se mexer. */
+html.com-barra:has(.inscricao-modal[open]){scrollbar-gutter:stable}
+@media(prefers-reduced-motion:no-preference){
+ .inscricao-modal[open] .modal-caixa{animation:modal-entra .3s cubic-bezier(.2,0,0,1)}
+ .inscricao-modal[open]::backdrop{animation:modal-fundo .3s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+ .inscricao-modal[open] .modal-caixa,.inscricao-modal[open]::backdrop{animation:modal-fundo .2s ease-out}
+}
+@keyframes modal-entra{from{opacity:0;scale:.98;translate:0 8px}}
+@keyframes modal-fundo{from{opacity:0}}

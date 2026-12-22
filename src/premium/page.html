@@ -32,7 +32,7 @@
       <p class="hero-line"><span class="desktop">[[novidade]]</span><span class="phone">[[novidadeMobile]]</span></p>
       <div class="offer">{{icon:ticket}} <span>[[oferta]]</span></div>
       <div class="date"><span>{{icon:calendar}} [[dia]]</span><span>{{icon:youtube}} [[canal]]</span></div>
-      <div class="actions"><a class="btn" href="#inscricao">[[participar]] {{icon:arrow-right}}</a><a class="play" href="#teaser"><span>{{icon:play}}</span>Ver teaser</a></div>
+      <div class="actions"><a class="btn" href="#inscricao">[[inscrever]] {{icon:arrow-right}}</a><a class="play" href="#teaser"><span>{{icon:play}}</span>Ver teaser</a></div>
     </div>
   </div>
 </div>
@@ -62,7 +62,7 @@
       <span>[[lembrete]]</span>
     </p>
   </div>
-  <div class="formbox" id="inscricao" style="scroll-margin-top:clamp(22px,6svh,90px)"><div class="formtop"><h3>[[cadastro]]</h3>{{icon:ticket}}</div>{{form}}</div>
+  <div class="formbox" id="inscricao" style="scroll-margin-top:clamp(22px,6svh,90px)"><div class="formtop"><h3 id="inscricao-titulo" tabindex="-1">[[cadastro]]</h3>{{icon:ticket}}</div>{{form}}</div>
 </div>
 </section>
 <div class="seam seam-2" aria-hidden="true"></div>
@@ -159,7 +159,7 @@
 <div class="seam seam-6" aria-hidden="true"></div>
 <section class="why" id="gran"><div class="wrap">
   <div class="reason">
-    <div class="study equipe"><img loading="lazy" decoding="async" src="img/kv/equipe.webp" alt="Equipe do Gran diante dos portais iluminados da Reinvenção." width="1672" height="941"></div>
+    <div class="study equipe"><picture><source type="image/avif" srcset="img/kv/equipe-gran-640.avif 640w, img/kv/equipe-gran-1061.avif 1061w" sizes="(max-width:1023px) 92vw, 586px"><img loading="lazy" decoding="async" src="img/kv/equipe-gran-1061.webp" srcset="img/kv/equipe-gran-640.webp 640w, img/kv/equipe-gran-1061.webp 1061w" sizes="(max-width:1023px) 92vw, 586px" alt="Oito professores e sócios do Gran sorriem lado a lado, a maioria de braços cruzados, diante de portais de luz vermelha e azul." width="1061" height="1080"></picture></div>
     <div class="perks"><div class="chapter">[[granLabel]]</div><h2>[[heading:gran]]</h2>
       <div class="pillars">[[pillars]]</div>
     </div>
@@ -186,6 +186,12 @@
     <a href="#inscricao" class="btn">[[inscrever]] {{icon:arrow-right}}</a>
   </div>
 </div></section>
+<dialog class="inscricao-modal" aria-labelledby="inscricao-titulo">
+  <div class="modal-caixa">
+    <div class="modal-topo"><p>{{icon:calendar}} <span>[[dia]] · [[canal]]</span></p><button class="modal-fechar" type="button" aria-label="Fechar inscrição">{{icon:close}}</button></div>
+    <div class="modal-form"></div>
+  </div>
+</dialog>
 </main>
 <dialog id="teaser-player" aria-labelledby="teaser-label">
   <div class="cinema">

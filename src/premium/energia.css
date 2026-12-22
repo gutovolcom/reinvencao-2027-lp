@@ -83,7 +83,8 @@ main :is(.clue,.formbox,.atlas)>luz-anel{
  background:radial-gradient(ellipse 29% 50% at 77% 54%,rgb(var(--night-1)) 18%,transparent 80%),
  radial-gradient(ellipse 54% 24% at 23% 85%,rgb(var(--blue-7) / .13),transparent);
 }
-.signup #inscricao{
+/* Vale onde o formulário estiver: no convite, no modal ou na hero da versão 2. */
+#inscricao{
  background:linear-gradient(135deg,rgb(var(--night-9)) 0%,rgb(var(--night-8)) 49%,rgb(var(--night-6)) 90%);
  box-shadow:inset 0 1px rgb(var(--mist-6) / .26),0 26px 80px rgb(var(--black) / .87),0 0 36px rgb(var(--night-8) / .4);
 }
@@ -157,7 +158,7 @@ main :is(.clue,.formbox,.atlas)>luz-anel{
 .study.equipe{background:rgb(var(--night-1))}
 /* A máscara acompanha a própria foto. A emenda do piso fica a 84% da altura. */
 .study.equipe img{
- width:181%;max-width:none;height:auto;right:0;top:50%;transform:translateY(-44%);
+ width:100%;max-width:none;height:auto;right:0;top:50%;transform:translateY(-44%);
  mask-image:linear-gradient(transparent,rgb(var(--black)) 11%,rgb(var(--black)) 62%,rgb(var(--black) / .93) 68%,rgb(var(--black) / .53) 74%,rgb(var(--black) / .13) 80%,transparent 83%);
 }
 @media(max-width:1023px){
