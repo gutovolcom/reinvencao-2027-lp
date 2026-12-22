@@ -397,7 +397,7 @@ if(mural){
   const itens=[...mural.children],luz=document.createElement('luz-anel'),luzDestaque=document.createElement('luz-anel');
   const destaque=$('.destaque');
   const atual=$('[data-mural-atual]');$('[data-mural-total]').textContent=dois(total);
-  let ativo=-1;
+  let ativo=-1,acende=0;
   const destacar=(i,focar)=>{
     i=(i+total)%total;
     if(i!==ativo){
@@ -407,7 +407,12 @@ if(mural){
         btn.setAttribute('aria-pressed',sim);btn.tabIndex=sim?0:-1;
       });
       const btn=itens[i].firstElementChild;
-      btn.append(luz);atual.textContent=dois(i+1);ativo=i;
+      atual.textContent=dois(i+1);ativo=i;
+      // A luz que gira entra quando a faixa termina de abrir: dentro de uma faixa que
+      // ainda cresce, ela teria de ser redesenhada a cada quadro.
+      luz.remove();clearTimeout(acende);
+      const parado=matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(min-width:1024px)').matches;
+      acende=setTimeout(()=>{if(ativo===i)btn.append(luz)},parado?0:560);
       // Celular: o cartão de destaque mostra o mesmo retrato e a fileira traz o rosto
       // escolhido para o centro, sem mexer na página.
       if(destaque&&getComputedStyle(destaque).display!=='none'){

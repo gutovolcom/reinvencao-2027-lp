@@ -60,7 +60,7 @@
 .palco::after{bottom:30px;height:1px;
  background:linear-gradient(90deg,transparent,rgb(var(--red-6) / .8) 20%,rgb(var(--white) / .7) 50%,rgb(var(--blue-10) / .8) 80%,transparent)}
 
-.mural{display:flex;gap:6px;height:clamp(400px,50vh,480px);margin:0;padding:0;list-style:none}
+.mural{display:flex;gap:6px;height:clamp(400px,50vh,480px);margin:0;padding:0;list-style:none;contain:layout style}
 .mural li{
  --cor:color-mix(in oklab,rgb(var(--red-6)),rgb(var(--blue-10)) calc(var(--t) * 100%));
  position:relative;flex:1 1 0;min-width:0;
@@ -82,12 +82,16 @@
 .mural button:focus-visible{outline:2px solid rgb(var(--white));outline-offset:3px}
 /* Facho de luz atrás do professor, na cor da faixa. */
 /* Partes do retrato. Valem nas faixas e no cartão de destaque do celular. */
-:is(.mural,.destaque) .facho{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .5s ease-out;
+/* O facho tem a largura do destaque e fica centrado: não muda de tamanho enquanto a faixa abre. */
+:is(.mural,.destaque) .facho{position:absolute;inset:0 auto 0 50%;width:max(100%,320px);translate:-50% 0;z-index:-2;opacity:0;transition:opacity .5s ease-out;
  background:radial-gradient(ellipse 75% 55% at 50% 68%,color-mix(in oklab,var(--cor) 55%,transparent),transparent 72%),
   linear-gradient(transparent 55%,color-mix(in oklab,var(--cor) 22%,transparent))}
 :is(.mural,.destaque) .retrato{position:absolute;top:0;left:50%;height:100%;aspect-ratio:4/5;translate:-50% 0;z-index:-1;
  mask-image:linear-gradient(rgb(var(--black)) 60%,transparent 94%)}
 :is(.mural,.destaque) .retrato .framing{mask-image:none}
+/* Cada retrato tem camada própria: quando as faixas abrem e fecham, a foto só é
+   reposicionada pela placa de vídeo, sem ser repintada a cada quadro. */
+.mural .retrato{will-change:transform}
 :is(.mural,.destaque) img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
  filter:grayscale(1) brightness(.6) contrast(1.1);transition:filter .45s ease-out}
 .mural li.perto img{filter:grayscale(.85) brightness(.78) contrast(1.05)}
@@ -131,6 +135,8 @@
  --luz:conic-gradient(from 0deg,transparent 0deg 278deg,color-mix(in oklab,var(--cor) 30%,transparent) 306deg,var(--cor) 334deg,color-mix(in oklab,var(--cor) 45%,white) 347deg,white 354deg,transparent 360deg);
  mask:linear-gradient(rgb(var(--black)) 0 0) content-box,linear-gradient(rgb(var(--black)) 0 0);mask-composite:exclude;
 }
+@media(prefers-reduced-motion:no-preference){.mural button>luz-anel{animation:luz-entra .4s ease-out}}
+@keyframes luz-entra{from{opacity:0}}
 .lazy main>section:not(.running) :is(.mural,.destaque) luz-anel::before{animation-play-state:paused}
 @supports not (mask-composite:exclude){:is(.mural,.destaque) luz-anel{display:none}}
 @media(prefers-reduced-motion:reduce){:is(.mural,.destaque) luz-anel{display:none}}
