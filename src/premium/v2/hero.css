@@ -1,52 +1,61 @@
 
 /* ===== Versão 2: diagramação da hero ===== */
-/* Entra depois de v2.css e só na versão 2. Hierarquia: selo, título, oferta e, embaixo,
-   o cartão de inscrição como um ingresso: quando e onde no topo, campos em duas colunas
-   e o aviso legal no pé. O cartão é mais estreito e entra um pouco para a direita:
-   começa onde começa o texto da oferta (o ícone fica pendurado na margem, como o
-   ponto do selo) e termina mais perto da cena.
+/* Entra depois de v2.css e só na versão 2. Coluna da esquerda: selo, título, oferta e o
+   cartão de inscrição, todos na mesma margem. A data sai do cartão e vira uma composição
+   sobre a cena 3D (ver .cena-data), que acompanha a câmera ao rolar.
    Sem backdrop-filter: o cartão fica sobre a cena animada e o desfoque seria refeito
-   a cada quadro. Tudo o que muda ao rolar continua sendo só opacidade e transform. */
+   a cada quadro. Ao rolar, continua mudando só opacidade e transform. */
 @media(min-width:1024px){
- .headline--form{width:min(560px,46%)}
+ .headline--form{width:min(520px,44%)}
  .headline--form h1{font-size:min(3.55vw,5.7vh,54px)}
  .headline--form .offer{margin-top:14px}
 }
 .headline--form .offer{font-weight:600}
 .headline--form .offer span{text-wrap:balance}
+.data-movel{display:none}
 
-/* Cartão */
+/* Cartão: mesma margem do texto. */
 .heroform{
- width:min(484px,100% - 30px);margin:clamp(20px,3vh,30px) 0 0 30px;padding:18px 20px 16px;text-align:left;
+ width:100%;max-width:480px;margin:clamp(20px,3.2vh,32px) 0 0;padding:20px 22px 16px;text-align:left;
  border-radius:var(--r-2xl);border-color:rgb(var(--mist-9) / .14);
  box-shadow:inset 0 1px rgb(var(--mist-6) / .22),0 30px 60px -24px rgb(var(--black) / .9),0 0 0 1px rgb(var(--black) / .35);
 }
 #inscricao.heroform{background:linear-gradient(160deg,rgb(var(--night-9)) 0%,rgb(var(--night-8)) 46%,rgb(var(--night-6)) 100%)}
-/* Topo do cartão: título e, logo abaixo, quando e onde. */
-.heroform .formtop{display:block;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid rgb(var(--mist-9) / .1)}
+.heroform .formtop{display:block;margin:0 0 4px}
 .heroform .formtop h2{font-size:20px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
-#inscricao .date{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 14px;margin:8px 0 0;font-size:14px;font-weight:600;line-height:1.3;color:rgb(var(--mist-7))}
-#inscricao .date span{display:flex;align-items:center;gap:7px;white-space:nowrap}
-#inscricao .date span+span{padding-left:14px;border-left:1px solid rgb(var(--white) / .18)}
-#inscricao .date .icon{display:block;width:17px;height:17px;flex-shrink:0;color:var(--red)}
-.heroform-aviso{margin:0 0 2px;line-height:1.35}
-.heroform-aviso .icon{width:17px}
 
-/* Campos: nome e e-mail em cima, WhatsApp e botão embaixo. */
+/* Campos: nome e WhatsApp lado a lado, e-mail embaixo e o botão por último, os dois
+   em largura total. No HTML da v2 o WhatsApp já vem antes do e-mail (build_premium.py). */
 .heroform .register{grid-template-columns:1fr 1fr;column-gap:10px;align-items:end}
-#inscricao .register>*{grid-column:auto}
-#inscricao .register>:is(.legal,[role=status]){grid-column:1/-1}
+#inscricao .register>*{grid-column:1/-1}
+#inscricao .register>label:nth-of-type(1),#inscricao .register>label:nth-of-type(2){grid-column:auto}
 .heroform .register label{margin-top:10px;font-size:13px;color:rgb(var(--mist-4))}
 .heroform .register input{margin-top:6px;padding:11px 13px;border-radius:var(--r-md)}
-.heroform .register .btn{align-self:end;margin-top:10px;height:46px;padding:0 14px;gap:10px;font-size:16px;white-space:nowrap}
+.heroform .register .btn{margin-top:14px;height:48px;padding:0 16px;gap:10px;font-size:16px;white-space:nowrap}
 .heroform .register .btn .icon{width:19px;height:19px}
-.heroform .legal{margin-top:12px;font-size:13px;line-height:1.4;text-align:left;text-wrap:auto}
+/* Aviso legal discreto: continua legível, mas não compete com o formulário. */
+.heroform .legal{margin-top:10px;font-size:11px;line-height:1.45;text-align:left;text-wrap:pretty;color:rgb(var(--mist-2) / .78)}
 .heroform [role=status]:empty{display:none}
+.modal-form .heroform{margin:0;max-width:none}
 
-/* No modal a data já aparece no topo da janela. */
-.modal-form .heroform{margin:0}
-.modal-form #inscricao .date{display:none}
-.modal-form .heroform .formtop{padding-bottom:0;border:0}
+/* Data sobre a cena: fica dentro da caixa da cena, acima do G, e anda e cresce junto
+   com a câmera ao rolar; esmaece só no fim da aproximação (--pan vem do cristal.js). */
+.cena-data{
+ position:absolute;left:50%;top:11%;z-index:2;translate:-50% 0;pointer-events:none;
+ display:flex;align-items:center;gap:14px;white-space:nowrap;
+ opacity:clamp(0,1.6 - var(--pan,0) * 2.2,1);
+ text-shadow:0 2px 18px rgb(var(--black) / .85);
+}
+.cena-data__dia{
+ font:800 clamp(38px,3.6vw,58px)/.9 Montserrat,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+ color:transparent;-webkit-background-clip:text;background-clip:text;
+ background-image:linear-gradient(180deg,rgb(var(--white)) 30%,rgb(var(--mist-6)));
+ padding-right:14px;border-right:1px solid;border-image:linear-gradient(rgb(var(--red-6)),rgb(var(--blue-10))) 1;
+}
+.cena-data__info{display:flex;flex-direction:column;gap:6px;text-align:left}
+.cena-data__mes{font:700 13px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--mist-4))}
+.cena-data__hora{display:flex;align-items:center;gap:8px;font:700 clamp(16px,1.35vw,21px)/1 Montserrat,sans-serif;color:rgb(var(--white))}
+.cena-data__hora i{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:rgb(var(--red-6));box-shadow:0 0 12px rgb(var(--red-6))}
 
 /* Cena 3D um pouco menor no desktop. O cristal.js mede a caixa e mantém a mesma
    aproximação no fim da rolagem, então só o primeiro quadro muda. */
@@ -57,29 +66,34 @@
  .headline--form h1{font-size:min(3.4vw,5.9vh,50px)}
  .headline--form .offer{margin-top:10px}
  .heroform{margin-top:16px;padding:16px 18px 14px}
- .heroform .formtop{margin-bottom:4px;padding-bottom:10px}
- .heroform .legal{margin-top:10px}
+ .heroform .register label{margin-top:8px}
+ .heroform .register .btn{margin-top:12px}
+}
+@media(min-width:1024px) and (max-width:1279px){
+ .cena-data{top:10.5%;gap:10px}
+ .cena-data__dia{font-size:34px;padding-right:10px}
+ .cena-data__mes{font-size:10.5px;letter-spacing:.12em}
+ .cena-data__hora{font-size:14px;gap:6px}
+ .cena-data__hora i{width:6px;height:6px}
 }
 @media(min-width:1024px) and (max-width:1199px){
- .headline--form{width:min(560px,48%)}
+ .headline--form{width:min(520px,47%)}
  .h3d .cristal{width:min(49vw,calc((100svh - var(--barra) - 84px)*1.24955))}
- .heroform{width:100%;margin-left:0}
- #inscricao .date{gap:4px 10px;font-size:13px}
- #inscricao .date span+span{padding-left:10px}
+ /* Aqui o vão entre os cards de cima é estreito: a data sobe para cima deles. */
+ .cena-data{top:5%}
 }
 
-/* Celular: título, oferta e o cartão logo abaixo, compacto, campos em uma coluna. */
+/* Celular: a cena vem depois do formulário, então a data aparece numa linha logo
+   abaixo da oferta e a composição sobre a cena sai. */
 @media(max-width:1023px){
- .heroform{width:auto;max-width:480px;margin:20px auto 0;padding:18px 18px 14px}
- .heroform .formtop{margin-bottom:10px;padding-bottom:10px}
- #inscricao .date{font-size:14px}
- .heroform .register{grid-template-columns:1fr}
- #inscricao .register>*{grid-column:1/-1}
- .heroform .register .btn{margin-top:14px;height:48px}
- .heroform-aviso{align-items:flex-start}
+ .cena-data{display:none}
+ .data-movel{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:15px;font-weight:700;color:rgb(var(--white))}
+ .data-movel .icon{width:18px;height:18px;flex-shrink:0;color:var(--red)}
+ .heroform{max-width:480px;margin:20px auto 0;padding:18px 18px 14px}
+ .heroform .legal{font-size:12px}
 }
 @media(max-width:400px){
  .heroform{padding:16px 14px 12px}
- #inscricao .date{flex-direction:column;align-items:flex-start;gap:6px}
- #inscricao .date span+span{padding-left:0;border-left:0}
+ .heroform .register{grid-template-columns:1fr}
+ #inscricao .register>label:nth-of-type(1),#inscricao .register>label:nth-of-type(2){grid-column:1/-1}
 }

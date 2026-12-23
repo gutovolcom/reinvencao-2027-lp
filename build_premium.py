@@ -24,6 +24,8 @@ def aplicar_v2(html):
     fim='<div class="seam seam-2" aria-hidden="true"></div>\n'
     b=html.index(fim,a)+len(fim)
     html=html[:a]+html[b:]
+    a=html.index('<div class="cristal">')+len('<div class="cristal">')
+    html=html[:a]+read(SRC/'v2'/'data.html').strip()+html[a:]
     a=html.index('<section id="professores">');b=html.index('</section>',a)+len('</section>')
     return html[:a]+read(SRC/'v2'/'professores.html').rstrip('\n')+html[b:]
 
@@ -52,7 +54,16 @@ def build_page(variant='v1'):
     faq=copy["duvidas"]
     answers=''.join(f'<details name="perguntas"><summary>{escape(q)}<span></span></summary><p>{escape(a)}</p></details>' for q,a in faq)
     if len(faq)!=10: raise ValueError('FAQ')
-    for tag,val in [('form',read(SRC/'form.html')),('faq',answers),('mosaic',''.join(cells)),('logo',build.load_logo()),('styles',''.join(fonts())+read(SRC/'tokens.css')+read(SRC/'style.css')+read(SRC/'layout.css')+read(SRC/'campanha.css')+read(SRC/'copy.css')+read(SRC/'portais.css')+read(SRC/'palco.css')+read(SRC/'energia.css')+read(SRC/'ajustes.css')+read(ROOT/'hero3d/cristal/cristal.css')+(read(SRC/'v2'/'v2.css')+read(SRC/'v2'/'hero.css') if variant=='v2' else '')),('scripts',shared+read(SRC/'main.js').replace('__ORGAOS__',read(SRC/'orgaos.json')))]:
+    form=read(SRC/'form.html')
+    if variant=='v2':
+        # Na v2 o WhatsApp vem logo depois do nome (lado a lado) e o e-mail embaixo:
+        # a ordem do HTML acompanha a ordem visual, e o Tab também.
+        linhas=form.split('\n')
+        email=next(i for i,l in enumerate(linhas) if 'name="email"' in l)
+        whats=next(i for i,l in enumerate(linhas) if 'name="whatsapp"' in l)
+        linhas[email],linhas[whats]=linhas[whats],linhas[email]
+        form='\n'.join(linhas)
+    for tag,val in [('form',form),('faq',answers),('mosaic',''.join(cells)),('logo',build.load_logo()),('styles',''.join(fonts())+read(SRC/'tokens.css')+read(SRC/'style.css')+read(SRC/'layout.css')+read(SRC/'campanha.css')+read(SRC/'copy.css')+read(SRC/'portais.css')+read(SRC/'palco.css')+read(SRC/'energia.css')+read(SRC/'ajustes.css')+read(ROOT/'hero3d/cristal/cristal.css')+(read(SRC/'v2'/'v2.css')+read(SRC/'v2'/'hero.css') if variant=='v2' else '')),('scripts',shared+read(SRC/'main.js').replace('__ORGAOS__',read(SRC/'orgaos.json')))]:
         html=html.replace('{{'+tag+'}}',val)
     contexto,sep,promessa=value('apoio').partition('Você merece a estabilidade')
     destaque=['novidades de 2027','Panorama dos concursos','histórias','maior desconto do ano + bônus secreto']

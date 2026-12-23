@@ -16,6 +16,7 @@
     const fade=clamp((p-.075)/.23),u=fade*fade*(3-2*fade);
     const v=clamp((p-.08)/.6),pan=v*v*(3-2*v);
     copy.style.setProperty('--saida',mobile.matches?0:u);
+    box.style.setProperty('--pan',mobile.matches?0:pan);
     copy.toggleAttribute('data-away',!mobile.matches&&u>.92);
     cue.style.opacity=String(Math.max(0,1-9*p));
     if(!mobile.matches){
