@@ -16,8 +16,12 @@ function fatias(){
   };
 }
 
-// O vidro da tag só é baixado quando ela aparece: versão 2 no desktop.
+// O vidro e as letras da tag só são baixados quando ela aparece: versão 2 no desktop.
 async function vidroDaTag(){
+  const pasta=typeof document==='undefined'?'':'assets/',fontes=self.fonts||document.fonts;
+  await Promise.all([400,700].map(async peso=>{
+    fontes.add(await new FontFace('TagTexto','url('+pasta+'tag-'+peso+'.woff2)',{weight:String(peso)}).load());
+  }));
   if(typeof document==='undefined'){
     const res=await fetch('tag.webp'+self.location.search);
     if(!res.ok)throw Error('Textura indisponível');

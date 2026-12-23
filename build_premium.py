@@ -118,7 +118,7 @@ def build_page(variant='v1'):
                 'assets/cristal.webp', 'assets/piso.webp', 'assets/recursos-local.js',
                 'assets/capa-840.webp','assets/capa-1280.webp',
                 'assets/capa-tag-840.webp','assets/capa-tag-1280.webp',
-                'assets/cristal-tag.mp4','assets/cristal-tag.webm','assets/tag.webp',
+                'assets/cristal-tag.mp4','assets/cristal-tag.webm','assets/tag.webp','assets/tag-400.woff2','assets/tag-700.woff2',
                 'assets/movimento.js', 'assets/cristal.mp4', 'assets/cristal.webm',
                 'assets/LICENSE-three.txt'):
         dest = DIST/rel

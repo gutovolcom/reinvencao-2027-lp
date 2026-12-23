@@ -14,35 +14,40 @@ function texto(){
   const canvas=typeof document==='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');
   canvas.width=w;canvas.height=h;
   const ctx=canvas.getContext('2d');
-  // Partes da linha: [tipo, conteúdo, corpo, cor, espaço até a próxima].
+  // Partes da linha: [tipo, conteúdo, corpo, cor, espaço até a próxima, peso].
+  // O peso guia a leitura: a data em bold e a hora em bold e maior; o resto é apoio.
   const partes=[
-    ['icone',calendario,33,'#fff',12],
-    ['texto','Segunda, 4 de janeiro',30,'#fff',22],
-    ['risco','',2,'rgba(255,255,255,.34)',22],
-    ['icone',relogio,33,'#fff',12],
-    ['texto','10h',30,'#fff',10],
-    ['texto','(Brasília)',24,'#dfe4f2',0]
+    ['icone',calendario,27,'#ffffffeb',11],
+    ['texto','Segunda,',26.5,'#fff',8,400],
+    ['texto','4 de janeiro',29.5,'#fff',20,700],
+    ['risco','',1.5,'#ffffff59',20],
+    ['icone',relogio,27,'#ffffffeb',11],
+    ['texto','10h',39,'#fff',9,700],
+    ['texto','(Brasília)',21.5,'#fffffff0',0,400]
   ];
-  const fonte=corpo=>'800 '+corpo+'px CristalCard';
-  const largura=([tipo,valor,corpo])=>{
+  const fonte=(corpo,peso)=>peso+' '+corpo+'px TagTexto';
+  const largura=([tipo,valor,corpo,,,peso])=>{
     if(tipo!=='texto')return corpo;
-    ctx.font=fonte(corpo);return ctx.measureText(valor).width;
+    ctx.font=fonte(corpo,peso);return ctx.measureText(valor).width;
   };
   const total=partes.reduce((s,p)=>s+largura(p)+p[4],0);
   // Se a fonte vier mais larga que o previsto, a linha inteira encolhe junto.
-  const ajuste=Math.min(1,(L-64)/total);
+  const ajuste=Math.min(1,(L-68)/total);
   ctx.scale(k,k);ctx.translate(L/2,A/2);ctx.scale(ajuste,ajuste);ctx.translate(-total/2,0);
   let x=0;
   for(const parte of partes){
-    const [tipo,valor,corpo,cor,espaco]=parte,w=largura(parte);
+    const [tipo,valor,corpo,cor,espaco,peso]=parte,w=largura(parte);
     ctx.fillStyle=cor;
-    if(tipo==='texto'){ctx.font=fonte(corpo);ctx.fillText(valor,x,10.5)}
-    else if(tipo==='risco')ctx.fillRect(x,-17,corpo,34);
-    else{ctx.save();ctx.translate(x,-corpo/2);ctx.scale(corpo/24,corpo/24);ctx.fill(new Path2D(valor));ctx.restore()}
+    if(tipo==='texto'){ctx.font=fonte(corpo,peso);ctx.fillText(valor,x,12);
+      // Traço leve um pouco mais cheio, para não sumir quando a tag está pequena.
+      if(peso===400){ctx.strokeStyle=cor;ctx.lineWidth=.7;ctx.strokeText(valor,x,12)}}
+    else if(tipo==='risco')ctx.fillRect(x,-19,corpo,38);
+    else{ctx.save();ctx.translate(x,1-corpo/2);ctx.scale(corpo/24,corpo/24);ctx.fill(new Path2D(valor));ctx.restore()}
     x+=w+espaco;
   }
   const map=new T.CanvasTexture(canvas);
-  map.anisotropy=8;
+  // Alfa já multiplicado: ao reduzir, a borda das letras não se mistura com preto.
+  map.anisotropy=8;map.premultiplyAlpha=true;
   return map;
 }
 
@@ -69,7 +74,7 @@ export function placa(t,imagem){
         c+=exp(-linha*linha*160.)*(.02+lum*.42)*mix(c/max(lum,.001),vec3(1.),.5);
         vec2 p=(st-.5)*vec2(${(QUADRO[0]/L).toFixed(6)},${(QUADRO[1]/A).toFixed(6)})+.5;
         vec4 rotulo=texture2D(legenda,p);
-        c=mix(c,rotulo.rgb,rotulo.a);
+        c=c*(1.-rotulo.a)+rotulo.rgb;
         gl_FragColor=vec4(min(c,vec3(1.)),1.);
       }`
   });
