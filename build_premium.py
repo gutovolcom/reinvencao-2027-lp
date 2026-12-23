@@ -55,6 +55,17 @@ def build_page(variant='v1'):
                 c='r'
             turn=';--turn:90deg' if k in sideways else ''
             cells.append(f'<button class="tile t{c}" tabindex="{-1 if cells else 0}" style="--x:{k%20};--y:{k//20}{turn}" aria-label="{escape(name)} · {escape(exam)}"></button>')
+    script=read(SRC/'main.js')
+    if variant=='v2':
+        # O palco da v2 tem script próprio. O trecho antigo continua no main.js, sem uso, só
+        # para a versão 1 sair idêntica; pode ser apagado quando ela puder mudar.
+        a=script.index('// Versão 2: palco com todos');b=script.index('const sections=')
+        script=script[:a]+read(SRC/'v2'/'palco.js')+script[b:]
+        # Retratos de 600 px: no palco a foto passa dos 450 px dos arquivos da versão 1.
+        for foto in (SRC/'v2'/'retratos').glob('*.webp'):
+            dest=DIST/'img/prof/600'/foto.name
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(foto,dest)
     faq=copy["duvidas"]
     answers=''.join(f'<details name="perguntas"><summary>{escape(q)}<span></span></summary><p>{escape(a)}</p></details>' for q,a in faq)
     if len(faq)!=10: raise ValueError('FAQ')
@@ -67,7 +78,7 @@ def build_page(variant='v1'):
         whats=next(i for i,l in enumerate(linhas) if 'name="whatsapp"' in l)
         linhas[email],linhas[whats]=linhas[whats],linhas[email]
         form='\n'.join(linhas)
-    for tag,val in [('form',form),('faq',answers),('mosaic',''.join(cells)),('logo',build.load_logo()),('styles',''.join(fonts())+read(SRC/'tokens.css')+read(SRC/'style.css')+read(SRC/'layout.css')+read(SRC/'campanha.css')+read(SRC/'copy.css')+read(SRC/'portais.css')+read(SRC/'palco.css')+read(SRC/'energia.css')+read(SRC/'ajustes.css')+read(ROOT/'hero3d/cristal/cristal.css')+(read(SRC/'v2'/'v2.css')+read(SRC/'v2'/'hero.css') if variant=='v2' else '')),('scripts',shared+read(SRC/'main.js').replace('__ORGAOS__',read(SRC/'orgaos.json')))]:
+    for tag,val in [('form',form),('faq',answers),('mosaic',''.join(cells)),('logo',build.load_logo()),('styles',''.join(fonts())+read(SRC/'tokens.css')+read(SRC/'style.css')+read(SRC/'layout.css')+read(SRC/'campanha.css')+read(SRC/'copy.css')+read(SRC/'portais.css')+read(SRC/'palco.css')+read(SRC/'energia.css')+read(SRC/'ajustes.css')+read(ROOT/'hero3d/cristal/cristal.css')+(read(SRC/'v2'/'v2.css')+read(SRC/'v2'/'hero.css') if variant=='v2' else '')),('scripts',shared+script.replace('__ORGAOS__',read(SRC/'orgaos.json')))]:
         html=html.replace('{{'+tag+'}}',val)
     contexto,sep,promessa=value('apoio').partition('Você merece a estabilidade')
     destaque=['novidades de 2027','Panorama dos concursos','histórias','maior desconto do ano + bônus secreto']
