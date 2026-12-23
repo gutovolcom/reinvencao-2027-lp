@@ -27,10 +27,17 @@ def aplicar_v2(html):
     fim='<div class="seam seam-2" aria-hidden="true"></div>\n'
     b=html.index(fim,a)+len(fim)
     html=html[:a]+html[b:]
-    # A data é uma peça da cena 3D (hero3d/cristal/src/placa.js); a capa do desktop já a traz.
+    # A hero é uma imagem parada: sem cristal.js, sem WebGL e sem trecho de rolagem preso.
+    # No desktop a imagem já traz a tag de data (hero3d/cristal/capa.py).
+    capa=lambda e:', '.join(f'assets/capa-tag-{w}.{e} {w}w' for w in (840,1280,1920))
+    movel='assets/capa-840.webp 840w, assets/capa-1280.webp 1280w'
+    antiga=re.search(r'<link rel="preload" as="image"[^>]*>',html)[0]
     for antes,depois in (
-        ('<section class="h3d"','<section class="h3d" data-tag'),
-        ('<div class="cristal"><picture>','<div class="cristal"><picture><source media="(min-width:1024px)" type="image/webp" srcset="assets/capa-tag-840.webp 840w, assets/capa-tag-1280.webp 1280w" sizes="51vw">')):
+        ('<section class="h3d"','<section class="h3d h3d--static"'),
+        ('<script src="cristal.js" defer></script>\n',''),
+        (antiga,f'<link rel="preload" as="image" type="image/avif" media="(min-width:1024px)" imagesrcset="{capa("avif")}" imagesizes="51vw" fetchpriority="high">\n'
+                f'<link rel="preload" as="image" type="image/webp" media="(max-width:1023px)" imagesrcset="{movel}" imagesizes="100vw" fetchpriority="high">'),
+        ('<div class="cristal"><picture>','<div class="cristal"><picture>'+''.join(f'<source media="(min-width:1024px)" type="image/{e}" srcset="{capa(e)}" sizes="51vw">' for e in ('avif','webp')))):
         if html.count(antes)!=1:raise ValueError(antes)
         html=html.replace(antes,depois)
     a=html.index('<section id="professores">');b=html.index('</section>',a)+len('</section>')
@@ -131,8 +138,8 @@ def build_page(variant='v1'):
     for rel in ('cristal.js', 'cristal.css', 'assets/capa.jpg', 'assets/destaque.woff2',
                 'assets/cristal.webp', 'assets/piso.webp', 'assets/recursos-local.js',
                 'assets/capa-840.webp','assets/capa-1280.webp',
-                'assets/capa-tag-840.webp','assets/capa-tag-1280.webp',
-                'assets/cristal-tag.mp4','assets/cristal-tag.webm','assets/tag.webp','assets/tag-400.woff2','assets/tag-700.woff2',
+                'assets/capa-tag-840.webp','assets/capa-tag-1280.webp','assets/capa-tag-1920.webp',
+                'assets/capa-tag-840.avif','assets/capa-tag-1280.avif','assets/capa-tag-1920.avif',
                 'assets/movimento.js', 'assets/cristal.mp4', 'assets/cristal.webm',
                 'assets/LICENSE-three.txt'):
         dest = DIST/rel
