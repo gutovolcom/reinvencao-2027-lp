@@ -11,7 +11,7 @@ Habilite gzip ou Brotli para HTML, CSS e JS. Invalide o cache dos arquivos atual
 1. Instale as dependências com npm install na pasta hero3d/cristal.
 2. Na raiz execute node hero3d/cristal/build.cjs e depois python build_premium.py.
 3. Mantenha os recursos otimizados já fornecidos em hero3d/cristal/assets. Ao substituir as texturas PNG, gere os respectivos WebP sem perdas antes de recompilar. As capas de 840 e 1280 px foram geradas da capa JPEG em WebP com qualidade 94. A fonte WOFF2 corresponde ao TTF completo.
-4. A tag de data da versão 2 é uma peça da cena (hero3d/cristal/src/placa.js), presa ao grupo do G. Ao mudar o texto ou a posição, recompile e rode python filme.py tag em hero3d/cristal para refazer o vídeo reserva e a capa-tag.jpg; depois gere os WebP de 840 e 1280 px com qualidade 94.
+4. A tag de data da versão 2 é uma peça da cena, presa ao G. O vidro é modelado e iluminado no Blender (hero3d/cristal/tag: tag_blender.py e depois compor.py, que gera assets/tag.webp). O texto e a posição ficam em hero3d/cristal/src/placa.js. Ao mudar qualquer um deles, recompile e rode python filme.py tag em hero3d/cristal para refazer o vídeo reserva e a capa-tag.jpg; depois gere os WebP de 840 e 1280 px com qualidade 94.
 
 ## Verificação
 

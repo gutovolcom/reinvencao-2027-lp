@@ -17,7 +17,7 @@ async function build(){
   // Em file:// o WebGL não pode usar imagens locais diretamente.
   // No site, dois arquivos binários independentes aproveitam o cache HTTP.
   const fontes={};
-  for(const nome of ['cristal','piso']){
+  for(const nome of ['cristal','piso','tag']){
     fontes[nome]='data:image/webp;base64,'+fs.readFileSync('assets/'+nome+'.webp').toString('base64');
   }
   fs.writeFileSync('assets/recursos-local.js','window.texturasCristal='+JSON.stringify(fontes)+';');

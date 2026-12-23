@@ -132,8 +132,8 @@ export async function montar(scene,art,t,fundo,pausa,quadro){
   }
   // A tag só existe na versão 2 e no desktop. É criada na primeira vez que for pedida.
   let tag;
-  function comPlaca(sim){
-    if(sim&&!tag){tag=placa(t,fundo);groups[6].add(tag)}
+  function comPlaca(sim,imagem){
+    if(sim&&!tag&&imagem){tag=placa(t,imagem);groups[6].add(tag)}
     if(tag)tag.visible=sim;
   }
   function mover(progress){
@@ -147,7 +147,11 @@ export async function montar(scene,art,t,fundo,pausa,quadro){
         dist/=1+.275*a;
         g.rotation.set(.026*Math.sin(2*Math.PI*a),-.105*Math.sin(2*Math.PI*a),0);
         // A tag segue o giro do G, amortecido: inteiro, o canto dela alcançaria os cards.
-        if(tag)tag.rotation.y=-.72*g.rotation.y;
+        // Quando os cards já abriram espaço, ela desce um pouco e se afasta do topo da tela.
+        if(tag){
+          tag.rotation.y=-.72*g.rotation.y;
+          tag.position.y=tag.userData.y-28*smooth(progress,.45,1);
+        }
       }else{
         const row=Math.floor(i/2),sign=i%2?1:-1;
         const a=.22*progress+.78*smooth(progress,.10*row,.78+row*.11);

@@ -112,13 +112,13 @@ def build_page(variant='v1'):
     if '{{' in html: raise ValueError(re.findall(r'{{[^}]*}}',html))
     cristal = ROOT/'hero3d'/'cristal'
     # Muda só quando a cena muda: o navegador nunca combina página nova com script antigo.
-    versao=hashlib.md5(b''.join((cristal/f).read_bytes() for f in ('cristal.js','assets/movimento.js'))).hexdigest()[:8]
+    versao=hashlib.md5(b''.join((cristal/f).read_bytes() for f in ('cristal.js','assets/movimento.js','assets/tag.webp'))).hexdigest()[:8]
     html=html.replace('src="cristal.js"','src="cristal.js?v='+versao+'"')
     for rel in ('cristal.js', 'cristal.css', 'assets/capa.jpg', 'assets/destaque.woff2',
                 'assets/cristal.webp', 'assets/piso.webp', 'assets/recursos-local.js',
                 'assets/capa-840.webp','assets/capa-1280.webp',
                 'assets/capa-tag-840.webp','assets/capa-tag-1280.webp',
-                'assets/cristal-tag.mp4','assets/cristal-tag.webm',
+                'assets/cristal-tag.mp4','assets/cristal-tag.webm','assets/tag.webp',
                 'assets/movimento.js', 'assets/cristal.mp4', 'assets/cristal.webm',
                 'assets/LICENSE-three.txt'):
         dest = DIST/rel

@@ -16,6 +16,19 @@ function fatias(){
   };
 }
 
+// O vidro da tag só é baixado quando ela aparece: versão 2 no desktop.
+async function vidroDaTag(){
+  if(typeof document==='undefined'){
+    const res=await fetch('tag.webp'+self.location.search);
+    if(!res.ok)throw Error('Textura indisponível');
+    return createImageBitmap(await res.blob(),{imageOrientation:'flipY',colorSpaceConversion:'none'});
+  }
+  const img=new Image();
+  img.src=self.texturasCristal?.tag||'assets/tag.webp';
+  await img.decode();
+  return img;
+}
+
 // Com a tag, o quadro ganha 130 px de altura acima da arte. Nada da cena muda de lugar.
 const ALTURA=1122, ACIMA=130;
 
@@ -106,9 +119,11 @@ async function criar(canvas,imagens,initialWidth,initialTag=false){
     quadro.value=altura/ALTURA;
     if(sim)camera.setViewOffset(1402,ALTURA,0,-ACIMA,1402,altura);
     else camera.clearViewOffset();
-    volumes.comPlaca(sim);
+    volumes.comPlaca(sim,vidro);
+    // Janela que passou do celular para o desktop: a tag entra assim que o vidro chegar.
+    if(sim&&!vidro)vidroDaTag().then(img=>{vidro=img;volumes.comPlaca(tag,vidro);draw(t.value)}).catch(()=>{});
   }
-  let tag=!!initialTag;
+  let tag=!!initialTag,vidro=tag?await vidroDaTag():null;
   comTag(tag);
   function size(width,sim=tag){
     if(sim!==tag)comTag(tag=sim);

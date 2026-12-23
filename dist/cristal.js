@@ -24,7 +24,8 @@
     cue.style.opacity=String(Math.max(0,1-9*p));
     if(!mobile.matches){
       box.style.setProperty('--cx',offset*(1-pan)+'px');
-      box.style.setProperty('--cy',-28*(1-pan)+'px');
+      // Com a tag, a cena termina um pouco mais baixa, para ela respirar abaixo da barra.
+      box.style.setProperty('--cy',-28*(1-pan)+(tag()?stageHeight*.03*pan:0)+'px');
       box.style.setProperty('--zoom',1+pan*(ratio-1));
     }
   }
