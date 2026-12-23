@@ -1,7 +1,7 @@
 // Material do monograma. As coordenadas locais seguem o molde da marca.
 export const cristal=`
 uniform sampler2D borda, fundo;
-uniform float scaleG;
+uniform float scaleG, quadro;
 varying vec4 clipPos;
 float distBorda(vec2 q){ return texture2D(borda,q/1201.).r*64.; }
 float foco(vec2 p,vec2 c,vec2 r){ vec2 v=(p-c)/r;return exp(-dot(v,v)); }
@@ -39,7 +39,7 @@ vec3 vidro(vec2 st){
     vec2(-normal.x,normal.y)*(.063*bevel+.014*exp(-d*.045));
   vec3 transmit=textureLod(fundo,screenUV+offset,1.6).rgb;
   vec3 floorLight=textureLod(fundo,vec2(.5+(uv.x-.5)*.53+.025*yaw,
-      .26-.16*(1.-uv.y)+.015*normal.y),2.8).rgb;
+      (.26-.16*(1.-uv.y)+.015*normal.y)/quadro),2.8).rgb;
   vec3 c,hue;
   float heat,facet;
   if(red){

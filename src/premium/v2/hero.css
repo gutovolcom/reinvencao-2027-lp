@@ -1,8 +1,8 @@
 
 /* ===== Versão 2: diagramação da hero ===== */
 /* Entra depois de v2.css e só na versão 2. Coluna da esquerda: selo, título, oferta e o
-   cartão de inscrição, todos na mesma margem. A data sai do cartão e vira uma composição
-   sobre a cena 3D (ver .cena-data), que acompanha a câmera ao rolar.
+   cartão de inscrição, todos na mesma margem. A data sai do cartão e vira uma peça da
+   cena 3D, presa ao G (hero3d/cristal/src/placa.js).
    Sem backdrop-filter: o cartão fica sobre a cena animada e o desfoque seria refeito
    a cada quadro. Ao rolar, continua mudando só opacidade e transform. */
 @media(min-width:1024px){
@@ -12,7 +12,8 @@
 }
 .headline--form .offer{font-weight:600}
 .headline--form .offer span{text-wrap:balance}
-.data-movel{display:none}
+/* No desktop a data está desenhada na cena; este texto fica para leitores de tela. */
+.data-movel{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Cartão: mesma margem do texto. */
 .heroform{
@@ -38,27 +39,14 @@
 .heroform [role=status]:empty{display:none}
 .modal-form .heroform{margin:0;max-width:none}
 
-/* Data acima da cena: uma pílula no mesmo material do cartão do formulário. Fica fora
-   da caixa que aproxima (não cresce nem cobre o G) e o cristal.js a esmaece assim que a
-   rolagem começa. --x e --topo vêm do cristal.js: o centro e o topo da cena parada. */
-.cena-data{
- position:absolute;left:50%;top:var(--topo,14vh);z-index:2;margin:0;pointer-events:none;
- translate:calc(-50% + var(--x,22vw)) calc(-100% + 18px);
- padding:10px 18px;border-radius:var(--r-pill);white-space:nowrap;
- background:linear-gradient(160deg,rgb(var(--night-9) / .9),rgb(var(--night-7) / .9));
- border:1px solid rgb(var(--mist-9) / .16);
- box-shadow:inset 0 1px rgb(var(--mist-6) / .2),0 14px 30px -14px rgb(var(--black));
-}
-.cena-data time{display:flex;align-items:center;font-size:15px;font-weight:600;line-height:1.2;color:rgb(var(--white))}
-.cena-data time>span{display:flex;align-items:center;gap:8px}
-.cena-data time>span+span{margin-left:14px;padding-left:14px;border-left:1px solid rgb(var(--white) / .18)}
-.cena-data .icon{width:17px;height:17px;flex-shrink:0;color:var(--red)}
-.cena-data small{font-size:13px;font-weight:500;color:rgb(var(--mist-4))}
-
 /* Cena 3D um pouco menor no desktop. O cristal.js mede a caixa e mantém a mesma
-   aproximação no fim da rolagem, então só o primeiro quadro muda. */
+   aproximação no fim da rolagem, então só o primeiro quadro muda. A caixa é mais alta
+   que a da v1 (1252 no lugar de 1122) para caber a tag de data acima do G. */
 @media(min-width:1024px){
- .h3d .cristal{width:min(51vw,calc((100svh - var(--barra) - 84px)*1.24955))}
+ .h3d .cristal{
+  aspect-ratio:1402/1252;width:min(51vw,calc((100svh - var(--barra) - 84px)*1.11981));
+  mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 98%,transparent),linear-gradient(transparent,#000 .6%,#000 88.3%,transparent);
+ }
 }
 @media(min-width:1024px) and (max-height:820px){
  .headline--form h1{font-size:min(3.4vw,5.9vh,50px)}
@@ -68,19 +56,14 @@
  .heroform .register .btn{margin-top:12px}
 }
 @media(min-width:1024px) and (max-width:1199px){
- .cena-data{padding:8px 14px}
- .cena-data time{font-size:13px}
- .cena-data time>span+span{margin-left:10px;padding-left:10px}
- .cena-data small{font-size:12px}
  .headline--form{width:min(520px,47%)}
- .h3d .cristal{width:min(49vw,calc((100svh - var(--barra) - 84px)*1.24955))}
+ .h3d .cristal{width:min(49vw,calc((100svh - var(--barra) - 84px)*1.11981))}
 }
 
 /* Celular: a cena vem depois do formulário, então a data aparece numa linha logo
-   abaixo da oferta e a composição sobre a cena sai. */
+   abaixo da oferta e a cena usa o enquadramento original, sem a tag. */
 @media(max-width:1023px){
- .cena-data{display:none}
- .data-movel{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:15px;font-weight:700;color:rgb(var(--white))}
+ .data-movel{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:15px;font-weight:700;color:rgb(var(--white))}
  .data-movel .icon{width:18px;height:18px;flex-shrink:0;color:var(--red)}
  .heroform{max-width:480px;margin:20px auto 0;padding:18px 18px 14px}
  .heroform .legal{font-size:12px}

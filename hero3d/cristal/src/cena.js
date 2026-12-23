@@ -16,7 +16,10 @@ function fatias(){
   };
 }
 
-async function criar(canvas,imagens,initialWidth){
+// Com a tag, o quadro ganha 130 px de altura acima da arte. Nada da cena muda de lugar.
+const ALTURA=1122, ACIMA=130;
+
+async function criar(canvas,imagens,initialWidth,initialTag=false){
   const pausa=fatias();
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false});
   if(!gl)throw Error('WebGL 2 indisponível');
@@ -35,14 +38,15 @@ async function criar(canvas,imagens,initialWidth){
   });
   await carregarFonte();
   await pausa();
-  const t={value:0};
+  const t={value:0},quadro={value:1};
+  let altura=ALTURA;
   // Vista do piso e dos painéis antes da passagem do vidro.
   const fundo=new T.WebGLRenderTarget(1,1,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
-  const volumes=await montar(scene,art,t,fundo.texture,pausa);
+  const volumes=await montar(scene,art,t,fundo.texture,pausa,quadro);
   const back=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     depthWrite:false, depthTest:false,
-    uniforms:{ground:{value:ground},t},
-    vertexShader:`varying vec2 st; void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+    uniforms:{ground:{value:ground},t,quadro},
+    vertexShader:`uniform float quadro; varying vec2 st; void main(){st=vec2(uv.x,uv.y*quadro);gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader:`
       varying vec2 st;
       uniform float t;
@@ -97,9 +101,19 @@ async function criar(canvas,imagens,initialWidth){
   }));
   quad.frustumCulled=false;
   post.add(quad);
-  function size(width){
+  function comTag(sim){
+    altura=ALTURA+(sim?ACIMA:0);
+    quadro.value=altura/ALTURA;
+    if(sim)camera.setViewOffset(1402,ALTURA,0,-ACIMA,1402,altura);
+    else camera.clearViewOffset();
+    volumes.comPlaca(sim);
+  }
+  let tag=!!initialTag;
+  comTag(tag);
+  function size(width,sim=tag){
+    if(sim!==tag)comTag(tag=sim);
     const w=width||Math.min(1600,Math.max(640,Math.round(canvas.clientWidth*Math.max(1.45,devicePixelRatio))));
-    const h=Math.round(w*1122/1402);
+    const h=Math.round(w*altura/1402);
     if(w===canvas.width&&h===canvas.height)return false;
     renderer.setSize(w,h,false);
     frame.setSize(w,h);
@@ -108,7 +122,7 @@ async function criar(canvas,imagens,initialWidth){
   }
   function draw(progress){
     t.value=progress;
-    volumes(progress);
+    volumes.mover(progress);
     const p=.063+.937*progress;
     pose(man,p);
     const distance=(453-man.position.z)/.746;
@@ -129,7 +143,7 @@ async function criar(canvas,imagens,initialWidth){
   size(initialWidth);
   await pausa();
   await Promise.all([renderer.compileAsync(scene,camera),renderer.compileAsync(post,camera)]);
-  return {draw,size};
+  return {draw,size,scene,camera,groups:volumes.groups};
 }
 self.criarCristal=criar;
 
@@ -151,14 +165,14 @@ if(typeof document==='undefined'){
       return createImageBitmap(await res.blob(),{imageOrientation:'flipY',colorSpaceConversion:'none'});
     });
     const [art,ground]=await Promise.all([...texturas,self.fonteCristal]);
-    scene=await criar(canvas,[art,ground],data.width);
+    scene=await criar(canvas,[art,ground],data.width,data.tag);
     scene.draw(0);
     postMessage('pronto');
   }
   self.onmessage=({data})=>{
     if(data.canvas)init(data).catch(()=>postMessage('direto'));
     else if(scene){
-      scene.size(data.width);
+      scene.size(data.width,data.tag);
       scene.draw(data.pose);
       postMessage('exibido');
     }

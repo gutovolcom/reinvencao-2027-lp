@@ -2,6 +2,7 @@ import * as T from 'three';
 import {legenda,plano} from './legendas.js';
 import marca from './marca.json';
 import {distancias,cristal} from './monograma.js';
+import {placa} from './placa.js';
 
 // Coordenadas projetadas da face de cada peça no quadro inicial.
 // Um único contorno fechado une a curva, a base, a haste e a barra azul.
@@ -79,7 +80,7 @@ void main(){
   }
   gl_FragColor=vec4(glass,1.);
 }`;
-function solid(i,center,dist,art,t,fundo,mapa) {
+function solid(i,center,dist,art,t,fundo,mapa,quadro) {
   const logo=i>=6;
   const sign=i%2===0?-1:1;
   const thick=logo?18:16;
@@ -107,7 +108,7 @@ function solid(i,center,dist,art,t,fundo,mapa) {
     uniforms:{art:{value:art},fundo:{value:logo?fundo:art},t,delay:{value:logo?.06:.035*i},
       caption:{value:logo?art:legenda(i)},cardUV:{value:logo?new T.Matrix3():plano(i)},
       tint:{value:sign===-1?new T.Vector3(1,.07,.14):new T.Vector3(.03,.51,1)},
-      isLogo:{value:logo?1:0},borda:{value:mapa},scaleG:{value:escala}}
+      isLogo:{value:logo?1:0},quadro,borda:{value:mapa},scaleG:{value:escala}}
   });
   const mesh=new T.Mesh(geo,mat);
   if(!logo)mesh.layers.enable(1);
@@ -116,20 +117,26 @@ function solid(i,center,dist,art,t,fundo,mapa) {
 
 const centers=[[290,211],[1113,211],[223,433],[1177,431],[251,695],[1147,692],[685,502]];
 const smooth=(x,a,b)=>T.MathUtils.smootherstep(x,a,b);
-export async function montar(scene,art,t,fundo,pausa){
+export async function montar(scene,art,t,fundo,pausa,quadro){
   const mapa=await mapaPronto;
   const groups=[];
   for(const [i,[x,y]] of centers.entries()){
     await pausa();
     const group=new T.Group();
     const dist=[2680,2680,2490,2490,2320,2320,2240][i];
-    group.add(solid(i,{x,y},dist,art,t,fundo,mapa));
-    if(i===6) group.add(solid(7,{x,y},dist,art,t,fundo,mapa));
+    group.add(solid(i,{x,y},dist,art,t,fundo,mapa,quadro));
+    if(i===6) group.add(solid(7,{x,y},dist,art,t,fundo,mapa,quadro));
     group.userData={x,y,dist};
     scene.add(group);
     groups.push(group);
   }
-  return progress=>{
+  // A tag só existe na versão 2 e no desktop. É criada na primeira vez que for pedida.
+  let tag;
+  function comPlaca(sim){
+    if(sim&&!tag){tag=placa(t,fundo);groups[6].add(tag)}
+    if(tag)tag.visible=sim;
+  }
+  function mover(progress){
     groups.forEach((g,i)=>{
       let {x,y,dist}=g.userData;
       const p=smooth(progress,0,1);
@@ -139,6 +146,8 @@ export async function montar(scene,art,t,fundo,pausa){
         y-=45*a+12*Math.sin(Math.PI*progress);
         dist/=1+.275*a;
         g.rotation.set(.026*Math.sin(2*Math.PI*a),-.105*Math.sin(2*Math.PI*a),0);
+        // A tag segue o giro do G, amortecido: inteiro, o canto dela alcançaria os cards.
+        if(tag)tag.rotation.y=-.72*g.rotation.y;
       }else{
         const row=Math.floor(i/2),sign=i%2?1:-1;
         const a=.22*progress+.78*smooth(progress,.10*row,.78+row*.11);
@@ -150,6 +159,7 @@ export async function montar(scene,art,t,fundo,pausa){
       }
       g.position.set((x-701)*dist/1150,393+(561-y)*dist/1150,1150-dist);
     });
-  };
+  }
+  return {mover,comPlaca,groups};
 }
 

@@ -1,7 +1,7 @@
 """Gera dist/premium.html com o conteúdo local e as mídias do projeto."""
 from pathlib import Path
 from html import escape
-import re,json,random,base64
+import re,json,random,base64,hashlib
 import build
 import shutil
 
@@ -24,8 +24,12 @@ def aplicar_v2(html):
     fim='<div class="seam seam-2" aria-hidden="true"></div>\n'
     b=html.index(fim,a)+len(fim)
     html=html[:a]+html[b:]
-    a=html.index('<div class="h3d__cue')
-    html=html[:a]+read(SRC/'v2'/'data.html').strip()+html[a:]
+    # A data é uma peça da cena 3D (hero3d/cristal/src/placa.js); a capa do desktop já a traz.
+    for antes,depois in (
+        ('<section class="h3d"','<section class="h3d" data-tag'),
+        ('<div class="cristal"><picture>','<div class="cristal"><picture><source media="(min-width:1024px)" type="image/webp" srcset="assets/capa-tag-840.webp 840w, assets/capa-tag-1280.webp 1280w" sizes="51vw">')):
+        if html.count(antes)!=1:raise ValueError(antes)
+        html=html.replace(antes,depois)
     a=html.index('<section id="professores">');b=html.index('</section>',a)+len('</section>')
     return html[:a]+read(SRC/'v2'/'professores.html').rstrip('\n')+html[b:]
 
@@ -107,9 +111,14 @@ def build_page(variant='v1'):
     html=re.sub(r'{{icon:([\w-]+)}}',lambda m:build.icon_svg(icons,m.group(1)),html)
     if '{{' in html: raise ValueError(re.findall(r'{{[^}]*}}',html))
     cristal = ROOT/'hero3d'/'cristal'
+    # Muda só quando a cena muda: o navegador nunca combina página nova com script antigo.
+    versao=hashlib.md5(b''.join((cristal/f).read_bytes() for f in ('cristal.js','assets/movimento.js'))).hexdigest()[:8]
+    html=html.replace('src="cristal.js"','src="cristal.js?v='+versao+'"')
     for rel in ('cristal.js', 'cristal.css', 'assets/capa.jpg', 'assets/destaque.woff2',
                 'assets/cristal.webp', 'assets/piso.webp', 'assets/recursos-local.js',
                 'assets/capa-840.webp','assets/capa-1280.webp',
+                'assets/capa-tag-840.webp','assets/capa-tag-1280.webp',
+                'assets/cristal-tag.mp4','assets/cristal-tag.webm',
                 'assets/movimento.js', 'assets/cristal.mp4', 'assets/cristal.webm',
                 'assets/LICENSE-three.txt'):
         dest = DIST/rel
