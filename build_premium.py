@@ -18,6 +18,9 @@ def fonts():
 
 def aplicar_v2(html):
     """Versão 2: formulário na hero (sem a seção de convite) e mural de professores."""
+    # Foto nova dos professores e sócios na seção do Gran. A v1 segue com a anterior.
+    a=html.index('<div class="study equipe">');b=html.index('</div>',a)+len('</div>')
+    html=html[:a]+read(SRC/'v2'/'equipe.html').rstrip('\n')+html[b:]
     a=html.index('<div class="h3d__copy">');b=html.index('<div class="h3d__track">')
     html=html[:a]+read(SRC/'v2'/'hero.html')+html[b:]
     a=html.index('<section class="signup" id="convite"')
