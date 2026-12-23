@@ -24,7 +24,7 @@ def aplicar_v2(html):
     fim='<div class="seam seam-2" aria-hidden="true"></div>\n'
     b=html.index(fim,a)+len(fim)
     html=html[:a]+html[b:]
-    a=html.index('<div class="cristal">')+len('<div class="cristal">')
+    a=html.index('<div class="h3d__cue')
     html=html[:a]+read(SRC/'v2'/'data.html').strip()+html[a:]
     a=html.index('<section id="professores">');b=html.index('</section>',a)+len('</section>')
     return html[:a]+read(SRC/'v2'/'professores.html').rstrip('\n')+html[b:]

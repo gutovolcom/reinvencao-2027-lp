@@ -1809,24 +1809,22 @@ html.com-barra:has(.inscricao-modal[open]){scrollbar-gutter:stable}
 .heroform [role=status]:empty{display:none}
 .modal-form .heroform{margin:0;max-width:none}
 
-/* Data sobre a cena: fica dentro da caixa da cena, acima do G, e anda e cresce junto
-   com a câmera ao rolar; esmaece só no fim da aproximação (--pan vem do cristal.js). */
+/* Data acima da cena: uma pílula no mesmo material do cartão do formulário. Fica fora
+   da caixa que aproxima (não cresce nem cobre o G) e o cristal.js a esmaece assim que a
+   rolagem começa. --x e --topo vêm do cristal.js: o centro e o topo da cena parada. */
 .cena-data{
- position:absolute;left:50%;top:11%;z-index:2;translate:-50% 0;pointer-events:none;
- display:flex;align-items:center;gap:14px;white-space:nowrap;
- opacity:clamp(0,1.6 - var(--pan,0) * 2.2,1);
- text-shadow:0 2px 18px rgb(var(--black) / .85);
+ position:absolute;left:50%;top:var(--topo,14vh);z-index:2;margin:0;pointer-events:none;
+ translate:calc(-50% + var(--x,22vw)) calc(-100% + 18px);
+ padding:10px 18px;border-radius:var(--r-pill);white-space:nowrap;
+ background:linear-gradient(160deg,rgb(var(--night-9) / .9),rgb(var(--night-7) / .9));
+ border:1px solid rgb(var(--mist-9) / .16);
+ box-shadow:inset 0 1px rgb(var(--mist-6) / .2),0 14px 30px -14px rgb(var(--black));
 }
-.cena-data__dia{
- font:800 clamp(38px,3.6vw,58px)/.9 Montserrat,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
- color:transparent;-webkit-background-clip:text;background-clip:text;
- background-image:linear-gradient(180deg,rgb(var(--white)) 30%,rgb(var(--mist-6)));
- padding-right:14px;border-right:1px solid;border-image:linear-gradient(rgb(var(--red-6)),rgb(var(--blue-10))) 1;
-}
-.cena-data__info{display:flex;flex-direction:column;gap:6px;text-align:left}
-.cena-data__mes{font:700 13px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--mist-4))}
-.cena-data__hora{display:flex;align-items:center;gap:8px;font:700 clamp(16px,1.35vw,21px)/1 Montserrat,sans-serif;color:rgb(var(--white))}
-.cena-data__hora i{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:rgb(var(--red-6));box-shadow:0 0 12px rgb(var(--red-6))}
+.cena-data time{display:flex;align-items:center;font-size:15px;font-weight:600;line-height:1.2;color:rgb(var(--white))}
+.cena-data time>span{display:flex;align-items:center;gap:8px}
+.cena-data time>span+span{margin-left:14px;padding-left:14px;border-left:1px solid rgb(var(--white) / .18)}
+.cena-data .icon{width:17px;height:17px;flex-shrink:0;color:var(--red)}
+.cena-data small{font-size:13px;font-weight:500;color:rgb(var(--mist-4))}
 
 /* Cena 3D um pouco menor no desktop. O cristal.js mede a caixa e mantém a mesma
    aproximação no fim da rolagem, então só o primeiro quadro muda. */
@@ -1840,18 +1838,13 @@ html.com-barra:has(.inscricao-modal[open]){scrollbar-gutter:stable}
  .heroform .register label{margin-top:8px}
  .heroform .register .btn{margin-top:12px}
 }
-@media(min-width:1024px) and (max-width:1279px){
- .cena-data{top:10.5%;gap:10px}
- .cena-data__dia{font-size:34px;padding-right:10px}
- .cena-data__mes{font-size:10.5px;letter-spacing:.12em}
- .cena-data__hora{font-size:14px;gap:6px}
- .cena-data__hora i{width:6px;height:6px}
-}
 @media(min-width:1024px) and (max-width:1199px){
+ .cena-data{padding:8px 14px}
+ .cena-data time{font-size:13px}
+ .cena-data time>span+span{margin-left:10px;padding-left:10px}
+ .cena-data small{font-size:12px}
  .headline--form{width:min(520px,47%)}
  .h3d .cristal{width:min(49vw,calc((100svh - var(--barra) - 84px)*1.24955))}
- /* Aqui o vão entre os cards de cima é estreito: a data sobe para cima deles. */
- .cena-data{top:5%}
 }
 
 /* Celular: a cena vem depois do formulário, então a data aparece numa linha logo
@@ -1920,9 +1913,9 @@ html.com-barra:has(.inscricao-modal[open]){scrollbar-gutter:stable}
 </div>
 <div class="h3d__track"><div class="h3d__stage">
   <div class="h3d__art" data-cycles>
-    <div class="cristal"><time class="cena-data" datetime="2027-01-04T10:00:00-03:00"><b class="cena-data__dia">04</b><span class="cena-data__info"><span class="cena-data__mes">Janeiro · Segunda</span><span class="cena-data__hora"><i aria-hidden="true"></i>10h, ao vivo</span></span></time><picture><source type="image/webp" srcset="assets/capa-840.webp 840w, assets/capa-1280.webp 1280w" sizes="(max-width:1023px) 100vw, 55vw"><img width="1280" height="1024" src="assets/capa.jpg" fetchpriority="high" alt="Um homem caminha em direção ao G do Gran. Os seis cards mostram Plano de Saúde, Estabilidade Financeira, Casa Própria, Educação dos Filhos, Segurança e Viagens em Família."></picture></div>
+    <div class="cristal"><picture><source type="image/webp" srcset="assets/capa-840.webp 840w, assets/capa-1280.webp 1280w" sizes="(max-width:1023px) 100vw, 55vw"><img width="1280" height="1024" src="assets/capa.jpg" fetchpriority="high" alt="Um homem caminha em direção ao G do Gran. Os seis cards mostram Plano de Saúde, Estabilidade Financeira, Casa Própria, Educação dos Filhos, Segurança e Viagens em Família."></picture></div>
   </div>
-  <div class="h3d__cue wrap">
+  <p class="cena-data"><time datetime="2027-01-04T10:00:00-03:00"><span><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.82286 2C8.34286 2 8.78571 2.4363 8.78571 2.95141V4.53333H15.2143V2.95141C15.2143 2.4363 15.6571 2 16.18 2C16.7 2 17.1429 2.4363 17.1429 2.95141V4.53333H18.4286C19.8343 4.53333 21 5.68178 21 7.06667V18.4667C21 19.8516 19.8343 21 18.4286 21H5.57143C4.16571 21 3 19.8516 3 18.4667V7.06667C3 5.68178 4.16571 4.53333 5.57143 4.53333H6.85714V2.95141C6.85714 2.4363 7.3 2 7.82286 2ZM5.57143 6.43333C5.20857 6.43333 4.92857 6.70919 4.92857 7.06667V8.96667H19.0714V7.06667C19.0714 6.70919 18.7914 6.43333 18.4286 6.43333H5.57143ZM4.92857 10.8667V18.4667C4.92857 18.8241 5.20857 19.1 5.57143 19.1H18.4286C18.7914 19.1 19.0714 18.8241 19.0714 18.4667V10.8667H4.92857Z" fill="currentColor"/></svg> Segunda, 4 de janeiro</span><span><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.125 12C20.125 16.4917 16.4917 20.125 12 20.125C7.50833 20.125 3.875 16.4917 3.875 12C3.875 7.50833 7.50833 3.875 12 3.875C16.4917 3.875 20.125 7.50833 20.125 12ZM2 12C2 17.5083 6.49167 22 12 22C17.5083 22 22 17.5083 22 12C22 6.49167 17.5083 2 12 2C6.49167 2 2 6.49167 2 12ZM11.0639 6.68889V12C11.0639 12.3139 11.2194 12.625 11.4917 12.7806L15.2417 15.2806C15.6722 15.5556 16.2583 15.4389 16.5306 15.0083C16.8056 14.5778 16.6889 13.9917 16.2583 13.7194L12.9389 11.4917V6.68889C12.9389 6.18056 12.5083 5.75 12 5.75C11.4917 5.75 11.0639 6.18056 11.0639 6.68889Z" fill="currentColor"/></svg> 10h <small>(Brasília)</small></span></time></p><div class="h3d__cue wrap">
     <div class="clockline"><span class="clocklabel">O evento começa em</span>
     <div class="counter" data-countdown><span><b data-unit="d">00</b> dias</span><span><b data-unit="h">00</b> h</span><span><b data-unit="m">00</b> min</span><span><b data-unit="s">00</b> seg</span></div></div>
     <div class="scroll"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.4844 19.7899C11.7666 20.0701 12.2355 20.0701 12.5155 19.7899L17.7666 14.5363C18.0777 14.2561 18.0777 13.7559 17.7666 13.4735C17.4844 13.1912 17.0155 13.1912 16.7355 13.4735L12.7666 17.4443V4.75148C12.7666 4.34461 12.4222 4 12.0155 4C11.5777 4 11.2666 4.34461 11.2666 4.75148V17.4443L7.29771 13.4735C6.98438 13.1912 6.51549 13.1912 6.23549 13.4735C5.92215 13.787 5.92215 14.2561 6.23549 14.5363L11.4844 19.7899Z" fill="currentColor"/></svg> Role para explorar</div>

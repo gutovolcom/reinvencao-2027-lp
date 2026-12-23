@@ -3,7 +3,7 @@
   const wrap=document.querySelector('.h3d');
   if(!wrap)return;
   const q=s=>wrap.querySelector(s),stage=q('.h3d__stage'),track=q('.h3d__track');
-  const art=q('.h3d__art'),box=q('.cristal'),copy=q('.h3d__copy'),cue=q('.h3d__cue');
+  const art=q('.h3d__art'),box=q('.cristal'),copy=q('.h3d__copy'),cue=q('.h3d__cue'),data=q('.cena-data');
   const header=document.querySelector('.topbar');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:1023px)');
   let canvas=document.createElement('canvas');
@@ -16,9 +16,10 @@
     const fade=clamp((p-.075)/.23),u=fade*fade*(3-2*fade);
     const v=clamp((p-.08)/.6),pan=v*v*(3-2*v);
     copy.style.setProperty('--saida',mobile.matches?0:u);
-    box.style.setProperty('--pan',mobile.matches?0:pan);
     copy.toggleAttribute('data-away',!mobile.matches&&u>.92);
     cue.style.opacity=String(Math.max(0,1-9*p));
+    // A data (só na v2) fica fora da caixa que aproxima e sai antes da câmera andar.
+    if(data)data.style.opacity=String(Math.max(0,1-2.6*u));
     if(!mobile.matches){
       box.style.setProperty('--cx',offset*(1-pan)+'px');
       box.style.setProperty('--cy',-28*(1-pan)+'px');
@@ -169,6 +170,7 @@
     length=Math.max(1,track.offsetHeight-stage.offsetHeight);
     offset=Math.min(width*.222,width*.49-bw*.5);
     ratio=Math.min(width*.97/bw,stageHeight*.995/box.clientHeight);
+    if(data){data.style.setProperty('--x',offset+'px');data.style.setProperty('--topo',box.offsetTop-28+'px')}
     scroll();
     if(reduce.matches)pose=p=goal=0;
     camera();
